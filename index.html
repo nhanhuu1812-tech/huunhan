@@ -5,13 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giới thiệu bản thân - Phạm Hữu Nhân</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: #030510;
+            background-color: #02040c;
             color: #25334a;
             margin: 0;
             padding: 26px 14px;
@@ -41,10 +39,10 @@
             transition: opacity 0.55s ease, transform 0.55s ease;
             padding: 12px 12px;
             border-radius: 16px;
-            background: rgba(8, 13, 34, 0.62);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(155, 185, 255, 0.24);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            background: rgba(6, 10, 28, 0.68);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 185, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.52);
             overflow-wrap: break-word;
             word-wrap: break-word;
         }
@@ -66,7 +64,7 @@
         .lyric-line-prev,
         .lyric-line-next {
             font-size: 12px;
-            color: rgba(210, 224, 255, 0.54);
+            color: rgba(210, 224, 255, 0.52);
             margin: 4px 0;
             min-height: 16px;
             line-height: 1.35;
@@ -137,13 +135,15 @@
         }
 
         header {
-            background: linear-gradient(135deg, #152142 0%, #253b70 52%, #423f82 100%);
-            padding: 28px 20px 24px 20px;
+            background: linear-gradient(135deg, #111b38 0%, #22386c 52%, #3d3a7c 100%);
+            padding: 28px 20px 44px 20px;
             border-radius: 16px;
             text-align: center;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(21, 33, 66, 0.28);
+            box-shadow: 0 8px 24px rgba(21, 33, 66, 0.32);
+            cursor: pointer;
+            user-select: none;
         }
 
         header::before {
@@ -156,6 +156,20 @@
             pointer-events: none;
         }
 
+        #profile-fx-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
         .avatar-khung {
             position: relative;
             width: 118px;
@@ -164,7 +178,27 @@
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, #7dd3fc, #a78bfa, #f472b6);
-            box-shadow: 0 0 20px rgba(139, 175, 255, 0.5);
+            box-shadow: 0 0 24px rgba(139, 175, 255, 0.58);
+            transition: transform 0.35s ease;
+        }
+
+        .avatar-khung::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(147, 197, 253, 0.45);
+            animation: spinSlow 16s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-khung:hover {
+            transform: scale(1.05);
         }
 
         .avatar-img {
@@ -182,7 +216,7 @@
             margin: 0;
             font-size: 29px;
             letter-spacing: 0.4px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
         }
 
         .phu-de {
@@ -192,9 +226,7 @@
             font-size: 15px;
         }
 
-        .phu-de strong {
-            color: #93c5fd;
-        }
+        .phu-de strong { color: #93c5fd; }
 
         nav {
             display: flex;
@@ -236,9 +268,7 @@
             animation: fadeIn 0.32s ease;
         }
 
-        .tab-content.active {
-            display: block;
-        }
+        .tab-content.active { display: block; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
@@ -271,14 +301,8 @@
             box-shadow: 0 3px 12px rgba(42, 65, 118, 0.05);
         }
 
-        ul {
-            padding-left: 20px;
-            margin: 8px 0;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
+        ul { padding-left: 20px; margin: 8px 0; }
+        li { margin-bottom: 8px; }
 
         .the-noi-bat {
             background: linear-gradient(135deg, #e7f0ff 0%, #edeafc 100%);
@@ -315,9 +339,7 @@
             text-align: left;
         }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
+        tr:last-child td { border-bottom: none; }
 
         th {
             background: linear-gradient(90deg, #2b4c8c 0%, #4d4891 100%);
@@ -325,13 +347,8 @@
             font-weight: 600;
         }
 
-        tr:nth-child(even) td {
-            background-color: #f6f8fe;
-        }
-
-        tr:hover td {
-            background-color: #eaf0fd;
-        }
+        tr:nth-child(even) td { background-color: #f6f8fe; }
+        tr:hover td { background-color: #eaf0fd; }
 
         .anh-minh-hoa {
             display: block;
@@ -370,15 +387,8 @@
             scrollbar-color: #6b7ec9 #e1e8f7;
         }
 
-        .media-slider::-webkit-scrollbar {
-            height: 7px;
-        }
-
-        .media-slider::-webkit-scrollbar-track {
-            background: #e1e8f7;
-            border-radius: 10px;
-        }
-
+        .media-slider::-webkit-scrollbar { height: 7px; }
+        .media-slider::-webkit-scrollbar-track { background: #e1e8f7; border-radius: 10px; }
         .media-slider::-webkit-scrollbar-thumb {
             background: linear-gradient(90deg, #4b6cb7, #7b61b8);
             border-radius: 10px;
@@ -393,7 +403,10 @@
             text-align: center;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             box-shadow: 0 4px 12px rgba(35, 56, 105, 0.07);
+            user-select: none;
         }
+
+        .media-card.scene-card { cursor: pointer; }
 
         .media-card:hover {
             transform: translateY(-4px);
@@ -417,13 +430,31 @@
             transition: transform 0.3s ease;
         }
 
-        .media-card:hover .media-thumb {
-            transform: scale(1.06);
+        .media-card:hover .media-thumb { transform: scale(1.06); }
+
+        .scene-hint {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            background: rgba(11, 18, 42, 0.78);
+            color: #e2ecff;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 6px;
+            border-radius: 7px;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            backdrop-filter: blur(4px);
         }
 
-        .media-info {
-            padding: 9px 8px 11px 8px;
+        .media-card.scene-card:hover .scene-hint {
+            opacity: 1;
+            transform: translateY(0);
         }
+
+        .media-info { padding: 9px 8px 11px 8px; }
 
         .media-title {
             font-weight: 700;
@@ -439,6 +470,146 @@
             margin: 0;
         }
 
+        /* Scene Preview Modal */
+        .scene-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(4, 7, 18, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .scene-modal.open { display: flex; }
+
+        .scene-dialog {
+            width: 100%;
+            max-width: 680px;
+            background: linear-gradient(155deg, #0d1530 0%, #162247 60%, #241e4d 100%);
+            border: 1px solid rgba(147, 185, 255, 0.32);
+            border-radius: 20px;
+            overflow: hidden;
+            color: #f1f5ff;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+        }
+
+        .scene-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(147, 185, 255, 0.16);
+        }
+
+        .scene-head-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .scene-head-sub {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            color: #93c5fd;
+        }
+
+        .scene-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .scene-close:hover { background: rgba(248, 113, 113, 0.35); }
+
+        .scene-stage-wrap {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #050816;
+            overflow: hidden;
+        }
+
+        #scene-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .scene-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(7, 12, 30, 0.72);
+            border: 1px solid rgba(147, 197, 253, 0.32);
+            color: #dbeafe;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .scene-body { padding: 15px 18px 18px 18px; }
+
+        .scene-desc {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #dbe7ff;
+            line-height: 1.55;
+        }
+
+        .scene-quote {
+            margin: 0 0 14px 0;
+            padding: 9px 12px;
+            border-left: 3px solid #7dd3fc;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 13px;
+            color: #bfd6ff;
+        }
+
+        .scene-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .scene-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .scene-tab-btn {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+            color: #dbeafe;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .scene-tab-btn.active {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        /* Music Player */
         .coccoc-player {
             background: linear-gradient(135deg, #101935 0%, #1c2852 55%, #312961 100%);
             border-radius: 18px;
@@ -447,6 +618,7 @@
             margin-bottom: 18px;
             box-shadow: 0 12px 30px rgba(16, 25, 53, 0.34);
             border: 1px solid rgba(147, 179, 255, 0.28);
+            position: relative;
         }
 
         .cc-top {
@@ -476,30 +648,21 @@
             background: #1e293b;
         }
 
-        .cc-cover-wrap.spinning {
-            animation: spin 8s linear infinite;
-        }
+        .cc-cover-wrap.spinning { animation: spin 8s linear infinite; }
 
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
-        .cc-meta {
-            flex: 1;
-            min-width: 170px;
-        }
+        .cc-meta { flex: 1; min-width: 170px; }
 
-        .cc-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #6ee7b7;
-            background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(110, 231, 183, 0.32);
-            padding: 2px 8px;
-            border-radius: 20px;
-            margin-bottom: 5px;
+        .cc-status-line {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #93c5fd;
+            margin-bottom: 4px;
+            display: block;
         }
 
         .np-title {
@@ -549,9 +712,7 @@
             box-shadow: 0 4px 14px rgba(96, 165, 250, 0.45);
         }
 
-        .cc-progress-area {
-            margin-top: 16px;
-        }
+        .cc-progress-area { margin-top: 16px; }
 
         .cc-time-row {
             display: flex;
@@ -590,7 +751,7 @@
             font-size: 14px;
             font-weight: 600;
             color: #e0ecff;
-            min-height: 46px;
+            min-height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -614,9 +775,7 @@
             color: #c2d4ff;
         }
 
-        .cc-volume input {
-            width: 85px;
-        }
+        .cc-volume input { width: 85px; }
 
         .cc-links {
             display: flex;
@@ -629,7 +788,7 @@
             font-family: inherit;
             font-size: 12px;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             background: rgba(255, 255, 255, 0.1);
@@ -639,19 +798,91 @@
             transition: all 0.2s ease;
         }
 
-        .cc-pill-btn:hover {
-            background: rgba(255, 255, 255, 0.22);
-        }
+        .cc-pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
         .cc-stop-btn {
             background: rgba(248, 113, 113, 0.2);
             border-color: rgba(248, 113, 113, 0.35);
             color: #fecaca;
         }
-
-        .song-card {
-            cursor: pointer;
+        .cc-full-lyrics {
+            position: relative;
+            margin-top: 10px;
+            max-height: 230px;
+            overflow-y: auto;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(6, 10, 26, 0.56);
+            border: 1px solid rgba(147, 179, 255, 0.2);
+            display: none;
+            scrollbar-width: thin;
+            scrollbar-color: #60a5fa rgba(255, 255, 255, 0.08);
         }
+
+        .cc-full-lyrics.open { display: block; }
+
+        .cc-lyric-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: rgba(210, 224, 255, 0.72);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .cc-lyric-row:hover {
+            background: rgba(147, 197, 253, 0.12);
+            color: #ffffff;
+        }
+
+        .cc-lyric-row.active {
+            background: rgba(96, 165, 250, 0.22);
+            color: #ffffff;
+            font-weight: 700;
+            border-left-color: #38bdf8;
+        }
+
+        .cc-lyric-time {
+            flex: 0 0 38px;
+            font-size: 11px;
+            color: #93c5fd;
+            opacity: 0.85;
+            padding-top: 2px;
+        }
+
+        .cc-lyric-text { flex: 1; line-height: 1.45; }
+
+        .cc-yt-stage {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            width: 240px;
+            height: 200px;
+            opacity: 0.01;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .cc-yt-stage.visible {
+            position: relative;
+            right: auto;
+            bottom: auto;
+            width: 100%;
+            height: 215px;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+            margin-top: 12px;
+            background: #050816;
+            border: 1px solid rgba(147, 179, 255, 0.25);
+        }
+        .song-card { cursor: pointer; }
 
         .play-badge {
             position: absolute;
@@ -679,9 +910,7 @@
         }
 
         .song-card:hover .play-badge,
-        .song-card.playing .play-badge {
-            opacity: 1;
-        }
+        .song-card.playing .play-badge { opacity: 1; }
 
         .song-card.playing {
             border-color: #4f67d6;
@@ -689,10 +918,7 @@
             box-shadow: 0 0 0 2px rgba(79, 103, 214, 0.28);
         }
 
-        .can-giua {
-            text-align: center;
-            margin-top: 22px;
-        }
+        .can-giua { text-align: center; margin-top: 22px; }
 
         footer {
             text-align: center;
@@ -708,7 +934,6 @@
 
 <canvas id="milkyway-canvas"></canvas>
 
-<!-- Lời bài hát chạy gọn dưới 2 hành tinh -->
 <div id="side-lyrics-left" class="side-lyrics">
     <div class="lyric-tag" id="left-song-tag">NOW PLAYING</div>
     <div class="lyric-line-prev" id="left-lyric-prev"></div>
@@ -730,12 +955,15 @@
 </div>
 
 <div class="khung" id="top">
-    <header>
-        <div class="avatar-khung">
-            <img src="https://scontent.fsgn13-1.fna.fbcdn.net/v/t39.30808-1/927869867_1562342159068936_5264818717054252660_n.jpg?stp=dst-jpg_tt6&cstp=mx1472x1472&ctp=s200x200&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeECGGSVuil4pGSP_19qWrR5VMBM010SBSNUwEzTXRIFI6ceRSLJb3ykDpzguZbxR0Tglj449vWeb50DKoC8kT9a&_nc_ohc=pKL4CNsE5JsQ7kNvwG3JNXA&_nc_oc=AdrWSaCrGoMTFVVXoLGs1fqSGqsjkbp2nHIsGA7X7iFhLQWnscPuZx4-ZuIRcct9_AE&_nc_zt=24&_nc_ht=scontent.fsgn13-1.fna&_nc_gid=mFLEFxgKjea7E6RsEg4y6w&_nc_ss=723a8&oh=00_AQUcuY-nY8SJl5klWm79ilJRw2AcH11eoXEHERQy2AyHmQ&oe=6B259B77" alt="Phạm Hữu Nhân" class="avatar-img">
+    <header id="profile-header">
+        <canvas id="profile-fx-canvas"></canvas>
+        <div class="header-content">
+            <div class="avatar-khung">
+                <img src="https://scontent.fsgn13-1.fna.fbcdn.net/v/t39.30808-1/927869867_1562342159068936_5264818717054252660_n.jpg?stp=dst-jpg_tt6&cstp=mx1472x1472&ctp=s200x200&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeECGGSVuil4pGSP_19qWrR5VMBM010SBSNUwEzTXRIFI6ceRSLJb3ykDpzguZbxR0Tglj449vWeb50DKoC8kT9a&_nc_ohc=pKL4CNsE5JsQ7kNvwG3JNXA&_nc_oc=AdrWSaCrGoMTFVVXoLGs1fqSGqsjkbp2nHIsGA7X7iFhLQWnscPuZx4-ZuIRcct9_AE&_nc_zt=24&_nc_ht=scontent.fsgn13-1.fna&_nc_gid=mFLEFxgKjea7E6RsEg4y6w&_nc_ss=723a8&oh=00_AQUcuY-nY8SJl5klWm79ilJRw2AcH11eoXEHERQy2AyHmQ&oe=6B259B77" alt="Phạm Hữu Nhân" class="avatar-img">
+            </div>
+            <h1>Phạm Hữu Nhân</h1>
+            <p class="phu-de">Personal Profile &bull; Học sinh lớp <strong>12I12</strong> (Chuyên Tin) &ndash; THPT Chuyên Bình Long</p>
         </div>
-        <h1>Phạm Hữu Nhân</h1>
-        <p class="phu-de">Personal Profile &bull; Học sinh lớp <strong>12I12</strong> (Chuyên Tin) &ndash; THPT Chuyên Bình Long</p>
     </header>
 
     <nav>
@@ -832,38 +1060,42 @@
             </ul>
         </div>
 
-        <h3>🎮 Game yêu thích</h3>
+        <h3>🎮 Game yêu thích <span style="font-size:12px;font-weight:500;color:#64789c;">(Nhấp đúp để xem cảnh)</span></h3>
         <div class="media-slider">
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('silksong')">
                 <div class="media-thumb-wrap">
                     <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/header.jpg" alt="Hollow Knight: Silksong" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Hollow Knight: Silksong</p>
                     <p class="media-sub">Metroidvania</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('minecraft')">
                 <div class="media-thumb-wrap">
                     <img src="https://www.minecraft.net/content/dam/games/minecraft/key-art/Games_Subnav_Minecraft-300x465.jpg" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png'" alt="Minecraft" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Minecraft</p>
                     <p class="media-sub">Sandbox &bull; AI Club</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('stardew')">
                 <div class="media-thumb-wrap">
                     <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" alt="Stardew Valley" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Stardew Valley</p>
                     <p class="media-sub">Nông trại thư giãn</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('tsuki')">
                 <div class="media-thumb-wrap">
                     <img src="https://play-lh.googleusercontent.com/Zha2IS9f24kwy_EyrVrkam4O9TFGUj0vXoCME4K14iA93wuoJFDj2SMIb4AMYD3Z6-uBGttESy3kez9QGLDQ=w526-h296-rw" alt="Tsuki's Odyssey" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Tsuki's Odyssey</p>
@@ -872,56 +1104,62 @@
             </div>
         </div>
 
-        <h3>🎬 Phim &amp; Anime yêu thích</h3>
+        <h3>🎬 Phim &amp; Anime yêu thích <span style="font-size:12px;font-weight:500;color:#64789c;">(Nhấp đúp để xem cảnh)</span></h3>
         <div class="media-slider">
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('onepiece')">
                 <div class="media-thumb-wrap">
                     <img src="https://upload.wikimedia.org/wikipedia/en/9/90/One_Piece%2C_Volume_61_Cover_%28Japanese%29.jpg" alt="One Piece" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">One Piece</p>
                     <p class="media-sub">Đảo Hải Tặc</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('doraemon')">
                 <div class="media-thumb-wrap">
                     <img src="https://i.pinimg.com/736x/6e/fc/de/6efcde07c6aab04e7ef2daa00df27b5f.jpg" alt="Doraemon" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Doraemon</p>
                     <p class="media-sub">Chú mèo máy</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('conan')">
                 <div class="media-thumb-wrap">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxDcb66B83fSJzsXBgi79IWQfKh2V4jTSOyM5S8qy7P5OkSZ5qoy7HMmH9&s=10" alt="Thám tử Conan" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Thám tử Conan</p>
                     <p class="media-sub">Trinh thám</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('dragonball')">
                 <div class="media-thumb-wrap">
                     <img src="https://upload.wikimedia.org/wikipedia/en/c/c9/DB_Tank%C5%8Dbon.png" alt="Dragon Ball" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Dragon Ball</p>
                     <p class="media-sub">7 Viên Ngọc Rồng</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('laputa')">
                 <div class="media-thumb-wrap">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLsjkUD-usBRC1h1lIBQ2OunFWpJq9sl35kcMgu5MlqA&s=10" alt="Lâu đài trên không" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Lâu đài trên không</p>
                     <p class="media-sub">Studio Ghibli</p>
                 </div>
             </div>
-            <div class="media-card">
+            <div class="media-card scene-card" ondblclick="openSceneModal('pleasantgoat')">
                 <div class="media-thumb-wrap">
                     <img src="https://cafebiz.cafebizcdn.vn/2019/9/12/photo-3-15682222656251079844430.jpg" alt="Cừu vui vẻ & Sói xám" class="media-thumb">
+                    <div class="scene-hint">✨ Nhấp đúp xem cảnh</div>
                 </div>
                 <div class="media-info">
                     <p class="media-title">Cừu vui vẻ &amp; Sói xám</p>
@@ -941,7 +1179,8 @@
                     <img id="cc-cover" src="https://i.ytimg.com/vi/ilw-qmqZ5zY/hqdefault.jpg" alt="Cover" class="cc-cover">
                 </div>
                 <div class="cc-meta">
-                    <span class="cc-badge" id="cc-status">⚡ Không quảng cáo</span>
+
+                    <span class="cc-status-line" id="cc-status">♪ Chọn bài hát để nghe nhạc</span>
                     <p class="np-title" id="np-title">Chọn bài hát để phát</p>
                     <p class="np-artist" id="np-artist">Playlist của Phạm Hữu Nhân</p>
                 </div>
@@ -954,29 +1193,34 @@
 
             <div class="cc-progress-area">
                 <div class="cc-time-row">
-                    <span id="time-current">0:00.0</span>
-                    <span id="time-total">0:30</span>
+                    <span id="time-current">0:00</span>
+                    <span id="time-total">0:00</span>
                 </div>
-                <input type="range" id="seek-bar" class="cc-range" min="0" max="100" value="0">
+                <input type="range" id="seek-bar" class="cc-range" min="0" max="1000" value="0">
             </div>
 
             <div class="cc-inline-lyric" id="inline-lyric">♪ Chọn một bài hát bên dưới để bắt đầu ♪</div>
+            <div class="cc-full-lyrics" id="full-lyrics-panel"></div>
+            <audio id="audio-player" preload="auto"></audio>
+
+            <div id="yt-audio-host" class="cc-yt-stage"></div>
 
             <div class="cc-bottom-bar">
                 <div class="cc-volume">
+
                     <span>🔊</span>
-                    <input type="range" id="vol-bar" class="cc-range" min="0" max="1" step="0.02" value="0.85">
+                    <input type="range" id="vol-bar" class="cc-range" min="0" max="100" step="1" value="85">
                 </div>
                 <div class="cc-links">
                     <button type="button" class="cc-pill-btn" onclick="nudgeSync(-0.5)" title="Lời chạy sớm hơn 0.5s">⏪ -0.5s</button>
                     <button type="button" class="cc-pill-btn" onclick="nudgeSync(0.5)" title="Lời chạy trễ hơn 0.5s">⏩ +0.5s</button>
-                    <a id="full-song-link" href="https://www.youtube.com/watch?v=ilw-qmqZ5zY" target="_blank" rel="noopener" class="cc-pill-btn">Nghe bản Full ↗</a>
+                    <button type="button" class="cc-pill-btn" id="toggle-full-lyrics-btn" onclick="toggleFullLyrics()" title="Hiện hoặc ẩn toàn bộ lời bài hát">📜 Cả bài lời</button>
+                    <button type="button" class="cc-pill-btn" id="toggle-yt-stage-btn" onclick="toggleYtStage()" title="Hiện khung phát gốc nếu trình duyệt chặn tự phát">🎬 Khung phát</button>
+                    <a id="coccoc-song-link" href="https://nhac.coccoc.com/tim-kiem?q=Reality%20Lost%20Frequencies" target="_blank" rel="noopener" class="cc-pill-btn" title="Mở trên Cốc Cốc Music không quảng cáo">Cốc Cốc ↗</a>
                     <button type="button" class="cc-pill-btn cc-stop-btn" onclick="stopSong()">Dừng</button>
                 </div>
             </div>
         </div>
-
-        <audio id="audio-engine" preload="auto"></audio>
 
         <div class="media-slider" id="playlist-slider">
             <div class="media-card song-card" onclick="selectSong(0)">
@@ -1102,6 +1346,31 @@
     </footer>
 </div>
 
+<!-- MODAL XEM CẢNH PHIM & GAME -->
+<div id="scene-modal" class="scene-modal" onclick="if(event.target===this) closeSceneModal()">
+    <div class="scene-dialog">
+        <div class="scene-head">
+            <div>
+                <p class="scene-head-title" id="scene-modal-title">Title</p>
+                <p class="scene-head-sub" id="scene-modal-sub">Category</p>
+            </div>
+            <button type="button" class="scene-close" onclick="closeSceneModal()">✕</button>
+        </div>
+        <div class="scene-stage-wrap">
+            <canvas id="scene-canvas"></canvas>
+            <div class="scene-badge" id="scene-badge">Cảnh 1</div>
+        </div>
+        <div class="scene-body">
+            <p class="scene-desc" id="scene-desc"></p>
+            <blockquote class="scene-quote" id="scene-quote"></blockquote>
+            <div class="scene-actions">
+                <div class="scene-tabs" id="scene-tabs"></div>
+                <a id="scene-yt-link" href="#" target="_blank" rel="noopener" class="cc-pill-btn">Xem thêm clip ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     function openTab(tabId, btnElement) {
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -1110,231 +1379,398 @@
         btnElement.classList.add('active');
     }
 
-    function normalizeText(str) {
-        return (str || '')
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/đ/g, 'd')
-            .replace(/Đ/g, 'd')
-            .toLowerCase();
-    }
-
-    // ==================== PLAYLIST & ĐỒNG BỘ LỜI THEO AUDIO ====================
-const playlist = [
+    // ==================== 1. FULL SONG PLAYLIST (YOUTUBE IFRAME API) ====================
+    const playlist = [
         {
             title: 'Reality',
             artist: 'Lost Frequencies ft. Janieck Devy',
-            query: 'Reality Lost Frequencies',
-            country: 'US',
-            matchTitle: ['reality'],
-            matchArtist: ['lost frequencies'],
+            ytId: 'ilw-qmqZ5zY',
+
             offset: 0,
+            searchTerm: 'Reality Lost Frequencies',
+            previewOffset: 10,
             cover: 'https://i.ytimg.com/vi/ilw-qmqZ5zY/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=ilw-qmqZ5zY',
             lyrics: [
-                { t: 0.0, text: '~~~ ♫ ~~~' },
-                { t: 2.0, text: 'Decisions as I go, to anywhere I flow' },
-                { t: 6.2, text: 'Sometimes I believe, at times I\'m rational' },
-                { t: 10.5, text: 'I can fly high, I can go low' },
-                { t: 14.5, text: 'Today I got a million, tomorrow I don\'t know' },
-                { t: 18.8, text: '...' },
-                { t: 21.0, text: 'Make me feel the warmth, make me feel the cold' },
-                { t: 25.5, text: 'Dancing in the moonlight, don\'t we have it all?' },
-                { t: 29.0, text: '~~~ ♫ ~~~' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 10, text: 'Decisions as I go, to anywhere I flow' },
+                { t: 15, text: 'Sometimes I believe, at times I\'m rational' },
+                { t: 20, text: 'I can fly high, I can go low' },
+                { t: 25, text: 'Today I got a million, tomorrow I don\'t know' },
+                { t: 31, text: 'Decisions as I go, to anywhere I flow' },
+                { t: 36, text: 'Sometimes I believe, at times I\'m rational' },
+                { t: 41, text: 'I can fly high, I can go low' },
+                { t: 46, text: 'Today I got a million, tomorrow I don\'t know' },
+                { t: 52, text: 'Make me feel the warmth, make me feel the cold' },
+                { t: 57, text: 'It\'s written in our story, it\'s written on the walls' },
+                { t: 62, text: 'This is our call, we rise and we fall' },
+                { t: 67, text: 'Dancing in the moonlight, don\'t we have it all?' },
+                { t: 73, text: '~~~ ♫ ~~~' },
+                { t: 94, text: 'Seasons that I know, they come and then they go' },
+                { t: 99, text: 'Sometimes I feel weak, sometimes I feel strong' },
+                { t: 104, text: 'I can fly high, I can go low' },
+                { t: 109, text: 'Today I got a million, tomorrow I don\'t know' },
+                { t: 115, text: 'Make me feel the warmth, make me feel the cold' },
+                { t: 120, text: 'It\'s written in our story, it\'s written on the walls' },
+                { t: 125, text: 'This is our call, we rise and we fall' },
+                { t: 130, text: 'Dancing in the moonlight, don\'t we have it all?' },
+                { t: 136, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Somewhere in time (愛人錯過)',
             artist: 'Accusefive (告五人)',
-            query: '愛人錯過 告五人',
-            fallbackQuery: 'Somewhere in time Accusefive',
-            country: 'TW',
-            matchTitle: ['愛人錯過', 'somewhere in time'],
-            matchArtist: ['告五人', 'accusefive'],
+            ytId: '6D79CYTxvOM',
+
             offset: 0,
+            searchTerm: 'Accusefive Somewhere in time',
+            previewOffset: 68,
             cover: 'https://i.ytimg.com/vi/6D79CYTxvOM/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=6D79CYTxvOM',
-            // Quy ước chạy từ 1:08 (+ giải nghĩa tiếng Việt)
             lyrics: [
-                { t: 0.0, text: '~~~ ♫ ~~~' },
-                { t: 1.5, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
-                { t: 7.5, text: '只是你忘了', vi: 'Chỉ là em quên mất' },
-                { t: 11.0, text: '我也沒記起', vi: 'Và anh cũng chẳng nhớ ra' },
-                { t: 14.5, text: '走過 路過 沒遇過', vi: 'Đi qua, lướt qua, chẳng hề gặp gỡ' },
-                { t: 18.5, text: '回頭 轉頭 還是錯', vi: 'Ngoảnh lại, quay đầu, vẫn là sai' },
-                { t: 21.8, text: '你我不曾感受過', vi: 'Em và anh chưa từng cảm nhận qua' },
-                { t: 25.0, text: '相撞在街口 相撞在街口', vi: 'Chạm mặt nơi góc phố, chạm mặt nơi góc phố' },
-                { t: 28.8, text: '你媽沒有告訴你', vi: 'Mẹ em chưa từng dạy em sao...' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 22, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
+                { t: 29, text: '只是你忘了 我也沒記起', vi: 'Chỉ là em quên mất, và anh cũng chẳng nhớ ra' },
+                { t: 36, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
+                { t: 43, text: '只是你忘了 我也沒記起', vi: 'Chỉ là em quên mất, và anh cũng chẳng nhớ ra' },
+                { t: 50, text: '走過 路過 沒遇過', vi: 'Đi qua, lướt qua, chẳng hề gặp gỡ' },
+                { t: 54, text: '回頭 轉頭 還是錯', vi: 'Ngoảnh lại, quay đầu, vẫn là sai' },
+                { t: 58, text: '你我不曾感受過 相撞在街口', vi: 'Em và anh chưa từng cảm nhận qua, chạm mặt nơi góc phố' },
+                { t: 68, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
+                { t: 74, text: '只是你忘了', vi: 'Chỉ là em quên mất' },
+                { t: 78, text: '我也沒記起', vi: 'Và anh cũng chẳng nhớ ra' },
+                { t: 82, text: '走過 路過 沒遇過', vi: 'Đi qua, lướt qua, chẳng hề gặp gỡ' },
+                { t: 86, text: '回頭 轉頭 還是錯', vi: 'Ngoảnh lại, quay đầu, vẫn là sai' },
+                { t: 90, text: '你我不曾感受過 相撞在街口 相撞在街口', vi: 'Em và anh chưa từng cảm nhận qua, chạm mặt nơi góc phố' },
+                { t: 97, text: '你媽沒有告訴你 撞到人要說對不起', vi: 'Mẹ em chưa từng dạy em sao, đụng phải người khác phải nói xin lỗi' },
+                { t: 105, text: '本來今天好好的 愛人就錯過', vi: 'Vốn dĩ hôm nay thật yên bình, người thương lại lỡ mất nhau' },
+                { t: 112, text: '愛人就錯過', vi: 'Người thương lại lỡ mất nhau' },
+                { t: 120, text: '~~~ ♫ ~~~' },
+                { t: 145, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
+                { t: 152, text: '只是你忘了 我也沒記起', vi: 'Chỉ là em quên mất, và anh cũng chẳng nhớ ra' },
+                { t: 160, text: '走過 路過 沒遇過 回頭 轉頭 還是錯', vi: 'Đi qua, lướt qua, chẳng gặp gỡ, ngoảnh lại quay đầu vẫn là sai' },
+                { t: 168, text: '你我不曾感受過 相撞在街口 相撞在街口', vi: 'Ta chưa từng cảm nhận qua, chạm mặt nơi góc phố' },
+                { t: 176, text: '你媽沒有告訴你 撞到人要說對不起', vi: 'Mẹ em chưa từng dạy sao, va phải người khác phải nói xin lỗi' },
+                { t: 184, text: '本來今天好好的 愛人就錯過', vi: 'Vốn dĩ hôm nay thật đẹp, người thương lại lỡ mất nhau' },
+                { t: 196, text: '~~~ ♫ ~~~' },
+                { t: 224, text: '我肯定在幾百年前就說過愛你', vi: 'Anh chắc chắn từ hàng trăm năm trước đã nói yêu em' },
+                { t: 231, text: '只是你忘了 我也沒記起', vi: 'Chỉ là em quên mất, và anh cũng chẳng nhớ ra' },
+                { t: 239, text: '相撞在街口 相撞在街口', vi: 'Chạm mặt nơi góc phố, chạm mặt nơi góc phố' },
+                { t: 248, text: '本來今天好好的 愛人就錯過', vi: 'Vốn dĩ hôm nay thật đẹp, người thương lại lỡ mất nhau' },
+                { t: 262, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Chăm Hoa',
             artist: 'MONO',
-            query: 'Chăm Hoa MONO',
-            country: 'VN',
-            matchTitle: ['cham hoa'],
-            matchArtist: ['mono'],
+            ytId: 'WCm2elbTEZQ',
+
             offset: 0,
+            searchTerm: 'Cham Hoa MONO',
+            previewOffset: 45,
             cover: 'https://i.ytimg.com/vi/WCm2elbTEZQ/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=WCm2elbTEZQ',
-            // Quy ước: 2 giây nhạc nền đầu + lời chạy từ 0:45
             lyrics: [
-                { t: 0.0, text: '~~~ ♫ ~~~' },
-                { t: 2.0, text: 'Khu vườn từ lâu chẳng có một ai ghé ngang qua' },
-                { t: 7.0, text: 'Phải chăng đã yêu rồi từ ngay ánh mắt đầu tiên? Ooh' },
-                { t: 11.5, text: 'Em à, em là ai, khiến lòng anh si mê bao nhiêu ngày qua?' },
-                { t: 17.0, text: 'Trông em cứ dễ thương như bông hoa nhỏ xinh, anh muốn bưng về nhà' },
-                { t: 21.0, text: 'Muốn chở che và ôm em vào lòng mỗi khi đêm về' },
-                { t: 25.5, text: 'Hãy để anh được bên nàng, chăm cho đóa hoa nở muôn ngàn' },
-                { t: 29.0, text: '~~~ ♫ ~~~' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 17, text: 'Ánh nắng sớm ghé qua khung cửa nhà em thật dịu dàng' },
+                { t: 25, text: 'Gió khẽ hát khúc ca mang hương hoa bay ngập tràn' },
+                { t: 33, text: 'Từng ngày trôi qua anh chỉ mong được ngắm nụ cười ấy' },
+                { t: 40, text: '...' },
+                { t: 45, text: 'Khu vườn từ lâu chẳng có một ai ghé ngang qua' },
+                { t: 50, text: 'Phải chăng đã yêu rồi từ ngay ánh mắt đầu tiên? Ooh' },
+                { t: 55, text: 'Em à, em là ai, khiến lòng anh si mê bao nhiêu ngày qua?' },
+                { t: 60, text: 'Trông em cứ dễ thương như bông hoa nhỏ xinh, anh muốn bưng về nhà' },
+                { t: 65, text: 'Muốn chở che và ôm em vào lòng mỗi khi đêm về' },
+                { t: 70, text: 'Hãy để anh được bên nàng, chăm cho đóa hoa nở muôn ngàn' },
+                { t: 78, text: '~~~ ♫ ~~~' },
+                { t: 92, text: 'Mỗi sáng thức giấc tưới thêm chút nắng mai dịu êm' },
+                { t: 100, text: 'Anh chẳng mong chi nhiều, chỉ cần thấy em bình yên bên thềm' },
+                { t: 109, text: 'Dẫu nắng hay mưa giông, bàn tay này luôn giữ chặt không rời' },
+                { t: 118, text: 'Bông hoa đẹp nhất là nụ cười em tỏa sáng giữa bầu trời' },
+                { t: 127, text: 'Khu vườn từ lâu chẳng có một ai ghé ngang qua' },
+                { t: 132, text: 'Phải chăng đã yêu rồi từ ngay ánh mắt đầu tiên? Ooh' },
+                { t: 138, text: 'Em à, em là ai, khiến lòng anh si mê bao nhiêu ngày qua?' },
+                { t: 144, text: 'Trông em cứ dễ thương như bông hoa nhỏ xinh, anh muốn bưng về nhà' },
+                { t: 150, text: 'Muốn chở che và ôm em vào lòng mỗi khi đêm về' },
+                { t: 156, text: 'Hãy để anh được bên nàng, chăm cho đóa hoa nở muôn ngàn' },
+                { t: 168, text: '~~~ ♫ ~~~' },
+                { t: 185, text: 'Chăm cho đóa hoa mãi tươi xinh không phai tàn' },
+                { t: 194, text: 'Bên em đi hết tháng năm thật dịu dàng' },
+                { t: 205, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Em Khác Gì Hoa',
             artist: 'Lil Zpoet',
-            query: 'Em Khác Gì Hoa Lil Zpoet',
-            country: 'VN',
-            matchTitle: ['em khac gi hoa'],
-            matchArtist: ['lil z', 'lil zpoet'],
+            ytId: 'nAcYWVjjJr0',
+
             offset: 0,
+            searchTerm: 'Em Khac Gi Hoa Lil Zpoet',
+            previewOffset: 41.5,
             cover: 'https://i.ytimg.com/vi/nAcYWVjjJr0/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=nAcYWVjjJr0',
-            // Quy ước chạy từ 0:41.5
             lyrics: [
-                { t: 0.0, text: 'Lạc vào giữa muôn loài hoa' },
-                { t: 2.5, text: 'Tay trong tay cùng qua' },
-                { t: 4.8, text: 'Ta không cách xa' },
-                { t: 7.5, text: 'Bao ngàn mây anh vẫn qua' },
-                { t: 10.5, text: 'Vì nàng xóa tan buồn đau' },
-                { t: 13.5, text: 'Cạnh em đã muôn màu' },
-                { t: 16.0, text: 'Xóa tan bao u sầu' },
-                { t: 18.0, text: 'Nụ cười ta vui có nhau' },
-                { t: 20.5, text: 'Sẻ chia bao ngọt ngào' },
-                { t: 23.0, text: 'Nụ hôn này đã trao' },
-                { t: 25.5, text: 'Gửi thêm bao diệu kì' },
-                { t: 27.8, text: 'Tình anh chẳng khác đi' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 15, text: 'Nhìn em bước qua phố chiều nhẹ rơi ánh hoàng hôn' },
+                { t: 22, text: 'Lòng anh bỗng xao xuyến tựa như lạc giữa khu vườn thơm' },
+                { t: 30, text: 'Chẳng cần phấn son cầu kì em vẫn rạng rỡ nhất trần gian' },
+                { t: 37, text: '...' },
+                { t: 41.5, text: 'Lạc vào giữa muôn loài hoa' },
+                { t: 44, text: 'Tay trong tay cùng qua' },
+                { t: 46.5, text: 'Ta không cách xa' },
+                { t: 49, text: 'Bao ngàn mây anh vẫn qua' },
+                { t: 52, text: 'Vì nàng xóa tan buồn đau' },
+                { t: 55, text: 'Cạnh em đã muôn màu' },
+                { t: 57.5, text: 'Xóa tan bao u sầu' },
+                { t: 59.5, text: 'Nụ cười ta vui có nhau' },
+                { t: 62, text: 'Sẻ chia bao ngọt ngào' },
+                { t: 64.5, text: 'Nụ hôn này đã trao' },
+                { t: 67, text: 'Gửi thêm bao diệu kì' },
+                { t: 69.5, text: 'Tình anh chẳng khác đi' },
+                { t: 74, text: '~~~ ♫ ~~~' },
+                { t: 88, text: 'Em như đóa hoa ban mai nhẹ nhàng tỏa hương thơm ngát' },
+                { t: 96, text: 'Đi qua bao mùa giông tố tim anh vẫn luôn câu hát' },
+                { t: 105, text: 'Chỉ cần em luôn ở bên mọi muộn phiền đều tan biến' },
+                { t: 114, text: 'Lạc vào giữa muôn loài hoa, tay trong tay cùng qua' },
+                { t: 121, text: 'Ta không cách xa, bao ngàn mây anh vẫn qua' },
+                { t: 128, text: 'Vì nàng xóa tan buồn đau, cạnh em đã muôn màu' },
+                { t: 135, text: 'Nụ cười ta vui có nhau, sẻ chia bao ngọt ngào' },
+                { t: 143, text: 'Gửi thêm bao diệu kì, tình anh chẳng khác đi' },
+                { t: 155, text: '~~~ ♫ ~~~' },
+                { t: 172, text: 'Lạc vào giữa muôn loài hoa, tay trong tay cùng qua' },
+                { t: 180, text: 'Nụ cười ta vui có nhau, sẻ chia bao ngọt ngào' },
+                { t: 190, text: 'Tình anh chẳng khác đi...' },
+                { t: 200, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Yêu Từ Đâu Mà Ra',
             artist: 'Lil Zpoet',
-            query: 'Yêu Từ Đâu Mà Ra Lil Zpoet',
-            country: 'VN',
-            matchTitle: ['yeu tu dau ma ra'],
-            matchArtist: ['lil z', 'lil zpoet'],
+            ytId: 'EUGjrBnrheM',
+
             offset: 0,
+            searchTerm: 'Yeu Tu Dau Ma Ra Lil Zpoet',
+            previewOffset: 75,
             cover: 'https://i.ytimg.com/vi/EUGjrBnrheM/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=EUGjrBnrheM',
-            // Quy ước chạy từ 1:15
             lyrics: [
-                { t: 0.0, text: 'Nắng còn vương vai đê...' },
-                { t: 4.0, text: 'Biết rằng ta sai' },
-                { t: 6.5, text: 'Ta chẳng còn tương lai' },
-                { t: 9.5, text: 'Em nỡ lòng yêu ai...' },
-                { t: 13.0, text: '~~~ ♫ ~~~' },
-                { t: 15.5, text: 'Nắng còn vương vai đê...' },
-                { t: 19.5, text: 'Biết rằng ta sai' },
-                { t: 22.0, text: 'Ta chẳng còn tương lai' },
-                { t: 25.0, text: 'Em nỡ lòng yêu ai...' },
-                { t: 28.5, text: '~~~ ♫ ~~~' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 20, text: 'Chiều buông xuống trên con đường quen hai đứa từng chung lối' },
+                { t: 29, text: 'Lời hứa năm xưa nay theo gió bay xa xôi' },
+                { t: 38, text: 'Anh vẫn đứng đây giữa màn mưa rơi lạnh giá' },
+                { t: 47, text: 'Tự hỏi lòng mình rằng yêu từ đâu mà ra...' },
+                { t: 58, text: 'Bao nhiêu kỉ niệm ngọt ngào nay hóa thành mây khói' },
+                { t: 67, text: '...' },
+                { t: 75, text: 'Nắng còn vương vai đê...' },
+                { t: 79, text: 'Biết rằng ta sai' },
+                { t: 81.5, text: 'Ta chẳng còn tương lai' },
+                { t: 84.5, text: 'Em nỡ lòng yêu ai...' },
+                { t: 88, text: '~~~ ♫ ~~~' },
+                { t: 91, text: 'Nắng còn vương vai đê...' },
+                { t: 95, text: 'Biết rằng ta sai' },
+                { t: 97.5, text: 'Ta chẳng còn tương lai' },
+                { t: 100.5, text: 'Em nỡ lòng yêu ai...' },
+                { t: 106, text: '~~~ ♫ ~~~' },
+                { t: 122, text: 'Đêm dài trôi qua từng dòng tin nhắn cũ anh vẫn giữ' },
+                { t: 132, text: 'Dẫu biết yêu thương nay đã thuộc về quá khứ' },
+                { t: 142, text: 'Nếu có quay lại anh vẫn chọn thương em như ngày đầu' },
+                { t: 152, text: 'Dẫu cho kết thúc này để lại trong tim bao u sầu' },
+                { t: 162, text: 'Nắng còn vương vai đê...' },
+                { t: 166, text: 'Biết rằng ta sai, ta chẳng còn tương lai' },
+                { t: 172, text: 'Em nỡ lòng yêu ai...' },
+                { t: 184, text: 'Nắng còn vương vai đê...' },
+                { t: 189, text: 'Biết rằng ta sai, ta chẳng còn tương lai' },
+                { t: 196, text: 'Em nỡ lòng yêu ai...' },
+                { t: 210, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Yêu 02',
             artist: 'Lil Zpoet ft. Shrimp',
-            query: 'Yêu 02 Lil Zpoet',
-            fallbackQuery: 'Yêu 02 Lil Z Poet',
-            country: 'VN',
-            matchTitle: ['yeu 02', 'yeu02'],
-            matchArtist: ['lil z', 'shrimp'],
+            ytId: 'YdAywE3_rLE',
+
             offset: 0,
+            searchTerm: 'Yeu 02 Lil Zpoet',
+            previewOffset: 0,
             cover: 'https://i.ytimg.com/vi/YdAywE3_rLE/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=YdAywE3_rLE',
-            // Quy ước chạy từ 0:00
             lyrics: [
-                { t: 0.0, text: '~~~ ♫ ~~~' },
-                { t: 1.0, text: 'Vậy là em có muốn đêm nay ta và em' },
-                { t: 5.0, text: 'Anh sẽ đàn em hát dưới ánh trăng kia dịu êm' },
-                { t: 9.0, text: 'Nhìn bầu trời tăm tối muốn tan theo những làn mây trôi thật xa' },
-                { t: 13.5, text: 'Mình cùng hòa ca múa mãi như vậy thôi' },
-                { t: 17.0, text: '~~~ ♫ ~~~' },
-                { t: 24.0, text: 'Em là ai? Sao bước đến nơi này?' },
-                { t: 27.5, text: 'Tựa như trời mây phủ đầy vấn vương' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 1.5, text: 'Vậy là em có muốn đêm nay ta và em' },
+                { t: 5.5, text: 'Anh sẽ đàn em hát dưới ánh trăng kia dịu êm' },
+                { t: 9.5, text: 'Nhìn bầu trời tăm tối muốn tan theo những làn mây trôi thật xa' },
+                { t: 14, text: 'Mình cùng hòa ca múa mãi như vậy thôi' },
+                { t: 18, text: '~~~ ♫ ~~~' },
+                { t: 24, text: 'Em là ai? Sao bước đến nơi này?' },
+                { t: 28, text: 'Tựa như trời mây phủ đầy vấn vương' },
+                { t: 33, text: 'Đôi mắt long lanh làm tim anh say đắm' },
+                { t: 38, text: 'Chẳng muốn rời xa dù chỉ một phút giây' },
+                { t: 45, text: 'Cùng nhau đi qua những con phố đêm đầy sao' },
+                { t: 52, text: 'Gió khẽ thì thầm bao lời yêu thương ngọt ngào' },
+                { t: 60, text: '~~~ ♫ ~~~' },
+                { t: 74, text: 'Vậy là em có muốn đêm nay ta và em' },
+                { t: 79, text: 'Anh sẽ đàn em hát dưới ánh trăng kia dịu êm' },
+                { t: 84, text: 'Nhìn bầu trời tăm tối muốn tan theo những làn mây trôi thật xa' },
+                { t: 90, text: 'Mình cùng hòa ca múa mãi như vậy thôi' },
+                { t: 98, text: '~~~ ♫ ~~~' },
+                { t: 118, text: 'Em là ánh sáng soi dịu màn đêm cô đơn' },
+                { t: 126, text: 'Nắm tay anh đi hết quãng đường còn dài phía trước' },
+                { t: 135, text: 'Chỉ cần có em cạnh bên là đủ mọi ước mơ' },
+                { t: 146, text: 'Vậy là em có muốn đêm nay ta và em' },
+                { t: 152, text: 'Anh sẽ đàn em hát dưới ánh trăng kia dịu êm' },
+                { t: 159, text: 'Mình cùng hòa ca múa mãi như vậy thôi...' },
+                { t: 172, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Nơi Này Có Anh',
             artist: 'Sơn Tùng M-TP',
-            query: 'Nơi Này Có Anh Sơn Tùng M-TP',
-            fallbackQuery: 'Noi Nay Co Anh Son Tung',
-            country: 'VN',
-            matchTitle: ['noi nay co anh'],
-            matchArtist: ['son tung'],
+            ytId: 'FN7ALfpGxiI',
+
             offset: 0,
+            searchTerm: 'Noi Nay Co Anh Son Tung M-TP',
+            previewOffset: 25,
             cover: 'https://i.ytimg.com/vi/FN7ALfpGxiI/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=FN7ALfpGxiI',
-            // Quy ước chạy từ 0:25
             lyrics: [
-                { t: 0.0, text: '~~~ ♫ ~~~' },
-                { t: 4.0, text: 'Em là ai từ đâu bước đến nơi đây dịu dàng chân phương' },
-                { t: 8.2, text: 'Em là ai tựa như ánh nắng ban mai ngọt ngào trong sương' },
-                { t: 12.5, text: 'Ngắm em thật lâu con tim anh yếu mềm' },
-                { t: 16.8, text: 'Đắm say từ phút đó từng giây trôi yêu thêm' },
-                { t: 21.5, text: 'Bao ngày qua bình minh đánh thức xua tan bộn bề nơi anh' },
-                { t: 26.2, text: 'Bao ngày qua niềm thương nỗi nhớ bay theo bầu trời trong xanh' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 25, text: 'Em là ai từ đâu bước đến nơi đây dịu dàng chân phương' },
+                { t: 31, text: 'Em là ai tựa như ánh nắng ban mai ngọt ngào trong sương' },
+                { t: 37, text: 'Ngắm em thật lâu con tim anh yếu mềm' },
+                { t: 42, text: 'Đắm say từ phút đó từng giây trôi yêu thêm' },
+                { t: 48, text: 'Bao ngày qua bình minh đánh thức xua tan bộn bề nơi anh' },
+                { t: 54, text: 'Bao ngày qua niềm thương nỗi nhớ bay theo bầu trời trong xanh' },
+                { t: 60, text: 'Liếc đôi hàng mi mong manh anh thẫn thờ' },
+                { t: 65, text: 'Muốn hôn nhẹ mái tóc bờ môi em anh mơ' },
+                { t: 72, text: 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh' },
+                { t: 78, text: 'Gió mang câu tình ca ngàn ánh sao vụt qua nhẹ ôm lấy em' },
+                { t: 84, text: 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh' },
+                { t: 90, text: 'Khép đôi mi thật lâu nguyện mãi bên cạnh nhau yêu say đắm như ngày đầu' },
+                { t: 97, text: 'Mùa xuân đến bình yên cho anh những giấc mơ' },
+                { t: 103, text: 'Hạ lưu giữ ngày mưa ngọt ngào nên thơ' },
+                { t: 109, text: 'Mùa thu lá vàng rơi đông sang anh nhớ em' },
+                { t: 115, text: 'Tình yêu bé nhỏ xin dành tặng riêng em' },
+                { t: 122, text: '~~~ ♫ ~~~' },
+                { t: 140, text: 'Còn điều gì tuyệt vời hơn khi có em kề bên' },
+                { t: 148, text: 'Nắm chặt tay anh nhé chẳng bao giờ lãng quên' },
+                { t: 158, text: 'Bao ngày qua bình minh đánh thức xua tan bộn bề nơi anh' },
+                { t: 165, text: 'Bao ngày qua niềm thương nỗi nhớ bay theo bầu trời trong xanh' },
+                { t: 174, text: 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh' },
+                { t: 180, text: 'Gió mang câu tình ca ngàn ánh sao vụt qua nhẹ ôm lấy em' },
+                { t: 187, text: 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh' },
+                { t: 193, text: 'Khép đôi mi thật lâu nguyện mãi bên cạnh nhau yêu say đắm như ngày đầu' },
+                { t: 204, text: '~~~ ♫ ~~~' },
+                { t: 222, text: 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh' },
+                { t: 230, text: 'Khép đôi mi thật lâu nguyện mãi bên cạnh nhau yêu say đắm như ngày đầu' },
+                { t: 242, text: 'Tình yêu bé nhỏ xin dành tặng riêng em...' },
+                { t: 255, text: '~~~ ♫ ~~~' }
             ]
         },
         {
             title: 'Hẹn Một Mai',
             artist: 'Bùi Anh Tuấn',
-            query: 'Hẹn Một Mai Bùi Anh Tuấn',
-            country: 'VN',
-            matchTitle: ['hen mot mai'],
-            matchArtist: ['bui anh tuan'],
+            ytId: 'pX6nutvtDnI',
+
             offset: 0,
+            searchTerm: 'Hen Mot Mai Bui Anh Tuan',
+            previewOffset: 23,
             cover: 'https://i.ytimg.com/vi/pX6nutvtDnI/hqdefault.jpg',
-            yt: 'https://www.youtube.com/watch?v=pX6nutvtDnI',
-            // Quy ước chạy từ 0:23
             lyrics: [
-                { t: 0.0, text: 'Nắng mưa là chuyện nắng mưa' },
-                { t: 5.0, text: 'Ai biết con tim đã vừa chạm đến hạnh phúc hay là chưa' },
-                { t: 12.0, text: '...' },
-                { t: 14.0, text: 'Vô tình là cơn gió mang yêu thương đến gần anh' },
-                { t: 20.0, text: 'Giữ gìn là trọng trách đôi vai anh thêm sức mạnh' },
-                { t: 26.0, text: 'Tin tưởng là lời hứa xa bao lâu vẫn tìm nhau' }
+                { t: 0, text: '~~~ ♫ ~~~' },
+                { t: 23, text: 'Nắng mưa là chuyện nắng mưa' },
+                { t: 28, text: 'Ai biết con tim đã vừa chạm đến hạnh phúc hay là chưa' },
+                { t: 36, text: '...' },
+                { t: 38, text: 'Vô tình là cơn gió mang yêu thương đến gần anh' },
+                { t: 44, text: 'Giữ gìn là trọng trách đôi vai anh thêm sức mạnh' },
+                { t: 50, text: 'Tin tưởng là lời hứa xa bao lâu vẫn tìm nhau' },
+                { t: 58, text: 'Còn mãi sau này mình vẫn chung một con đường' },
+                { t: 68, text: 'Hẹn một mai ta gặp lại nhau giữa bầu trời trong xanh' },
+                { t: 76, text: 'Hẹn một mai tay lại nắm tay đi qua hết bão giông' },
+                { t: 84, text: 'Dẫu thời gian có phai phôi bao điều' },
+                { t: 91, text: 'Trái tim anh vẫn luôn hướng về em thật nhiều' },
+                { t: 100, text: '~~~ ♫ ~~~' },
+                { t: 118, text: 'Nắng mưa là chuyện nắng mưa' },
+                { t: 124, text: 'Kỉ niệm ngày xưa vẫn còn vẹn nguyên trong ký ức' },
+                { t: 133, text: 'Vô tình là cơn gió mang yêu thương đến gần anh' },
+                { t: 140, text: 'Giữ gìn là trọng trách đôi vai anh thêm sức mạnh' },
+                { t: 147, text: 'Tin tưởng là lời hứa xa bao lâu vẫn tìm nhau' },
+                { t: 158, text: 'Hẹn một mai ta gặp lại nhau giữa bầu trời trong xanh' },
+                { t: 166, text: 'Hẹn một mai tay lại nắm tay đi qua hết bão giông' },
+                { t: 175, text: 'Dẫu thời gian có phai phôi bao điều' },
+                { t: 183, text: 'Trái tim anh vẫn luôn hướng về em thật nhiều' },
+                { t: 198, text: '~~~ ♫ ~~~' },
+                { t: 218, text: 'Hẹn một mai ta gặp lại nhau... chẳng cách rời' },
+                { t: 232, text: 'Hẹn một mai bình yên ghé qua khung trời thanh xuân' },
+                { t: 250, text: '~~~ ♫ ~~~' }
             ]
         }
     ];
-    const audio = document.getElementById('audio-engine');
-    const seekBar = document.getElementById('seek-bar');
+
+   const seekBar = document.getElementById('seek-bar');
     const volBar = document.getElementById('vol-bar');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const coverWrap = document.getElementById('cover-wrap');
     const ccStatus = document.getElementById('cc-status');
     const inlineLyric = document.getElementById('inline-lyric');
-
+    const fullLyricsPanel = document.getElementById('full-lyrics-panel');
+    const ytAudioHost = document.getElementById('yt-audio-host');
     const leftLyricsBox = document.getElementById('side-lyrics-left');
     const rightLyricsBox = document.getElementById('side-lyrics-right');
+    const audio = document.getElementById('audio-player');
 
-    let currentIndex = -1;
-    let isMusicStageActive = false;
-    let planetExpanded = false;
-    let lastLyricIdx = -1;
-    let fallbackTimer = null;
-    let fallbackSec = 0;
-    const audioCache = {};
+    let currentIndex = -1, isPlaying = false, isMusicStageActive = false, planetExpanded = false;
+    let lastLyricIdx = -1, loadSessionId = 0, activeEngine = null, showFullLyrics = true;
+    let ytPlayer = null, ytApiPromise = null, ytTicker = null;
 
-    audio.volume = 0.85;
-    audio.loop = true;
+    function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
 
-    function formatTime(sec, showTenths = false) {
-        if (!isFinite(sec) || sec < 0) return showTenths ? '0:00.0' : '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        const tenths = Math.floor((sec % 1) * 10);
-        return showTenths
-            ? `${m}:${s < 10 ? '0' : ''}${s}.${tenths}`
-            : `${m}:${s < 10 ? '0' : ''}${s}`;
+    function getCurrentPlaybackTime() {
+        if (activeEngine === 'audio') return audio.currentTime || 0;
+        if (activeEngine === 'yt' && ytPlayer && ytPlayer.getCurrentTime) return ytPlayer.getCurrentTime() || 0;
+        return 0;
+    }
+
+    function getCurrentDuration() {
+        if (activeEngine === 'audio') return audio.duration || 0;
+        if (activeEngine === 'yt' && ytPlayer && ytPlayer.getDuration) return ytPlayer.getDuration() || 0;
+        return 0;
+    }
+
+    function toggleFullLyrics() {
+        showFullLyrics = !showFullLyrics;
+        if (currentIndex >= 0) {
+            fullLyricsPanel.classList.toggle('open', showFullLyrics);
+        }
+    }
+
+    function toggleYtStage() {
+        ytAudioHost.classList.toggle('visible');
+    }
+
+    function seekToLyric(sec) {
+        if (currentIndex < 0) return;
+        const song = playlist[currentIndex];
+        const target = Math.max(0, sec + (song.offset || 0));
+        if (activeEngine === 'audio') {
+            audio.currentTime = target;
+            if (audio.paused) audio.play().catch(() => {});
+        } else if (activeEngine === 'yt' && ytPlayer && ytPlayer.seekTo) {
+            ytPlayer.seekTo(target, true);
+            if (ytPlayer.playVideo) ytPlayer.playVideo();
+        }
+        lastLyricIdx = -1;
+        renderLyricAtTime(target);
+    }
+
+    function renderFullLyricsList(song) {
+        fullLyricsPanel.innerHTML = '';
+        song.lyrics.forEach((line, idx) => {
+            const row = document.createElement('div');
+            row.className = 'cc-lyric-row';
+            row.dataset.idx = String(idx);
+            row.onclick = () => seekToLyric(line.t);
+            row.innerHTML = `<span class="cc-lyric-time">${formatTime(line.t)}</span><span class="cc-lyric-text">${formatLyricHtml(line, true)}</span>`;
+            fullLyricsPanel.appendChild(row);
+        });
+        fullLyricsPanel.classList.toggle('open', showFullLyrics);
+        fullLyricsPanel.scrollTop = 0;
     }
 
     function nudgeSync(delta) {
@@ -1342,113 +1778,21 @@ const playlist = [
         const song = playlist[currentIndex];
         song.offset = Math.round(((song.offset || 0) + delta) * 10) / 10;
         lastLyricIdx = -1;
-        renderLyricAtTime(audio.currentTime || 0);
-        const sign = song.offset >= 0 ? '+' : '';
-        ccStatus.textContent = `⚡ Đang phát • Chỉnh nhịp: ${sign}${song.offset}s`;
-    }
-
-    function pickBestTrack(results, song) {
-        if (!results || !results.length) return null;
-        const candidates = results.filter(r => r.previewUrl);
-        if (!candidates.length) return null;
-
-        let best = null;
-        let bestScore = -999;
-
-        for (const item of candidates) {
-            const tName = normalizeText(item.trackName);
-            const aName = normalizeText(item.artistName);
-            let score = 0;
-
-            if (song.matchTitle.some(k => tName.includes(normalizeText(k)))) score += 50;
-            if (song.matchArtist.some(k => aName.includes(normalizeText(k)))) score += 40;
-            if (tName.includes('karaoke') || tName.includes('instrumental') || tName.includes('beat') || tName.includes('cover') || tName.includes('piano')) score -= 35;
-            if (tName.includes('remix') || tName.includes('speed up') || tName.includes('lofi')) score -= 12;
-
-            if (score > bestScore) {
-                bestScore = score;
-                best = item;
-            }
-        }
-        return bestScore >= 40 ? best : candidates[0];
-    }
-
-    function queryItunes(term, country, cb) {
-        const cbName = 'itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-        const script = document.createElement('script');
-        let done = false;
-
-        const timer = setTimeout(() => {
-            if (!done) {
-                done = true;
-                delete window[cbName];
-                script.remove();
-                cb(null);
-            }
-        }, 6500);
-
-        window[cbName] = function(data) {
-            if (done) return;
-            done = true;
-            clearTimeout(timer);
-            delete window[cbName];
-            script.remove();
-            cb(data && data.results ? data.results : null);
-        };
-
-        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=${country}&media=music&entity=song&limit=15&callback=${cbName}`;
-        document.body.appendChild(script);
-    }
-
-    function fetchTrackAudio(song, callback) {
-        const cacheKey = song.title + '|' + song.artist;
-        if (audioCache[cacheKey]) {
-            callback(audioCache[cacheKey]);
-            return;
-        }
-        queryItunes(song.query, song.country || 'VN', (results) => {
-            const best = pickBestTrack(results, song);
-            if (best && best.previewUrl) {
-                audioCache[cacheKey] = best.previewUrl;
-                callback(best.previewUrl);
-                return;
-            }
-            if (song.fallbackQuery) {
-                queryItunes(song.fallbackQuery, 'US', (res2) => {
-                    const best2 = pickBestTrack(res2, song);
-                    if (best2 && best2.previewUrl) {
-                        audioCache[cacheKey] = best2.previewUrl;
-                        callback(best2.previewUrl);
-                    } else {
-                        callback(null);
-                    }
-                });
-            } else {
-                callback(null);
-            }
-        });
+        renderLyricAtTime(getCurrentPlaybackTime());
+        ccStatus.textContent = `♪ Đang phát • Chỉnh nhịp lời: ${song.offset >= 0 ? '+' : ''}${song.offset}s`;
     }
 
     function formatLyricHtml(lineObj, showVi) {
         if (!lineObj) return '';
-        if (showVi && lineObj.vi) {
-            return `${lineObj.text}<span class="lyric-vi">${lineObj.vi}</span>`;
-        }
-        return lineObj.text;
+        return (showVi && lineObj.vi) ? `${lineObj.text}<span class="lyric-vi">${lineObj.vi}</span>` : lineObj.text;
     }
 
     function renderLyricAtTime(sec) {
         if (currentIndex < 0) return;
-        const song = playlist[currentIndex];
-        const lines = song.lyrics;
-        const n = lines.length;
+        const song = playlist[currentIndex], lines = song.lyrics, n = lines.length;
         const syncedSec = sec - (song.offset || 0);
-
         let activeIdx = 0;
-        for (let i = 0; i < n; i++) {
-            if (syncedSec >= lines[i].t) activeIdx = i;
-        }
-
+        for (let i = 0; i < n; i++) if (syncedSec >= lines[i].t) activeIdx = i;
         if (activeIdx === lastLyricIdx) return;
         lastLyricIdx = activeIdx;
 
@@ -1457,25 +1801,27 @@ const playlist = [
         const nextObj = activeIdx + 1 < n ? lines[activeIdx + 1] : { text: '...' };
         const next2Obj = activeIdx + 2 < n ? lines[activeIdx + 2] : { text: nextObj.text === '...' ? '' : '...' };
 
-        // Bên trái: đúng câu đang hát
         document.getElementById('left-song-tag').textContent = song.title;
         document.getElementById('left-lyric-prev').textContent = prevObj.text;
         document.getElementById('left-lyric-active').innerHTML = formatLyricHtml(currObj, true);
         document.getElementById('left-lyric-next').textContent = nextObj.text;
 
-        // Bên phải: dịch xuống 1 dòng nối tiếp liên tục
         document.getElementById('right-song-tag').textContent = song.artist;
         document.getElementById('right-lyric-prev').textContent = currObj.text;
         document.getElementById('right-lyric-active').innerHTML = formatLyricHtml(nextObj, true);
         document.getElementById('right-lyric-next').textContent = next2Obj.text;
 
         const isFiller = currObj.text === '...' || currObj.text.includes('~~~');
-        if (isFiller) {
-            inlineLyric.textContent = currObj.text;
-        } else if (currObj.vi) {
-            inlineLyric.innerHTML = `<div>♪ ${currObj.text} ♪<span class="lyric-vi">${currObj.vi}</span></div>`;
-        } else {
-            inlineLyric.textContent = `♪ ${currObj.text} ♪`;
+        if (isFiller) inlineLyric.textContent = currObj.text;
+        else if (currObj.vi) inlineLyric.innerHTML = `<div>♪ ${currObj.text} ♪<span class="lyric-vi">${currObj.vi}</span></div>`;
+        else inlineLyric.textContent = `♪ ${currObj.text} ♪`;
+
+        const rows = fullLyricsPanel.querySelectorAll('.cc-lyric-row');
+        rows.forEach((r, i) => r.classList.toggle('active', i === activeIdx));
+        const activeRow = rows[activeIdx];
+        if (activeRow && fullLyricsPanel.classList.contains('open')) {
+            const targetTop = activeRow.offsetTop - fullLyricsPanel.clientHeight / 2 + activeRow.clientHeight / 2;
+            fullLyricsPanel.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
         }
     }
 
@@ -1486,122 +1832,1271 @@ const playlist = [
         document.getElementById('right-eq').classList.toggle('paused', !playing);
     }
 
-    function selectSong(idx) {
-        currentIndex = idx;
-        lastLyricIdx = -1;
-        isMusicStageActive = true;
-        planetExpanded = true;
-        clearInterval(fallbackTimer);
+    function stopYtTicker() { if (ytTicker) { clearInterval(ytTicker); ytTicker = null; } }
 
-        const song = playlist[idx];
+    function stopAllEngines() {
+        stopYtTicker();
+        activeEngine = null;
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
+    }
 
-        document.querySelectorAll('.song-card').forEach((c, i) => {
-            c.classList.toggle('playing', i === idx);
+    function raceDirectAudioStreams(ytId, mySession) {
+        return new Promise((resolve) => {
+            const directUrls = [
+                `https://inv.nadeko.net/latest_version?id=${ytId}&itag=140&local=true`,
+                `https://invidious.nerdvpn.de/latest_version?id=${ytId}&itag=140&local=true`,
+                `https://yewtu.be/latest_version?id=${ytId}&itag=140&local=true`,
+                `https://inv.perditum.com/latest_version?id=${ytId}&itag=140&local=true`,
+                `https://invidious.privacyredirect.com/latest_version?id=${ytId}&itag=140&local=true`
+            ];
+            const pipedBases = [
+                'https://api.piped.private.coffee',
+                'https://pipedapi.kavin.rocks',
+                'https://pipedapi.adminforge.de',
+                'https://pipedapi.leptons.xyz'
+            ];
+            let settled = false;
+            const probes = [];
+            const finish = (winUrl) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(globalTimer);
+                probes.forEach(p => { p.onloadedmetadata = null; p.onerror = null; p.src = ''; });
+                resolve(winUrl);
+            };
+            const probeUrl = (url) => {
+                if (settled || mySession !== loadSessionId || !url) return;
+                const p = new Audio();
+                p.preload = 'metadata';
+                probes.push(p);
+                p.onloadedmetadata = () => {
+                    if (!settled && mySession === loadSessionId && isFinite(p.duration) && p.duration > 45) finish(url);
+                };
+                p.src = url;
+            };
+            const globalTimer = setTimeout(() => finish(null), 1800);
+            directUrls.forEach(probeUrl);
+            pipedBases.forEach(async (base) => {
+                const ctrl = new AbortController();
+                const t = setTimeout(() => ctrl.abort(), 1500);
+                try {
+                    const res = await fetch(`${base}/streams/${ytId}`, { signal: ctrl.signal });
+                    clearTimeout(t);
+                    if (!res.ok || settled || mySession !== loadSessionId) return;
+                    const d = await res.json();
+                    if (d && Array.isArray(d.audioStreams) && d.audioStreams.length) {
+                        const best = d.audioStreams.filter(s => s.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+                        if (best) probeUrl(best.url);
+                    }
+                } catch (e) { clearTimeout(t); }
+            });
         });
+    }
 
+    function ensureYouTubeApi() {
+        if (window.YT && window.YT.Player) return Promise.resolve();
+        if (ytApiPromise) return ytApiPromise;
+        ytApiPromise = new Promise((resolve) => {
+            const prev = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') prev(); resolve(); };
+            const s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(s);
+        });
+        return ytApiPromise;
+    }
+
+    function startYtTicker(mySession) {
+        stopYtTicker();
+        ytTicker = setInterval(() => {
+            if (mySession !== loadSessionId || activeEngine !== 'yt' || !ytPlayer) return;
+            const cur = ytPlayer.getCurrentTime ? (ytPlayer.getCurrentTime() || 0) : 0;
+            const dur = ytPlayer.getDuration ? (ytPlayer.getDuration() || 0) : 0;
+            if (dur > 0) {
+                seekBar.value = Math.floor((cur / dur) * 1000);
+                document.getElementById('time-current').textContent = formatTime(cur);
+                document.getElementById('time-total').textContent = formatTime(dur);
+            }
+            renderLyricAtTime(cur);
+        }, 220);
+    }
+
+    async function playViaYouTubeEngine(ytId, mySession) {
+        await ensureYouTubeApi();
+        if (mySession !== loadSessionId) return;
+        if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
+        ytAudioHost.innerHTML = '';
+
+        const params = new URLSearchParams({
+            enablejsapi: '1',
+            autoplay: '1',
+            controls: '1',
+            rel: '0',
+            playsinline: '1'
+        });
+        if (location.protocol.startsWith('http')) {
+            params.set('origin', location.origin);
+        }
+
+        const iframe = document.createElement('iframe');
+        iframe.id = 'yt-audio-inner';
+        iframe.width = '100%';
+        iframe.height = '100%';
+        iframe.frameBorder = '0';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.src = `https://www.youtube.com/embed/${ytId}?${params.toString()}`;
+        ytAudioHost.appendChild(iframe);
+
+        ytPlayer = new YT.Player('yt-audio-inner', {
+            events: {
+                onReady: (e) => {
+                    if (mySession !== loadSessionId) return;
+                    e.target.setVolume(parseInt(volBar.value, 10));
+                    activeEngine = 'yt';
+                    e.target.playVideo();
+                },
+                onStateChange: (e) => {
+                    if (mySession !== loadSessionId) return;
+                    if (e.data === YT.PlayerState.PLAYING) {
+                        activeEngine = 'yt'; isPlaying = true; setPlayingVisuals(true);
+                        ccStatus.textContent = '♪ Đang phát • Full bài';
+                        startYtTicker(mySession);
+                    } else if (e.data === YT.PlayerState.PAUSED) {
+                        isPlaying = false; setPlayingVisuals(false);
+                    } else if (e.data === YT.PlayerState.ENDED) {
+                        stopYtTicker(); nextSong();
+                    }
+                },
+                onError: () => {
+                    if (mySession !== loadSessionId) return;
+                    stopYtTicker(); isPlaying = false; setPlayingVisuals(false);
+                    ytAudioHost.classList.add('visible');
+                    ccStatus.textContent = location.protocol === 'file:'
+                        ? 'Đang phát'
+                        : '⚠ Bài bị giới hạn phát nhúng — bấm Khung phát hoặc Cốc Cốc ↗ để nghe Full';
+                }
+            }
+        });
+    }
+
+    async function selectSong(idx) {
+        currentIndex = idx; lastLyricIdx = -1; isMusicStageActive = true; planetExpanded = true;
+        const song = playlist[idx], mySession = ++loadSessionId;
+
+        document.querySelectorAll('.song-card').forEach((c, i) => c.classList.toggle('playing', i === idx));
         document.getElementById('np-title').textContent = song.title;
         document.getElementById('np-artist').textContent = song.artist;
         document.getElementById('cc-cover').src = song.cover;
-        document.getElementById('full-song-link').href = song.yt;
-        ccStatus.textContent = '⏳ Đang tải âm thanh...';
-        seekBar.value = 0;
-        document.getElementById('time-current').textContent = '0:00.0';
-        document.getElementById('time-total').textContent = '0:30';
+        const cocCocLink = document.getElementById('coccoc-song-link');
+        if (cocCocLink) cocCocLink.href = 'https://nhac.coccoc.com/tim-kiem?q=' + encodeURIComponent(song.title + ' ' + song.artist);
 
+        ccStatus.textContent = '⏳ Đang tải Full bài hát...';
+        seekBar.value = 0;
+        document.getElementById('time-current').textContent = '0:00';
+        document.getElementById('time-total').textContent = '...';
+        renderFullLyricsList(song);
         renderLyricAtTime(0);
         updateSideLyricsPosition();
 
-        fetchTrackAudio(song, (url) => {
-            if (currentIndex !== idx) return;
-            if (url) {
-                audio.src = url;
-                audio.currentTime = 0;
-                audio.play().then(() => {
-                    ccStatus.textContent = '⚡ Đang phát • Không quảng cáo';
-                    setPlayingVisuals(true);
-                }).catch(() => {
-                    ccStatus.textContent = '⚡ Nhấn ▶ để phát nhạc';
+        stopAllEngines();
+        audio.volume = parseInt(volBar.value, 10) / 100;
+
+        const directUrl = await raceDirectAudioStreams(song.ytId, mySession);
+        if (mySession !== loadSessionId) return;
+
+        if (directUrl) {
+            activeEngine = 'audio';
+            audio.src = directUrl;
+            try {
+                await audio.play();
+                if (mySession !== loadSessionId) return;
+                ccStatus.textContent = '♪ Đang phát • Full bài (Không QC)';
+                return;
+            } catch (e) {
+                if (mySession !== loadSessionId) return;
+                if (audio.readyState >= 1) {
+                    ccStatus.textContent = '⏸ Bấm ▶ để phát Full bài';
                     setPlayingVisuals(false);
-                });
-            } else {
-                audio.removeAttribute('src');
-                ccStatus.textContent = '⚠ Chưa có bản preview • Bấm Nghe bản Full ↗';
-                setPlayingVisuals(true);
-                fallbackSec = 0;
-                fallbackTimer = setInterval(() => {
-                    fallbackSec = (fallbackSec + 0.5) % 30;
-                    renderLyricAtTime(fallbackSec);
-                }, 500);
+                    return;
+                }
             }
-        });
+        }
+        await playViaYouTubeEngine(song.ytId, mySession);
     }
 
     function togglePlay() {
-        if (currentIndex < 0) {
-            selectSong(0);
+        if (currentIndex < 0) { selectSong(0); return; }
+        if (activeEngine === 'audio' && audio.src) {
+            audio.paused ? audio.play().catch(() => {}) : audio.pause();
             return;
         }
-        if (audio.src) {
-            if (audio.paused) {
-                audio.play();
-                setPlayingVisuals(true);
-            } else {
-                audio.pause();
-                setPlayingVisuals(false);
-            }
+        if (activeEngine === 'yt' && ytPlayer && ytPlayer.getPlayerState) {
+            ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+            return;
         }
+        selectSong(currentIndex);
     }
 
-    function prevSong() {
-        const next = currentIndex <= 0 ? playlist.length - 1 : currentIndex - 1;
-        selectSong(next);
-    }
-
-    function nextSong() {
-        const next = (currentIndex + 1) % playlist.length;
-        selectSong(next);
-    }
+    function prevSong() { selectSong(currentIndex <= 0 ? playlist.length - 1 : currentIndex - 1); }
+    function nextSong() { selectSong((currentIndex + 1) % playlist.length); }
 
     function stopSong() {
-        audio.pause();
-        audio.currentTime = 0;
-        clearInterval(fallbackTimer);
-        isMusicStageActive = false;
-        planetExpanded = false;
-        lastLyricIdx = -1;
+        loadSessionId++; stopAllEngines();
+        isPlaying = false; isMusicStageActive = false; planetExpanded = false; lastLyricIdx = -1;
         setPlayingVisuals(false);
         document.querySelectorAll('.song-card').forEach(c => c.classList.remove('playing'));
-        ccStatus.textContent = '⚡ Không quảng cáo';
+        ccStatus.textContent = '♪ Chọn bài hát để nghe nhạc';
         inlineLyric.textContent = '♪ Chọn một bài hát bên dưới để bắt đầu ♪';
+        fullLyricsPanel.classList.remove('open');
+        fullLyricsPanel.innerHTML = '';
+        ytAudioHost.classList.remove('visible');
+        seekBar.value = 0;
+        document.getElementById('time-current').textContent = '0:00';
+        document.getElementById('time-total').textContent = '0:00';
         updateSideLyricsPosition();
     }
 
+    audio.addEventListener('play', () => { if (activeEngine === 'audio') { isPlaying = true; setPlayingVisuals(true); } });
+    audio.addEventListener('pause', () => { if (activeEngine === 'audio') { isPlaying = false; setPlayingVisuals(false); } });
+    audio.addEventListener('ended', () => { if (activeEngine === 'audio') nextSong(); });
+    audio.addEventListener('loadedmetadata', () => { if (activeEngine === 'audio') document.getElementById('time-total').textContent = formatTime(audio.duration || 0); });
     audio.addEventListener('timeupdate', () => {
-        if (isFinite(audio.duration) && audio.duration > 0) {
-            seekBar.value = (audio.currentTime / audio.duration) * 100;
-            document.getElementById('time-current').textContent = formatTime(audio.currentTime, true);
-            document.getElementById('time-total').textContent = formatTime(audio.duration);
-            renderLyricAtTime(audio.currentTime);
+        if (activeEngine !== 'audio') return;
+        const cur = audio.currentTime || 0, dur = audio.duration || 0;
+        if (dur > 0) {
+            seekBar.value = Math.floor((cur / dur) * 1000);
+            document.getElementById('time-current').textContent = formatTime(cur);
         }
+        renderLyricAtTime(cur);
     });
 
     seekBar.addEventListener('input', () => {
-        if (isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (seekBar.value / 100) * audio.duration;
+        const dur = getCurrentDuration();
+        if (dur > 0) {
+            const target = (seekBar.value / 1000) * dur;
+            if (activeEngine === 'audio') audio.currentTime = target;
+            else if (activeEngine === 'yt' && ytPlayer && ytPlayer.seekTo) ytPlayer.seekTo(target, true);
             lastLyricIdx = -1;
-            renderLyricAtTime(audio.currentTime);
+            renderLyricAtTime(target);
         }
     });
 
     volBar.addEventListener('input', () => {
-        audio.volume = parseFloat(volBar.value);
+        const vol = parseInt(volBar.value, 10);
+        audio.volume = vol / 100;
+        if (ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(vol);
+    });
+    // ==================== 2. HIỆU ỨNG PROFILE HEADER (LUFFY GEAR 2-3-4-5 & MÈO RƯỢT ĐUỔI) ====================
+    (function initProfileEffects() {
+        const header = document.getElementById('profile-header');
+        const pCanvas = document.getElementById('profile-fx-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let pw = 0, ph = 0, pTick = 0;
+
+        let clickCount = 0, gear = 0, gearBannerTimer = 0, gearBannerText = '';
+        const gearLabels = ['👒 Mũ Rơm', '💨 GEAR 2!', '👊 GEAR 3!', '🔥 GEAR 4: BOUNCEMAN!', '⚡ GEAR 5: NIKA!'];
+        const dust = [], stars = [];
+
+        const runner = { x: 110, y: 0, vy: 0, dir: 1, speed: 2.35, phase: 0, jumping: false, boostTimer: 0, stretchTimer: 0 };
+        const cat = { x: 36, y: 0, vy: 0, dir: 1, phase: 0, jumping: false, pendingJump: 0, emote: '', emoteTimer: 0, pounceCd: 0 };
+
+        function resizeProfileCanvas() {
+            pw = pCanvas.width = header.clientWidth;
+            ph = pCanvas.height = header.clientHeight;
+            stars.length = 0;
+            for (let i = 0; i < 28; i++) {
+                stars.push({ x: Math.random() * pw, y: Math.random() * (ph - 26), r: Math.random() * 1.4 + 0.4, p: Math.random() * Math.PI * 2, s: Math.random() * 0.04 + 0.015 });
+            }
+        }
+
+        function spawnDust(x, y, count, color = 'rgba(226,232,240,0.65)', rise = false) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.PI + (Math.random() - 0.5) * Math.PI, sp = Math.random() * 2.1 + 0.5;
+                dust.push({
+                    x: x + (Math.random() - 0.5) * 8, y: y + (Math.random() - 0.5) * 4,
+                    vx: rise ? (Math.random() - 0.5) * 0.9 : Math.cos(a) * sp,
+                    vy: rise ? -(Math.random() * 1.5 + 0.6) : -Math.abs(Math.sin(a) * sp) - 0.15,
+                    r: rise ? (Math.random() * 4 + 2.2) : (Math.random() * 3.2 + 1.5), alpha: 0.9, color
+                });
+            }
+        }
+
+        function triggerJump(superJump = false) {
+            if (!runner.jumping || superJump) {
+                runner.jumping = true;
+                runner.vy = superJump ? (gear >= 3 ? -7.4 : -6.6) : -5.2;
+                cat.pendingJump = 7;
+                if (superJump) {
+                    runner.stretchTimer = 28; runner.boostTimer = 45;
+                    const cols = ['rgba(253,224,71,0.9)', 'rgba(255,228,230,0.85)', 'rgba(248,113,113,0.85)', 'rgba(239,68,68,0.85)', 'rgba(255,255,255,0.9)'];
+                    spawnDust(runner.x, ph - 10, 10, cols[gear], false);
+                } else {
+                    spawnDust(runner.x, ph - 10, 4, 'rgba(226,232,240,0.65)', false);
+                }
+            }
+        }
+
+        header.addEventListener('click', () => {
+            clickCount++;
+            triggerJump(true);
+            if (clickCount >= 3) {
+                clickCount = 0;
+                gear = (gear + 1) % 5;
+                gearBannerTimer = 95;
+                gearBannerText = gearLabels[gear];
+                const burstCols = ['rgba(253,224,71,0.9)', 'rgba(255,228,230,0.9)', 'rgba(239,68,68,0.85)', 'rgba(220,38,38,0.9)', 'rgba(255,255,255,0.95)'];
+                spawnDust(runner.x, ph - 10 + runner.y - 20, 22, burstCols[gear], gear === 1 || gear === 3);
+                cat.jumping = true; cat.vy = -4.6; cat.emote = '!?'; cat.emoteTimer = 48;
+            }
+        });
+
+        function drawCat(c, x, groundY, yOff, dir, phase, jumping, emote, emoteTimer, tick) {
+            c.save();
+            c.translate(x, groundY + yOff);
+            const sh = Math.max(0.4, 1 + yOff / 55);
+            c.save(); c.translate(0, -yOff);
+            c.fillStyle = 'rgba(4,8,22,0.34)';
+            c.beginPath(); c.ellipse(0, 2, 10 * sh, 2.6 * sh, 0, 0, Math.PI * 2); c.fill();
+            c.restore();
+
+            c.scale(dir, 1);
+            const run = jumping ? 0.9 : Math.sin(phase);
+            c.translate(0, jumping ? -2 : Math.abs(Math.cos(phase)) * -2.6);
+
+            const wag = Math.sin(tick * 0.22) * 4;
+            c.strokeStyle = '#f59e0b'; c.lineWidth = 3; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-9, -9); c.quadraticCurveTo(-17, -14 + wag, -14, -22 + wag * 0.5); c.stroke();
+
+            c.lineWidth = 2.6;
+            c.strokeStyle = '#d97706';
+            c.beginPath(); c.moveTo(-6, -6); c.lineTo(-7 - run * 5, -1); c.moveTo(5, -6); c.lineTo(6 + run * 5, -1); c.stroke();
+            c.strokeStyle = '#f59e0b';
+            c.beginPath(); c.moveTo(-3, -6); c.lineTo(-3 + run * 5, -1); c.moveTo(7, -6); c.lineTo(9 - run * 4, -1); c.stroke();
+            c.fillStyle = '#fffbeb';
+            [[-7 - run * 5, -1], [6 + run * 5, -1], [-3 + run * 5, -1], [9 - run * 4, -1]].forEach(p => {
+                c.beginPath(); c.arc(p[0], p[1], 1.5, 0, Math.PI * 2); c.fill();
+            });
+
+            c.fillStyle = '#f59e0b'; c.beginPath(); c.ellipse(0, -9, 10.5, 5.8, 0, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fef3c7'; c.beginPath(); c.ellipse(1, -6.5, 6.5, 2.8, 0, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#b45309'; c.lineWidth = 1.4;
+            c.beginPath(); c.moveTo(-4, -14); c.lineTo(-3, -10.5); c.moveTo(0, -14.5); c.lineTo(0.5, -10.5); c.moveTo(4, -14); c.lineTo(3.5, -10.5); c.stroke();
+
+            c.fillStyle = '#f59e0b'; c.beginPath(); c.arc(9.5, -14.5, 6.5, 0, Math.PI * 2); c.fill();
+            c.beginPath();
+            c.moveTo(5.5, -19); c.lineTo(4.2, -25.5); c.lineTo(9.5, -20.5);
+            c.moveTo(10, -20.5); c.lineTo(13.8, -25.5); c.lineTo(14.8, -18.5);
+            c.fill();
+            c.fillStyle = '#fda4af';
+            c.beginPath();
+            c.moveTo(5.8, -19.5); c.lineTo(5.2, -23.5); c.lineTo(8.2, -20.2);
+            c.moveTo(11, -20); c.lineTo(13.2, -23.5); c.lineTo(13.8, -19);
+            c.fill();
+
+            c.fillStyle = '#0f172a'; c.beginPath(); c.arc(12.2, -15.2, 1.35, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(12.6, -15.6, 0.45, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fb7185'; c.beginPath(); c.arc(15.2, -13.6, 1.0, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 0.7;
+            c.beginPath(); c.moveTo(13.5, -13.2); c.lineTo(18.5, -14); c.moveTo(13.5, -12.6); c.lineTo(18.2, -12.2); c.stroke();
+            c.restore();
+
+            if (emoteTimer > 0 && emote) {
+                c.save(); c.font = 'bold 10.5px Inter, sans-serif'; c.textAlign = 'center';
+                c.fillStyle = `rgba(254,240,138,${Math.min(1, emoteTimer / 14)})`;
+                c.fillText(emote, x, Math.max(14, groundY + yOff - 28));
+                c.restore();
+            }
+        }
+
+        function drawRunner(c, x, groundY, yOff, dir, phase, jumping, stretchT, gearMode, tick) {
+            c.save();
+            c.translate(x, groundY + yOff);
+            const isG2 = gearMode === 1, isG3 = gearMode === 2, isG4 = gearMode === 3, isG5 = gearMode === 4;
+
+            if (isG2 || isG4 || isG5) {
+                const auraR = isG4 ? 46 : (isG5 ? 42 : 34);
+                const auraG = c.createRadialGradient(0, -26, 6, 0, -26, auraR);
+                const pulse = 0.28 + 0.12 * Math.sin(tick * 0.2);
+                if (isG5) { auraG.addColorStop(0, `rgba(255,255,255,${pulse * 1.5})`); auraG.addColorStop(0.55, `rgba(224,242,254,${pulse})`); auraG.addColorStop(1, 'rgba(255,255,255,0)'); }
+                else if (isG4) { auraG.addColorStop(0, `rgba(239,68,68,${pulse * 1.25})`); auraG.addColorStop(0.55, `rgba(127,29,29,${pulse * 0.85})`); auraG.addColorStop(1, 'rgba(0,0,0,0)'); }
+                else { auraG.addColorStop(0, `rgba(251,113,133,${pulse * 1.15})`); auraG.addColorStop(0.6, `rgba(255,228,230,${pulse * 0.5})`); auraG.addColorStop(1, 'rgba(255,255,255,0)'); }
+                c.fillStyle = auraG; c.beginPath(); c.arc(0, -26, auraR, 0, Math.PI * 2); c.fill();
+            }
+
+            const shadowScale = Math.max(0.35, 1 + yOff / 65) * (isG4 ? 1.3 : 1);
+            c.save(); c.translate(0, -yOff);
+            c.fillStyle = 'rgba(4,8,22,0.38)';
+            c.beginPath(); c.ellipse(0, 2, 12 * shadowScale, 3.2 * shadowScale, 0, 0, Math.PI * 2); c.fill();
+            c.restore();
+
+            c.scale(dir, 1);
+            const runCycle = jumping ? 0.8 : Math.sin(phase);
+            c.translate(0, jumping ? 0 : Math.abs(Math.cos(phase)) * (isG4 ? -5.5 : -3.5));
+
+            if (isG2) {
+                c.strokeStyle = 'rgba(255,228,230,0.55)'; c.lineWidth = 1.6;
+                c.beginPath();
+                c.moveTo(-14, -30); c.lineTo(-28 - (tick % 6), -30);
+                c.moveTo(-12, -20); c.lineTo(-25 - ((tick + 3) % 6), -20);
+                c.moveTo(-14, -10); c.lineTo(-24 - ((tick + 1) % 5), -10);
+                c.stroke();
+            }
+
+            const armStretch = stretchT > 0 ? Math.sin((stretchT / 28) * Math.PI) * 24 : 0;
+            const skin = isG2 ? '#fda4af' : '#fcd5b0', skinBack = isG2 ? '#fb7185' : '#f8c9a0';
+
+            if (isG4 || isG5) {
+                c.strokeStyle = isG5 ? 'rgba(255,255,255,0.92)' : 'rgba(241,245,249,0.78)';
+                c.lineWidth = isG4 ? 4.8 : 4.2; c.lineCap = 'round';
+                const mOff = Math.sin(tick * 0.16) * 3.5;
+                c.beginPath(); c.moveTo(-19, -20 + mOff); c.quadraticCurveTo(-24, -40, -6, -44 + mOff * 0.5); c.quadraticCurveTo(10, -45, 17, -34); c.stroke();
+                c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-19, -20 + mOff, 3.3, 0, Math.PI * 2); c.arc(17, -34, 3, 0, Math.PI * 2); c.fill();
+
+                c.save(); c.translate(isG4 ? -12 : -8, -24); c.rotate(0.55);
+                c.fillStyle = '#facc15'; c.beginPath(); c.ellipse(0, 0, 9.5, 4.2, 0, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#dc2626'; c.fillRect(-4, -1.2, 8, 2.4);
+                c.restore();
+            }
+
+            c.strokeStyle = isG4 ? '#1e1b2e' : skinBack; c.lineWidth = isG4 ? 4.4 : 3.6; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-2, -10); c.lineTo(-2 - runCycle * (isG4 ? 5 : 7), -2); c.stroke();
+
+            c.fillStyle = isG5 ? '#f1f5f9' : '#2563eb';
+            c.beginPath(); c.roundRect(isG4 ? -8 : -6.5, -15, isG4 ? 16 : 13, 8, 2.5); c.fill();
+            c.fillStyle = isG5 ? '#cbd5e1' : '#e2e8f0'; c.fillRect(-6.5, -9, 5.5, 2); c.fillRect(1, -9, 5.5, 2);
+
+            c.strokeStyle = isG4 ? '#1e1b2e' : skin; c.lineWidth = isG4 ? 4.4 : 3.6;
+            c.beginPath(); c.moveTo(2, -10); c.lineTo(2 + runCycle * (isG4 ? 5.5 : 8), -2); c.stroke();
+
+            c.fillStyle = isG5 ? '#64748b' : '#92400e';
+            c.fillRect(-4 - runCycle * (isG4 ? 5 : 7), -2.5, 5.5, 2.2);
+            c.fillRect(0 + runCycle * (isG4 ? 5.5 : 8), -2.5, 5.5, 2.2);
+
+            if (isG4) {
+                c.fillStyle = '#fca5a5'; c.beginPath(); c.ellipse(0, -24, 13.5, 11.5, 0, 0, Math.PI * 2); c.fill();
+                c.strokeStyle = '#991b1b'; c.lineWidth = 2.6;
+                c.beginPath(); c.arc(-5, -27, 5, 0.2, 2.5); c.arc(5, -27, 5, 0.6, 2.9); c.stroke();
+                c.fillStyle = '#dc2626'; c.fillRect(-10, -28, 4, 11); c.fillRect(6, -28, 4, 11);
+                c.fillStyle = '#facc15'; c.fillRect(-8, -16, 16, 2.6);
+            } else {
+                c.fillStyle = isG5 ? '#f8fafc' : '#dc2626'; c.beginPath(); c.roundRect(-7, -27, 14, 13, 3.5); c.fill();
+                c.fillStyle = isG5 ? '#a855f7' : '#facc15'; c.fillRect(-7, -16, 14, 2.6);
+            }
+
+            c.strokeStyle = isG4 ? '#1e1b2e' : skinBack; c.lineWidth = isG4 ? 5.5 : 3.2;
+            c.beginPath(); c.moveTo(isG4 ? -11 : -5, -25); c.lineTo((isG4 ? -17 : -10) - runCycle * 4, -18); c.stroke();
+
+            if (isG3) {
+                c.strokeStyle = '#1e1b2e'; c.lineWidth = 5.5;
+                c.beginPath(); c.moveTo(5, -24); c.lineTo(15 + runCycle * 3 + armStretch * 0.7, -22); c.stroke();
+                const fx = 21 + runCycle * 3 + armStretch * 0.7, fy = -22;
+                const fg = c.createRadialGradient(fx - 3, fy - 3, 2, fx, fy, 11);
+                fg.addColorStop(0, '#475569'); fg.addColorStop(0.55, '#1e1b2e'); fg.addColorStop(1, '#7f1d1d');
+                c.fillStyle = fg; c.beginPath(); c.arc(fx, fy, 10.5, 0, Math.PI * 2); c.fill();
+                c.strokeStyle = '#ef4444'; c.lineWidth = 1.4; c.stroke();
+            } else if (isG4) {
+                c.strokeStyle = '#1e1b2e'; c.lineWidth = 6;
+                c.beginPath(); c.moveTo(10, -25); c.lineTo(17 + runCycle * 3 + armStretch * 0.6, -21); c.stroke();
+                c.fillStyle = '#1e1b2e'; c.strokeStyle = '#ef4444'; c.lineWidth = 1.3;
+                c.beginPath(); c.arc(19 + runCycle * 3 + armStretch * 0.6, -21, 5.2, 0, Math.PI * 2); c.fill(); c.stroke();
+            } else {
+                c.strokeStyle = skin; c.lineWidth = 3.3;
+                c.beginPath(); c.moveTo(5, -24); c.lineTo(11 + runCycle * 4 + armStretch, -21 - armStretch * 0.25); c.stroke();
+                if (armStretch > 4) {
+                    c.fillStyle = skin; c.beginPath(); c.arc(12 + runCycle * 4 + armStretch, -21 - armStretch * 0.25, 3.5, 0, Math.PI * 2); c.fill();
+                }
+            }
+
+            const headY = isG4 ? -39 : -34;
+            c.fillStyle = skin; c.beginPath(); c.arc(0, headY, isG4 ? 7.8 : 8.2, 0, Math.PI * 2); c.fill();
+
+            if (isG5) {
+                c.fillStyle = '#ffffff'; const fT = Math.sin(tick * 0.22) * 2;
+                c.beginPath(); c.arc(0, headY - 2, 9.6, Math.PI * 0.9, Math.PI * 2.1); c.fill();
+                c.beginPath(); c.moveTo(-9, headY - 2); c.quadraticCurveTo(-14, headY - 12 + fT, -5, headY - 8); c.quadraticCurveTo(0, headY - 17 - fT, 4, headY - 9); c.quadraticCurveTo(11, headY - 14 + fT, 10, headY - 1); c.closePath(); c.fill();
+            } else {
+                c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, headY - 2, isG4 ? 8.8 : 8.4, Math.PI * 0.88, Math.PI * 2.12); c.fill();
+                c.beginPath();
+                c.moveTo(-7, headY - 2); c.lineTo(-10, headY + 2); c.lineTo(-5, headY + 1);
+                c.moveTo(6, headY - 2); c.lineTo(9.5, headY + 1.5); c.lineTo(5, headY + 1);
+                if (isG4) { c.moveTo(-5, headY - 8); c.lineTo(-8, headY - 14); c.lineTo(-1, headY - 9); c.moveTo(1, headY - 9); c.lineTo(5, headY - 14); c.lineTo(7, headY - 8); } 
+                c.fill();
+            }
+
+            c.fillStyle = isG5 ? '#ef4444' : '#0f172a'; c.beginPath(); c.arc(3.2, headY, 1.35, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(3, headY + 3.2, isG5 ? 3.4 : 2.6, 0, Math.PI); c.fill();
+
+            if (!isG4 && !isG5) {
+                c.save(); c.translate(0, headY - 5.5);
+                c.rotate(jumping ? -0.14 : (isG2 ? -0.18 : Math.sin(phase) * 0.05));
+                c.fillStyle = '#facc15'; c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.fill();
+                c.beginPath(); c.arc(0, 1.5, 8.2, Math.PI, Math.PI * 2); c.fill();
+                c.fillStyle = '#dc2626'; c.fillRect(-8, -1.6, 16, 2.8);
+                c.strokeStyle = '#ca8a04'; c.lineWidth = 0.9; c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.stroke();
+                c.restore();
+            }
+
+            if ((isG5 || isG4) && tick % 9 < 4) {
+                c.strokeStyle = isG5 ? '#ffffff' : '#f87171'; c.lineWidth = 1.3;
+                c.beginPath(); c.moveTo(-16, -14); c.lineTo(-22, -22); c.lineTo(-17, -27); c.moveTo(14, -12); c.lineTo(21, -19); c.lineTo(16, -26); c.stroke();
+            }
+            c.restore();
+        }
+
+        function animateProfile() {
+            pTick++;
+            pCtx.clearRect(0, 0, pw, ph);
+
+            for (const s of stars) {
+                s.p += s.s;
+                pCtx.fillStyle = `rgba(219,234,254,${0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.p))})`;
+                pCtx.beginPath(); pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); pCtx.fill();
+            }
+
+            const groundY = ph - 10;
+            pCtx.strokeStyle = 'rgba(147,197,253,0.22)'; pCtx.lineWidth = 1.5;
+            pCtx.beginPath();
+            for (let x = 0; x <= pw; x += 14) {
+                const wy = groundY + Math.sin(x * 0.03 + pTick * 0.06) * 2;
+                x === 0 ? pCtx.moveTo(x, wy) : pCtx.lineTo(x, wy);
+            }
+            pCtx.stroke();
+
+            const gearSpeeds = [1.0, 1.55, 0.95, 1.32, 1.3];
+            const curSpeed = runner.speed * (runner.boostTimer > 0 ? 1.5 : 1) * gearSpeeds[gear];
+            if (runner.boostTimer > 0) runner.boostTimer--;
+            if (runner.stretchTimer > 0) runner.stretchTimer--;
+
+            runner.x += runner.dir * curSpeed;
+            runner.phase += (runner.boostTimer > 0 ? 0.34 : 0.24) * gearSpeeds[gear];
+            if (runner.x > pw - 30) { runner.x = pw - 30; runner.dir = -1; }
+            if (runner.x < 30) { runner.x = 30; runner.dir = 1; }
+
+            if (!runner.jumping && gear === 3) {
+                runner.jumping = true; runner.vy = -4.6;
+                spawnDust(runner.x, groundY, 3, 'rgba(241,245,249,0.75)', true);
+            } else if (!runner.jumping && Math.random() < 0.011) {
+                triggerJump(false);
+            }
+
+            if (runner.jumping) {
+                runner.y += runner.vy; runner.vy += 0.44;
+                const minY = -Math.max(16, groundY - 62);
+                if (runner.y < minY) { runner.y = minY; if (runner.vy < 0) runner.vy = 0; }
+                if (runner.y >= 0) {
+                    runner.y = 0; runner.vy = 0; runner.jumping = false;
+                    spawnDust(runner.x, groundY, gear === 2 ? 7 : 4, gear === 4 ? 'rgba(255,255,255,0.85)' : 'rgba(226,232,240,0.65)', false);
+                }
+            } else if (pTick % 12 === 0) {
+                spawnDust(runner.x - runner.dir * 6, groundY, 1, 'rgba(226,232,240,0.55)', false);
+            }
+
+            if ((gear === 1 && pTick % 4 === 0) || (gear === 3 && pTick % 7 === 0)) {
+                spawnDust(runner.x, groundY + runner.y - 22, 1, gear === 1 ? 'rgba(255,241,242,0.72)' : 'rgba(241,245,249,0.62)', true);
+            }
+
+            const dx = runner.x - cat.x, dist = Math.abs(dx);
+            cat.dir = dx >= 0 ? 1 : -1;
+            if (cat.pounceCd > 0) cat.pounceCd--;
+            if (cat.emoteTimer > 0) cat.emoteTimer--;
+
+            if (dist > 34) {
+                cat.x += cat.dir * Math.min(dist * 0.085, curSpeed * 1.12 + 0.5);
+                cat.phase += 0.32;
+            } else if (cat.pounceCd <= 0 && !cat.jumping) {
+                cat.jumping = true; cat.vy = -4.5; cat.pounceCd = 60;
+                cat.emote = 'Meow! 🐾'; cat.emoteTimer = 42;
+                runner.boostTimer = Math.max(runner.boostTimer, 24);
+                spawnDust(cat.x, groundY, 3, 'rgba(254,240,138,0.7)', false);
+            }
+            if (cat.x > pw - 24) cat.x = pw - 24;
+            if (cat.x < 24) cat.x = 24;
+
+            if (cat.pendingJump > 0) {
+                cat.pendingJump--;
+                if (cat.pendingJump === 0 && !cat.jumping) { cat.jumping = true; cat.vy = -5.4; }
+            }
+            if (cat.jumping) {
+                cat.y += cat.vy; cat.vy += 0.42;
+                const catMinY = -Math.max(16, groundY - 40);
+                if (cat.y < catMinY) { cat.y = catMinY; if (cat.vy < 0) cat.vy = 0; }
+                if (cat.y >= 0) { cat.y = 0; cat.vy = 0; cat.jumping = false; }
+            }
+
+            for (let i = dust.length - 1; i >= 0; i--) {
+                const d = dust[i];
+                d.x += d.vx; d.y += d.vy; d.alpha -= 0.03;
+                if (d.alpha <= 0) { dust.splice(i, 1); continue; }
+                pCtx.save(); pCtx.globalAlpha = d.alpha; pCtx.fillStyle = d.color;
+                pCtx.beginPath(); pCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); pCtx.fill(); pCtx.restore();
+            }
+
+            drawCat(pCtx, cat.x, groundY, cat.y, cat.dir, cat.phase, cat.jumping, cat.emote, cat.emoteTimer, pTick);
+            drawRunner(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, runner.stretchTimer, gear, pTick);
+
+            if (gearBannerTimer > 0) {
+                gearBannerTimer--;
+                const bAlpha = Math.min(1, gearBannerTimer / 20);
+                pCtx.save(); pCtx.font = 'bold 12px Inter, sans-serif'; pCtx.textAlign = 'center';
+                pCtx.fillStyle = gear === 4 ? `rgba(255,255,255,${bAlpha})` : (gear === 3 ? `rgba(252,165,165,${bAlpha})` : `rgba(253,224,71,${bAlpha})`);
+                pCtx.shadowColor = 'rgba(0,0,0,0.75)'; pCtx.shadowBlur = 6;
+                pCtx.fillText(gearBannerText, runner.x, Math.max(18, groundY + runner.y - 52));
+                pCtx.restore();
+            }
+            requestAnimationFrame(animateProfile);
+        }
+
+        window.addEventListener('resize', resizeProfileCanvas);
+        resizeProfileCanvas();
+        animateProfile();
+    })();
+
+    // ==================== 3. MODAL CẢNH PHIM & GAME (DOUBLE CLICK) ====================
+    const sceneCatalog = {
+        silksong: {
+            title: 'Hollow Knight: Silksong',
+            sub: 'Game Metroidvania • Vương quốc Pharloom',
+            ytQuery: 'Hollow Knight Silksong gameplay scenes trailer',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Hang Rêu Pharloom',
+                    desc: 'Hornet lướt qua những sợi tơ lụa phát sáng giữa Hang Rêu cổ xưa ngập tràn bào tử ánh sáng.',
+                    quote: '"Vươn lên đỉnh cao của vương quốc bị cai trị bởi Tơ và Nhạc."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#071b18'); g.addColorStop(0.6, '#10342b'); g.addColorStop(1, '#040d0c');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Sợi tơ lụa
+                        c.strokeStyle = 'rgba(226, 245, 255, 0.35)';
+                        for (let i = 0; i < 9; i++) {
+                            c.lineWidth = i % 2 ? 1.2 : 0.7;
+                            c.beginPath();
+                            c.moveTo(i * w / 8, 0);
+                            c.quadraticCurveTo(w * 0.5 + Math.sin(t * 0.02 + i) * 35, h * 0.5, (i + 1) * w / 9, h);
+                            c.stroke();
+                        }
+                        // Bào tử phát sáng
+                        for (let i = 0; i < 36; i++) {
+                            const x = ((i * 73 + t * 0.7) % (w + 40)) - 20;
+                            const y = ((i * 47 + Math.sin(t * 0.03 + i) * 24) % h + h) % h;
+                            c.fillStyle = `rgba(134, 239, 172, ${0.35 + 0.45 * Math.sin(t * 0.05 + i)})`;
+                            c.beginPath(); c.arc(x, y, (i % 3) + 1.2, 0, Math.PI * 2); c.fill();
+                        }
+                        // Bóng dáng Hornet lướt kim
+                        const hx = w * 0.5 + Math.sin(t * 0.04) * 90;
+                        const hy = h * 0.56 + Math.cos(t * 0.06) * 18;
+                        c.save(); c.translate(hx, hy);
+                        c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 2.5;
+                        c.beginPath(); c.moveTo(-65, 8); c.lineTo(55, -14); c.stroke();
+                        c.fillStyle = '#b91c1c';
+                        c.beginPath(); c.moveTo(0, -10); c.lineTo(-22, 34); c.lineTo(22, 34); c.closePath(); c.fill();
+                        c.fillStyle = '#f8fafc';
+                        c.beginPath(); c.moveTo(-12, -10); c.lineTo(-16, -34); c.lineTo(-3, -18); c.lineTo(3, -18); c.lineTo(16, -34); c.lineTo(12, -10); c.closePath(); c.fill();
+                        c.restore();
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Tháp Chuông Vàng',
+                    desc: 'Những chiếc chuông khổng lồ vang vọng trong ánh hoàng hôn rực lửa trên con đường tiến về Citadel.',
+                    quote: '"Shaw! Điệu vũ của kim chỉ không bao giờ ngừng lại."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#1f0b12'); g.addColorStop(0.55, '#5b1e23'); g.addColorStop(1, '#18080b');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        for (let i = 0; i < 4; i++) {
+                            const bx = w * (0.2 + i * 0.2);
+                            const swing = Math.sin(t * 0.03 + i) * 0.12;
+                            c.save(); c.translate(bx, 0); c.rotate(swing);
+                            c.strokeStyle = '#fbbf24'; c.lineWidth = 2;
+                            c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 75 + i * 10); c.stroke();
+                            c.fillStyle = '#d97706';
+                            c.beginPath(); c.arc(0, 95 + i * 10, 24, Math.PI, 0); c.lineTo(30, 125 + i * 10); c.lineTo(-30, 125 + i * 10); c.closePath(); c.fill();
+                            c.restore();
+                        }
+                        for (let i = 0; i < 28; i++) {
+                            const x = (i * 59 + t * 1.1) % w;
+                            const y = h - ((i * 37 + t * 1.4) % h);
+                            c.fillStyle = 'rgba(251, 191, 36, 0.7)';
+                            c.fillRect(x, y, 3, 3);
+                        }
+                    }
+                }
+            ]
+        },
+        minecraft: {
+            title: 'Minecraft',
+            sub: 'Game Sandbox • Thế giới khối vuông & AI Club Project',
+            ytQuery: 'Minecraft cinematic shader sunset scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Hoàng hôn khối vuông',
+                    desc: 'Mặt trời vuông từ từ lặn sau những ngọn đồi cỏ xanh, đèn đuốc bập bùng và đom đóm XP bay lượn.',
+                    quote: '"Mọi công trình vĩ đại đều bắt đầu từ khối gỗ đầu tiên."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#1e3a8a'); g.addColorStop(0.55, '#ea580c'); g.addColorStop(1, '#fbbf24');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Mặt trời vuông
+                        const sy = h * 0.42 + Math.sin(t * 0.015) * 14;
+                        c.fillStyle = '#fef08a'; c.fillRect(w * 0.5 - 28, sy - 28, 56, 56);
+                        // Mây khối
+                        c.fillStyle = 'rgba(255,255,255,0.75)';
+                        for (let i = 0; i < 4; i++) {
+                            const cx = ((i * 190 + t * 0.6) % (w + 140)) - 120;
+                            c.fillRect(cx, 35 + i * 18, 95, 18);
+                        }
+                        // Đồi khối vuông
+                        const blk = 26;
+                        for (let x = 0; x < w; x += blk) {
+                            const top = h - (3 + Math.floor(Math.sin(x * 0.012) * 1.6 + 1.6)) * blk;
+                            c.fillStyle = '#16a34a'; c.fillRect(x, top, blk, blk * 0.35);
+                            c.fillStyle = '#78350f'; c.fillRect(x, top + blk * 0.35, blk, h - top);
+                        }
+                        // Cây sồi khối vuông
+                        c.fillStyle = '#5c3a21'; c.fillRect(w * 0.22, h - 165, 22, 70);
+                        c.fillStyle = '#15803d'; c.fillRect(w * 0.22 - 30, h - 210, 82, 52);
+                        // Đom đóm XP
+                        for (let i = 0; i < 18; i++) {
+                            const x = (i * 61 + t * 0.8) % w;
+                            const y = h * 0.65 + Math.sin(t * 0.05 + i) * 30;
+                            c.fillStyle = 'rgba(163, 230, 53, 0.85)';
+                            c.fillRect(x, y, 5, 5);
+                        }
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Đêm sao & Cổng Nether',
+                    desc: 'Ánh sáng tím huyền ảo của Cổng Nether phát sáng giữa màn đêm đầy sao và hạt phép bay lơ lửng.',
+                    quote: '"Đừng đào thẳng xuống dưới!"',
+                    draw(c, w, h, t) {
+                        c.fillStyle = '#070b1e'; c.fillRect(0, 0, w, h);
+                        for (let i = 0; i < 50; i++) {
+                            c.fillStyle = `rgba(255,255,255,${0.3 + 0.5 * Math.sin(t * 0.05 + i)})`;
+                            c.fillRect((i * 83) % w, (i * 39) % (h * 0.65), 2.5, 2.5);
+                        }
+                        c.fillStyle = '#14532d'; c.fillRect(0, h - 55, w, 55);
+                        // Khung Obsidian
+                        const px = w * 0.5 - 52, py = h - 210;
+                        c.fillStyle = '#1e1b2e'; c.fillRect(px, py, 104, 155);
+                        const pg = c.createRadialGradient(w * 0.5, py + 78, 6, w * 0.5, py + 78, 68);
+                        pg.addColorStop(0, '#e879f9'); pg.addColorStop(0.6, '#9333ea'); pg.addColorStop(1, '#3b0764');
+                        c.fillStyle = pg; c.fillRect(px + 18, py + 18, 68, 119);
+                        for (let i = 0; i < 24; i++) {
+                            const ang = t * 0.03 + i;
+                            const dist = 15 + ((t * 0.9 + i * 11) % 75);
+                            c.fillStyle = 'rgba(216, 180, 254, 0.85)';
+                            c.fillRect(w * 0.5 + Math.cos(ang) * dist, py + 78 + Math.sin(ang) * dist, 4, 4);
+                        }
+                    }
+                }
+            ]
+        },
+        stardew: {
+            title: 'Stardew Valley',
+            sub: 'Game Nông trại • Thị trấn Pelican yên bình',
+            ytQuery: 'Stardew Valley peaceful farm spring scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Mùa Xuân hoa anh đào',
+                    desc: 'Cánh hoa anh đào nhẹ rơi trên mảnh vườn xanh mướt, khói bếp ấm áp bay lên cùng chú Junimo tinh nghịch.',
+                    quote: '"Rời xa phố thị ồn ào để tìm lại nhịp sống bình yên."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#60a5fa'); g.addColorStop(0.65, '#bae6fd'); g.addColorStop(1, '#fef3c7');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        c.fillStyle = '#4ade80'; c.fillRect(0, h * 0.62, w, h * 0.38);
+                        // Luống cây
+                        c.fillStyle = '#92400e'; c.fillRect(w * 0.1, h * 0.72, 180, 58);
+                        for (let i = 0; i < 6; i++) {
+                            c.fillStyle = '#16a34a';
+                            c.beginPath(); c.arc(w * 0.13 + i * 28, h * 0.76, 9, 0, Math.PI * 2); c.fill();
+                        }
+                        // Ngôi nhà gỗ
+                        c.fillStyle = '#b45309'; c.fillRect(w * 0.62, h * 0.42, 115, 72);
+                        c.fillStyle = '#dc2626';
+                        c.beginPath(); c.moveTo(w * 0.62 - 12, h * 0.42); c.lineTo(w * 0.62 + 57, h * 0.25); c.lineTo(w * 0.62 + 127, h * 0.42); c.closePath(); c.fill();
+                        // Junimo nhảy nhót
+                        const jy = h * 0.78 - Math.abs(Math.sin(t * 0.08)) * 22;
+                        c.fillStyle = '#a3e635'; c.beginPath(); c.arc(w * 0.48, jy, 14, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#1e293b'; c.fillRect(w * 0.48 - 5, jy - 3, 3, 3); c.fillRect(w * 0.48 + 3, jy - 3, 3, 3);
+                        // Cánh hoa rơi
+                        for (let i = 0; i < 32; i++) {
+                            const x = ((i * 53 + t * 1.1) % (w + 30)) - 15;
+                            const y = ((i * 37 + t * 0.9) % h);
+                            c.fillStyle = '#fbcfe8';
+                            c.beginPath(); c.ellipse(x, y, 4.5, 2.5, t * 0.04 + i, 0, Math.PI * 2); c.fill();
+                        }
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Vũ điệu Sứa Ánh Trăng',
+                    desc: 'Cuối mùa hè trên cầu tàu bãi biển, đàn sứa phát sáng xanh biếc lững lờ trôi dưới ánh trăng.',
+                    quote: '"Khoảnh khắc diệu kỳ nhất của mùa hè tại Thung lũng Stardew."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#09102b'); g.addColorStop(0.55, '#132a5c'); g.addColorStop(1, '#082f49');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        c.fillStyle = '#fef9c3'; c.beginPath(); c.arc(w * 0.78, 56, 24, 0, Math.PI * 2); c.fill();
+                        for (let i = 0; i < 10; i++) {
+                            const jx = (i * 75 + t * 0.55) % (w + 60) - 30;
+                            const jy = h * 0.58 + Math.sin(t * 0.05 + i) * 26;
+                            const glow = c.createRadialGradient(jx, jy, 2, jx, jy, 22);
+                            glow.addColorStop(0, 'rgba(103, 232, 249, 0.9)'); glow.addColorStop(1, 'rgba(103,232,249,0)');
+                            c.fillStyle = glow; c.beginPath(); c.arc(jx, jy, 22, 0, Math.PI * 2); c.fill();
+                            c.fillStyle = '#a5f3fc'; c.beginPath(); c.arc(jx, jy, 8, Math.PI, 0); c.fill();
+                        }
+                    }
+                }
+            ]
+        },
+        tsuki: {
+            title: "Tsuki's Odyssey",
+            sub: 'Game Chữa lành • Làng Nấm (Mushroom Village)',
+            ytQuery: 'Tsuki Odyssey gameplay relaxing scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Đêm đèn lồng Làng Nấm',
+                    desc: 'Ánh đèn lồng ấm áp đung đưa giữa rừng trúc xanh, đom đóm bay nhẹ bên tách trà nóng trên nhà cây của Tsuki.',
+                    quote: '"Chậm lại một nhịp để nghe tiếng gió lùa qua khóm trúc."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#0f172a'); g.addColorStop(0.6, '#1e3a34'); g.addColorStop(1, '#0c1f1a');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Thân trúc
+                        for (let i = 0; i < 8; i++) {
+                            const bx = 40 + i * (w / 8);
+                            c.strokeStyle = 'rgba(34, 197, 94, 0.25)'; c.lineWidth = 8;
+                            c.beginPath(); c.moveTo(bx, h); c.lineTo(bx + Math.sin(t * 0.02 + i) * 8, 0); c.stroke();
+                        }
+                        // Đèn lồng giấy ấm
+                        [0.25, 0.5, 0.75].forEach((rx, idx) => {
+                            const lx = w * rx + Math.sin(t * 0.03 + idx) * 6;
+                            const ly = 85 + idx * 14;
+                            const lg = c.createRadialGradient(lx, ly, 4, lx, ly, 48);
+                            lg.addColorStop(0, 'rgba(253, 186, 116, 0.85)'); lg.addColorStop(1, 'rgba(253, 186, 116, 0)');
+                            c.fillStyle = lg; c.beginPath(); c.arc(lx, ly, 48, 0, Math.PI * 2); c.fill();
+                            c.fillStyle = '#fb923c'; c.beginPath(); c.ellipse(lx, ly, 14, 18, 0, 0, Math.PI * 2); c.fill();
+                        });
+                        // Bóng chú thỏ Tsuki uống trà
+                        c.fillStyle = '#f8fafc';
+                        c.beginPath(); c.arc(w * 0.5, h - 55, 18, 0, Math.PI * 2); c.fill();
+                        c.beginPath(); c.ellipse(w * 0.5 - 7, h - 82, 5, 15, -0.15, 0, Math.PI * 2); c.fill();
+                        c.beginPath(); c.ellipse(w * 0.5 + 7, h - 82, 5, 15, 0.15, 0, Math.PI * 2); c.fill();
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Câu cá bên hồ chiều thu',
+                    desc: 'Mặt hồ phẳng lặng phản chiếu ánh nắng vàng dịu, cần câu khẽ rung giữa buổi chiều thư thái.',
+                    quote: '"Không vội vã, chỉ cần tận hưởng từng khoảnh khắc nhỏ bé."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#fcd34d'); g.addColorStop(0.5, '#fb923c'); g.addColorStop(0.51, '#0284c7'); g.addColorStop(1, '#0c4a6e');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.5;
+                        const r = (t * 0.8) % 45;
+                        c.beginPath(); c.ellipse(w * 0.55, h * 0.72, r * 1.8, r * 0.5, 0, 0, Math.PI * 2); c.stroke();
+                    }
+                }
+            ]
+        },
+        onepiece: {
+            title: 'One Piece',
+            sub: 'Anime / Manga • Hành trình ra khơi trên Đại Hải Trình',
+            ytQuery: 'One Piece Thousand Sunny sailing Grand Line iconic scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Ra khơi đón hoàng hôn',
+                    desc: 'Con tàu Thousand Sunny rẽ sóng giữa biển hoàng hôn rực rỡ của Đại Hải Trình, lá cờ hải tặc tung bay trong gió.',
+                    quote: '"Chừng nào còn sống, cơ hội vẫn còn vô hạn!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#1d4ed8'); g.addColorStop(0.45, '#f97316'); g.addColorStop(0.68, '#fde047'); g.addColorStop(0.7, '#0369a1'); g.addColorStop(1, '#082f49');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        c.fillStyle = '#fef08a'; c.beginPath(); c.arc(w * 0.5, h * 0.56, 46, 0, Math.PI * 2); c.fill();
+                        // Tàu rẽ sóng
+                        const bx = w * 0.5, by = h * 0.68 + Math.sin(t * 0.06) * 6;
+                        c.save(); c.translate(bx, by); c.rotate(Math.sin(t * 0.05) * 0.04);
+                        c.fillStyle = '#7c2d12';
+                        c.beginPath(); c.moveTo(-62, 0); c.lineTo(62, 0); c.lineTo(44, 24); c.lineTo(-46, 24); c.closePath(); c.fill();
+                        // Cột buồm & cánh buồm trắng
+                        c.fillStyle = '#451a03'; c.fillRect(-3, -88, 6, 88);
+                        c.fillStyle = '#fffbeb';
+                        c.beginPath(); c.moveTo(3, -80); c.quadraticCurveTo(45, -45, 5, -14); c.closePath(); c.fill();
+                        // Cờ đen bay phấp phới
+                        c.fillStyle = '#0f172a';
+                        c.beginPath(); c.moveTo(3, -88); c.lineTo(32, -84 + Math.sin(t * 0.14) * 3); c.lineTo(32, -70 + Math.sin(t * 0.14) * 3); c.lineTo(3, -72); c.closePath(); c.fill();
+                        c.restore();
+                        // Sóng biển lấp lánh
+                        for (let row = 0; row < 3; row++) {
+                            c.strokeStyle = `rgba(186, 230, 253, ${0.45 - row * 0.1})`; c.lineWidth = 2;
+                            c.beginPath();
+                            for (let x = 0; x <= w; x += 12) {
+                                const y = h * (0.74 + row * 0.08) + Math.sin(x * 0.03 + t * 0.08 + row) * 5;
+                                x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+                            }
+                            c.stroke();
+                        }
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Khúc khải hoàn dưới trăng tròn',
+                    desc: 'Ánh trăng trắng xóa soi sáng mây trời, tiếng trống tự do vang lên giữa bầu trời đêm rực sáng.',
+                    quote: '"Ước mơ của con người sẽ không bao giờ kết thúc!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#070b1e'); g.addColorStop(1, '#1e293b');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        const mg = c.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.45, 115);
+                        mg.addColorStop(0, '#ffffff'); mg.addColorStop(0.55, '#e2e8f0'); mg.addColorStop(1, 'rgba(226,232,240,0)');
+                        c.fillStyle = mg; c.beginPath(); c.arc(w * 0.5, h * 0.45, 115, 0, Math.PI * 2); c.fill();
+                        // Dải mây uốn lượn
+                        c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 4;
+                        c.beginPath();
+                        for (let x = 60; x <= w - 60; x += 12) {
+                            const y = h * 0.62 + Math.sin(x * 0.035 - t * 0.08) * 18;
+                            x === 60 ? c.moveTo(x, y) : c.lineTo(x, y);
+                        }
+                        c.stroke();
+                    }
+                }
+            ]
+        },
+        doraemon: {
+            title: 'Doraemon',
+            sub: 'Anime tuổi thơ • Chú mèo máy đến từ tương lai',
+            ytQuery: 'Doraemon Take-copter flying sky iconic scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Bay trên bầu trời với Chong chóng tre',
+                    desc: 'Chú mèo máy xanh dương lướt qua những đám mây trắng bông xốp giữa bầu trời Tokyo trong vắt.',
+                    quote: '"Đừng bao giờ bỏ cuộc, vì tương lai luôn có thể thay đổi!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#0284c7'); g.addColorStop(1, '#bae6fd');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Mây trắng
+                        c.fillStyle = 'rgba(255,255,255,0.88)';
+                        for (let i = 0; i < 5; i++) {
+                            const cx = ((i * 170 - t * 0.9) % (w + 160) + w + 160) % (w + 160) - 80;
+                            const cy = 50 + (i % 3) * 70;
+                            c.beginPath(); c.arc(cx, cy, 24, 0, Math.PI * 2); c.arc(cx + 22, cy - 8, 28, 0, Math.PI * 2); c.arc(cx + 46, cy, 22, 0, Math.PI * 2); c.fill();
+                        }
+                        // Doraemon bay
+                        const dx = w * 0.5, dy = h * 0.5 + Math.sin(t * 0.07) * 14;
+                        c.save(); c.translate(dx, dy);
+                        c.fillStyle = '#0ea5e9'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(0, 5, 20, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#dc2626'; c.beginPath(); c.arc(0, -3, 4.5, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#facc15'; c.fillRect(-2, -34, 4, 10);
+                        c.fillRect(-16 * Math.abs(Math.cos(t * 0.6)), -36, 32 * Math.abs(Math.cos(t * 0.6)), 3.5);
+                        c.restore();
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Cánh cửa thần kỳ',
+                    desc: 'Cánh cửa hồng mở ra những vùng đất nhiệm màu và những chuyến phiêu lưu bất tận.',
+                    quote: '"Cánh cửa thần kỳ - Đi đến bất cứ nơi đâu ta mơ ước!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#38bdf8'); g.addColorStop(0.65, '#a7f3d0'); g.addColorStop(1, '#4ade80');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        const px = w * 0.5 - 48, py = h * 0.24;
+                        c.fillStyle = '#f472b6'; c.fillRect(px, py, 96, 165);
+                        const open = 0.5 + 0.5 * Math.sin(t * 0.03);
+                        c.fillStyle = '#fef08a'; c.fillRect(px + 10, py + 10, 76, 145);
+                        c.fillStyle = '#ec4899'; c.fillRect(px + 10, py + 10, 76 * (1 - open * 0.65), 145);
+                    }
+                }
+            ]
+        },
+        conan: {
+            title: 'Thám tử lừng danh Conan',
+            sub: 'Anime Trinh thám • Thành phố Beika về đêm',
+            ytQuery: 'Detective Conan iconic opening mystery scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Đêm mưa phố Beika & Ánh kính lóe sáng',
+                    desc: 'Cơn mưa đêm rơi trên ánh đèn neon thành phố Beika, đôi kính thám tử bỗng lóe sáng khi manh mối cuối cùng lộ diện.',
+                    quote: '"Sự thật chỉ có một mà thôi!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#090d1f'); g.addColorStop(1, '#1e1b4b');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Tòa nhà nền
+                        c.fillStyle = '#0f172a';
+                        for (let i = 0; i < 9; i++) c.fillRect(i * (w / 8), h - 90 - (i % 3) * 40, w / 9, 140);
+                        // Hạt mưa
+                        c.strokeStyle = 'rgba(147, 197, 253, 0.35)'; c.lineWidth = 1.2;
+                        for (let i = 0; i < 45; i++) {
+                            const rx = (i * 47 + t * 2) % w;
+                            const ry = (i * 31 + t * 9) % h;
+                            c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 4, ry + 14); c.stroke();
+                        }
+                        // Đôi kính lóe sáng
+                        const flash = Math.pow(Math.max(0, Math.sin(t * 0.06)), 4);
+                        c.strokeStyle = '#e2e8f0'; c.lineWidth = 3;
+                        c.strokeRect(w * 0.5 - 56, h * 0.42, 46, 28);
+                        c.strokeRect(w * 0.5 + 10, h * 0.42, 46, 28);
+                        c.beginPath(); c.moveTo(w * 0.5 - 10, h * 0.42 + 14); c.lineTo(w * 0.5 + 10, h * 0.42 + 14); c.stroke();
+                        if (flash > 0.1) {
+                            c.fillStyle = `rgba(255,255,255,${flash})`;
+                            c.fillRect(w * 0.5 - 54, h * 0.42 + 2, 42, 24);
+                            c.fillRect(w * 0.5 + 12, h * 0.42 + 2, 42, 24);
+                        }
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Lỗ khóa bí ẩn',
+                    desc: 'Ánh đèn sân khấu soi qua hình lỗ khóa huyền thoại mở đầu mỗi vụ án hóc búa.',
+                    quote: '"Tuy cơ thể bị teo nhỏ nhưng trí tuệ vẫn không đổi!"',
+                    draw(c, w, h, t) {
+                        c.fillStyle = '#030612'; c.fillRect(0, 0, w, h);
+                        const gx = w * 0.5 + Math.sin(t * 0.03) * 18;
+                        const g = c.createRadialGradient(gx, h * 0.42, 8, gx, h * 0.42, 130);
+                        g.addColorStop(0, 'rgba(248, 113, 113, 0.9)'); g.addColorStop(0.5, 'rgba(185, 28, 28, 0.4)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        c.fillStyle = '#f8fafc';
+                        c.beginPath(); c.arc(w * 0.5, h * 0.38, 36, 0, Math.PI * 2); c.fill();
+                        c.beginPath(); c.moveTo(w * 0.5 - 16, h * 0.45); c.lineTo(w * 0.5 + 16, h * 0.45); c.lineTo(w * 0.5 + 28, h * 0.8); c.lineTo(w * 0.5 - 28, h * 0.8); c.closePath(); c.fill();
+                    }
+                }
+            ]
+        },
+        dragonball: {
+            title: 'Dragon Ball',
+            sub: 'Anime Hành động • 7 Viên Ngọc Rồng',
+            ytQuery: 'Dragon Ball Super Saiyan Kamehameha iconic scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Hào quang Super Saiyan',
+                    desc: 'Hào quang vàng rực bùng cháy, tia sét xanh lóe lên và những tảng đá xung quanh từ từ bay bổng giữa chiến trường.',
+                    quote: '"Sức mạnh sinh ra từ ý chí vượt qua giới hạn của chính mình!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#090d1e'); g.addColorStop(0.7, '#292524'); g.addColorStop(1, '#1c1917');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Hào quang vàng
+                        const pulse = 85 + Math.sin(t * 0.25) * 14;
+                        const ag = c.createRadialGradient(w * 0.5, h * 0.65, 10, w * 0.5, h * 0.65, pulse);
+                        ag.addColorStop(0, '#fef9c3'); ag.addColorStop(0.45, 'rgba(250, 204, 21, 0.85)'); ag.addColorStop(1, 'rgba(234, 179, 8, 0)');
+                        c.fillStyle = ag; c.beginPath(); c.arc(w * 0.5, h * 0.65, pulse, 0, Math.PI * 2); c.fill();
+                        // Sét năng lượng
+                        if (t % 7 < 4) {
+                            c.strokeStyle = '#67e8f9'; c.lineWidth = 2;
+                            c.beginPath();
+                            c.moveTo(w * 0.5 - 35, h * 0.45); c.lineTo(w * 0.5 - 12, h * 0.56); c.lineTo(w * 0.5 - 28, h * 0.68);
+                            c.moveTo(w * 0.5 + 32, h * 0.48); c.lineTo(w * 0.5 + 14, h * 0.6); c.lineTo(w * 0.5 + 36, h * 0.72);
+                            c.stroke();
+                        }
+                        // Đá bay lên
+                        for (let i = 0; i < 16; i++) {
+                            const x = w * 0.2 + (i * 39) % (w * 0.6);
+                            const y = h - ((t * 1.6 + i * 27) % (h * 0.85));
+                            c.fillStyle = '#78716c'; c.fillRect(x, y, 7, 5);
+                        }
+                    }
+                },
+                {
+                    label: 'Cảnh 2: 7 Viên Ngọc Rồng tụ hội',
+                    desc: 'Bầu trời hóa tối khi 7 viên Ngọc Rồng phát sáng rực rỡ chuẩn bị triệu hồi Rồng Thần Shenron.',
+                    quote: '"Hãy xuất hiện đi, Rồng Thần!"',
+                    draw(c, w, h, t) {
+                        c.fillStyle = '#050b14'; c.fillRect(0, 0, w, h);
+                        for (let i = 0; i < 7; i++) {
+                            const ang = (i / 7) * Math.PI * 2 + t * 0.015;
+                            const bx = w * 0.5 + Math.cos(ang) * 82;
+                            const by = h * 0.5 + Math.sin(ang) * 48;
+                            const glow = c.createRadialGradient(bx, by, 2, bx, by, 24);
+                            glow.addColorStop(0, '#fef08a'); glow.addColorStop(0.55, '#f97316'); glow.addColorStop(1, 'rgba(249,115,22,0)');
+                            c.fillStyle = glow; c.beginPath(); c.arc(bx, by, 24, 0, Math.PI * 2); c.fill();
+                            c.fillStyle = '#fb923c'; c.beginPath(); c.arc(bx, by, 12, 0, Math.PI * 2); c.fill();
+                        }
+                    }
+                }
+            ]
+        },
+        laputa: {
+            title: 'Lâu đài trên không (Laputa)',
+            sub: 'Studio Ghibli • Huyền thoại hòn đảo bay',
+            ytQuery: 'Castle in the Sky Laputa floating island Ghibli scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Hòn đảo bay Laputa giữa biển mây',
+                    desc: 'Lâu đài cổ phủ đầy rễ cây khổng lồ lơ lửng bình yên giữa tầng mây xanh rực ánh nắng.',
+                    quote: '"Dù sở hữu sức mạnh tối thượng đến đâu, con người vẫn không thể sống tách rời mặt đất."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#1d4ed8'); g.addColorStop(0.65, '#7dd3fc'); g.addColorStop(1, '#e0f2fe');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Mây lớn
+                        c.fillStyle = 'rgba(255,255,255,0.72)';
+                        for (let i = 0; i < 6; i++) {
+                            const cx = ((i * 150 + t * 0.35) % (w + 180)) - 90;
+                            c.beginPath(); c.arc(cx, h - 30 - (i % 2) * 24, 52, 0, Math.PI * 2); c.fill();
+                        }
+                        // Đảo Laputa trôi nhẹ
+                        const ly = h * 0.45 + Math.sin(t * 0.03) * 8;
+                        c.fillStyle = '#334155';
+                        c.beginPath(); c.arc(w * 0.5, ly, 62, 0, Math.PI); c.fill();
+                        c.fillStyle = '#15803d';
+                        c.beginPath(); c.arc(w * 0.5, ly - 10, 56, Math.PI, 0); c.fill();
+                        c.fillStyle = '#22c55e';
+                        c.beginPath(); c.arc(w * 0.5, ly - 50, 32, 0, Math.PI * 2); c.fill();
+                        // Ánh pha lê xanh
+                        const cg = c.createRadialGradient(w * 0.5, ly + 15, 2, w * 0.5, ly + 15, 36);
+                        cg.addColorStop(0, '#67e8f9'); cg.addColorStop(1, 'rgba(103,232,249,0)');
+                        c.fillStyle = cg; c.beginPath(); c.arc(w * 0.5, ly + 15, 36, 0, Math.PI * 2); c.fill();
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Viên đá phi hành phát sáng',
+                    desc: 'Viên pha lê xanh huyền bí tỏa ra tia sáng lấp lánh dẫn đường tới vùng trời bị lãng quên.',
+                    quote: '"Ánh sáng của bầu trời sẽ luôn chỉ lối về."',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#081330'); g.addColorStop(1, '#1e3a8a');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        const cy = h * 0.5 + Math.sin(t * 0.05) * 10;
+                        const glow = c.createRadialGradient(w * 0.5, cy, 4, w * 0.5, cy, 90);
+                        glow.addColorStop(0, '#e0f2fe'); glow.addColorStop(0.35, 'rgba(56, 189, 248, 0.75)'); glow.addColorStop(1, 'rgba(56,189,248,0)');
+                        c.fillStyle = glow; c.beginPath(); c.arc(w * 0.5, cy, 90, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#38bdf8';
+                        c.beginPath(); c.moveTo(w * 0.5, cy - 28); c.lineTo(w * 0.5 + 18, cy); c.lineTo(w * 0.5, cy + 28); c.lineTo(w * 0.5 - 18, cy); c.closePath(); c.fill();
+                    }
+                }
+            ]
+        },
+        pleasantgoat: {
+            title: 'Cừu Vui Vẻ & Sói Xám',
+            sub: 'Hoạt hình tuổi thơ • Thảo Nguyên Xanh',
+            ytQuery: 'Pleasant Goat and Big Big Wolf best funny scenes',
+            scenes: [
+                {
+                    label: 'Cảnh 1: Làng Cừu trên Thảo Nguyên Xanh',
+                    desc: 'Nắng sớm ấm áp phủ khắp đồi cỏ xanh rì, đàn cừu tung tăng chạy nhảy phía xa là lâu đài của Sói Xám.',
+                    quote: '"Ta nhất định sẽ quay trở lại!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#38bdf8'); g.addColorStop(0.65, '#bae6fd'); g.addColorStop(1, '#fef9c3');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        // Đồi cỏ xanh
+                        c.fillStyle = '#22c55e';
+                        c.beginPath(); c.ellipse(w * 0.3, h, w * 0.55, 130, 0, Math.PI, 0); c.fill();
+                        c.fillStyle = '#4ade80';
+                        c.beginPath(); c.ellipse(w * 0.78, h, w * 0.5, 115, 0, Math.PI, 0); c.fill();
+                        // Lâu đài Sói Xám phía xa
+                        c.fillStyle = '#475569';
+                        c.fillRect(w * 0.74, h - 145, 52, 55);
+                        c.beginPath(); c.moveTo(w * 0.74, h - 145); c.lineTo(w * 0.74 + 26, h - 175); c.lineTo(w * 0.74 + 52, h - 145); c.fill();
+                        // Chú cừu trắng nhún nhảy
+                        const sx = (w * 0.25 + (t * 0.9) % (w * 0.45));
+                        const sy = h - 75 - Math.abs(Math.sin(t * 0.1)) * 18;
+                        c.fillStyle = '#ffffff';
+                        c.beginPath(); c.arc(sx, sy, 14, 0, Math.PI * 2); c.arc(sx + 10, sy - 4, 12, 0, Math.PI * 2); c.arc(sx - 10, sy - 3, 11, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#fde68a'; c.beginPath(); c.arc(sx + 16, sy - 6, 8, 0, Math.PI * 2); c.fill();
+                    }
+                },
+                {
+                    label: 'Cảnh 2: Sói Xám bay lên trời thành ngôi sao',
+                    desc: 'Màn kết huyền thoại quen thuộc của tuổi thơ khi Sói Xám lại bị đánh bay vút lên bầu trời lóe sao.',
+                    quote: '"Đáng ghét lũ cừu kia, ta nhất định sẽ quay lại!"',
+                    draw(c, w, h, t) {
+                        const g = c.createLinearGradient(0, 0, 0, h);
+                        g.addColorStop(0, '#0284c7'); g.addColorStop(1, '#7dd3fc');
+                        c.fillStyle = g; c.fillRect(0, 0, w, h);
+                        const prog = (t % 120) / 120;
+                        const x = w * (0.18 + prog * 0.65);
+                        const y = h * (0.82 - prog * 0.64);
+                        const s = Math.max(2, (1 - prog) * 18);
+                        c.fillStyle = '#334155'; c.beginPath(); c.arc(x, y, s, 0, Math.PI * 2); c.fill();
+                        if (prog > 0.78) {
+                            const k = Math.sin((prog - 0.78) / 0.22 * Math.PI) * 26;
+                            c.strokeStyle = '#fef08a'; c.lineWidth = 3;
+                            c.beginPath(); c.moveTo(x - k, y); c.lineTo(x + k, y); c.moveTo(x, y - k); c.lineTo(x, y + k); c.stroke();
+                        }
+                    }
+                }
+            ]
+        }
+    };
+
+    const sceneModal = document.getElementById('scene-modal');
+    const sceneCanvas = document.getElementById('scene-canvas');
+    const sceneCtx = sceneCanvas.getContext('2d');
+    let activeSceneItem = null;
+    let activeSceneIndex = 0;
+    let sceneRaf = null;
+    let sceneTick = 0;
+
+    function openSceneModal(key) {
+        const item = sceneCatalog[key];
+        if (!item) return;
+        activeSceneItem = item;
+        activeSceneIndex = 0;
+        sceneTick = 0;
+
+        document.getElementById('scene-modal-title').textContent = item.title;
+        document.getElementById('scene-modal-sub').textContent = item.sub;
+        document.getElementById('scene-yt-link').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.ytQuery)}`;
+
+        const tabsEl = document.getElementById('scene-tabs');
+        tabsEl.innerHTML = '';
+        item.scenes.forEach((sc, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'scene-tab-btn' + (idx === 0 ? ' active' : '');
+            btn.textContent = sc.label;
+            btn.onclick = () => switchSceneTab(idx);
+            tabsEl.appendChild(btn);
+        });
+
+        sceneModal.classList.add('open');
+        sceneCanvas.width = sceneCanvas.clientWidth || 640;
+        sceneCanvas.height = sceneCanvas.clientHeight || 300;
+        switchSceneTab(0);
+        cancelAnimationFrame(sceneRaf);
+        runSceneLoop();
+    }
+
+    function switchSceneTab(idx) {
+        activeSceneIndex = idx;
+        const sc = activeSceneItem.scenes[idx];
+        document.getElementById('scene-badge').textContent = sc.label;
+        document.getElementById('scene-desc').textContent = sc.desc;
+        document.getElementById('scene-quote').textContent = sc.quote;
+        document.querySelectorAll('.scene-tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    function runSceneLoop() {
+        if (!sceneModal.classList.contains('open') || !activeSceneItem) return;
+        sceneTick++;
+        const sc = activeSceneItem.scenes[activeSceneIndex];
+        sc.draw(sceneCtx, sceneCanvas.width, sceneCanvas.height, sceneTick);
+        sceneRaf = requestAnimationFrame(runSceneLoop);
+    }
+
+    function closeSceneModal() {
+        sceneModal.classList.remove('open');
+        cancelAnimationFrame(sceneRaf);
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSceneModal();
     });
 
-    // ==================== MILKY WAY + SAO THỔ (TRÁI) + TRÁI ĐẤT (PHẢI) + DOUBLE CLICK TOGGLE ====================
+    // ==================== 4. MILKY WAY CHÂN THỰC + SAO THỔ (TRÁI) & TRÁI ĐẤT (PHẢI) ====================
     const canvas = document.getElementById('milkyway-canvas');
     const ctx = canvas.getContext('2d');
     const bgCanvas = document.createElement('canvas');
     const bgCtx = bgCanvas.getContext('2d');
+    const earthTex = document.createElement('canvas');
+    const earthTexCtx = earthTex.getContext('2d');
+    const cloudTex = document.createElement('canvas');
+    const cloudTexCtx = cloudTex.getContext('2d');
     const khungEl = document.getElementById('top');
 
     let width = 0, height = 0;
@@ -1622,98 +3117,160 @@ const playlist = [
         return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
     }
 
+    // Dải Ngân Hà uốn lượn tự nhiên hơn hai bên rìa
     function getBandCenterX(side, y) {
         const t = y / height;
         if (side === 'left') {
-            return width * (0.095 + 0.048 * Math.sin(t * Math.PI * 1.35 + 0.4) - 0.02 * t);
+            return width * (0.095 + 0.042 * Math.sin(t * Math.PI * 1.45 + 0.35) - 0.025 * Math.cos(t * Math.PI * 2.1));
         }
-        return width * (0.905 - 0.048 * Math.sin(t * Math.PI * 1.35 + 1.1) + 0.02 * t);
+        return width * (0.905 - 0.042 * Math.sin(t * Math.PI * 1.45 + 1.05) + 0.025 * Math.cos(t * Math.PI * 2.1));
     }
 
-    function drawNebulaBand(c, side) {
-        const steps = 38;
-        const spread = Math.max(90, width * 0.12);
+    function drawDistantGalaxy(c, x, y, rx, ry, rot, hue) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+        g.addColorStop(0, 'rgba(255, 244, 224, 0.55)');
+        g.addColorStop(0.28, hue);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.scale(1, ry / rx);
+        c.beginPath();
+        c.arc(0, 0, rx, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+    }
 
-        for (let i = 0; i <= steps; i++) {
-            const y = (i / steps) * height;
-            const cx = getBandCenterX(side, y) + (Math.random() - 0.5) * 28;
-            const r = spread * (0.9 + Math.random() * 0.65);
+    function drawRealisticMilkyWayBand(c, side) {
+        const spread = Math.max(96, width * 0.13);
 
-            const g = c.createRadialGradient(cx, y, 0, cx, y, r);
-            if (i % 3 === 0) {
-                g.addColorStop(0, 'rgba(92, 114, 224, 0.14)');
-                g.addColorStop(0.45, 'rgba(62, 54, 152, 0.08)');
-                g.addColorStop(1, 'rgba(4, 7, 20, 0)');
-            } else if (i % 3 === 1) {
-                g.addColorStop(0, 'rgba(138, 92, 204, 0.12)');
-                g.addColorStop(0.5, 'rgba(54, 88, 168, 0.07)');
-                g.addColorStop(1, 'rgba(4, 7, 20, 0)');
-            } else {
-                g.addColorStop(0, 'rgba(72, 164, 220, 0.11)');
-                g.addColorStop(0.5, 'rgba(46, 68, 146, 0.06)');
-                g.addColorStop(1, 'rgba(4, 7, 20, 0)');
-            }
-            c.fillStyle = g;
-            c.beginPath();
-            c.arc(cx, y, r, 0, Math.PI * 2);
-            c.fill();
-        }
-
-        for (let i = 0; i < 24; i++) {
-            const y = Math.random() * height;
+        // 1. Lớp khí tinh vân sâu trải rộng mềm mại
+        c.save();
+        c.globalCompositeOperation = 'screen';
+        for (let i = 0; i < 68; i++) {
+            const y = (i / 68) * height;
             const cx = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.22);
-            const r = spread * (0.35 + Math.random() * 0.42);
-            const isWarm = Math.random() > 0.45;
-
-            const g = c.createRadialGradient(cx, y, 0, cx, y, r);
-            if (isWarm) {
-                g.addColorStop(0, 'rgba(255, 222, 178, 0.13)');
-                g.addColorStop(0.4, 'rgba(195, 138, 215, 0.07)');
-                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            } else {
-                g.addColorStop(0, 'rgba(220, 145, 225, 0.11)');
-                g.addColorStop(0.45, 'rgba(110, 155, 255, 0.06)');
-                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            }
-            c.fillStyle = g;
-            c.beginPath();
-            c.arc(cx, y, r, 0, Math.PI * 2);
-            c.fill();
-        }
-
-        for (let i = 0; i < 22; i++) {
-            const y = (i / 22) * height + (Math.random() - 0.5) * 35;
-            const cx = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.14);
-            const rx = spread * (0.14 + Math.random() * 0.18);
-            const ry = spread * (0.3 + Math.random() * 0.35);
+            const rx = spread * (0.55 + Math.random() * 0.72);
+            const ry = spread * (0.95 + Math.random() * 0.85);
+            const angle = (side === 'left' ? 0.26 : -0.26) + (Math.random() - 0.5) * 0.55;
 
             c.save();
             c.translate(cx, y);
-            c.rotate((side === 'left' ? 0.22 : -0.22) + (Math.random() - 0.5) * 0.3);
-            const g = c.createRadialGradient(0, 0, 0, 0, 0, Math.max(rx, ry));
-            g.addColorStop(0, 'rgba(3, 5, 16, 0.52)');
-            g.addColorStop(0.6, 'rgba(5, 8, 24, 0.22)');
-            g.addColorStop(1, 'rgba(5, 8, 24, 0)');
+            c.rotate(angle);
+            c.scale(rx / ry, 1);
+            const g = c.createRadialGradient(0, 0, 0, 0, 0, ry);
+            const pick = Math.random();
+
+            if (pick < 0.40) {
+
+                // Bầu trời đêm dịu tự nhiên
+
+                g.addColorStop(0, 'rgba(70, 106, 175, 0.065)');
+
+                g.addColorStop(0.45, 'rgba(34, 52, 96, 0.035)');
+                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            } else if (pick < 0.72) {
+                // Vùng nhân thiên hà ấm vàng hổ phách
+
+                // Bụi sao vàng kem ấm rất nhẹ
+
+                g.addColorStop(0, 'rgba(235, 208, 172, 0.055)');
+
+                g.addColorStop(0.42, 'rgba(145, 132, 122, 0.03)');
+
+                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+            } else {
+
+                // Ánh bạc trắng xanh tự nhiên
+
+                g.addColorStop(0, 'rgba(175, 200, 230, 0.05)');
+
+                g.addColorStop(0.48, 'rgba(72, 98, 138, 0.025)');
+
+                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+            }
             c.fillStyle = g;
-            c.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
             c.beginPath();
-            c.arc(0, 0, Math.max(rx, ry), 0, Math.PI * 2);
+            c.arc(0, 0, ry, 0, Math.PI * 2);
             c.fill();
             c.restore();
         }
 
-        const dustCount = Math.floor(height * 2.1);
-        const dustColors = ['#ffffff', '#dce8ff', '#ffe6c7', '#c4d4ff', '#f7d6ff', '#bfe9ff'];
-        for (let i = 0; i < dustCount; i++) {
+        // Lõi sáng ấm tự nhiên gần phần giữa dải ngân hà
+        const coreY = side === 'left' ? height * 0.62 : height * 0.36;
+        const coreX = getBandCenterX(side, coreY);
+        const coreG = c.createRadialGradient(coreX, coreY, 4, coreX, coreY, spread * 1.45);
+
+        coreG.addColorStop(0, 'rgba(255, 232, 196, 0.16)');
+        coreG.addColorStop(0.32, 'rgba(218, 162, 134, 0.11)');
+
+        coreG.addColorStop(0.68, 'rgba(105, 128, 165, 0.035)');
+        coreG.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = coreG;
+        c.beginPath();
+        c.arc(coreX, coreY, spread * 1.45, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // 2. Khe bụi tối Great Rift cắt xẻ tự nhiên dọc thân dải ngân hà
+        for (let i = 0; i < 42; i++) {
+            const y = (i / 42) * height + (Math.random() - 0.5) * 32;
+            const cx = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.13);
+            const rx = spread * (0.08 + Math.random() * 0.15);
+            const ry = spread * (0.25 + Math.random() * 0.38);
+            const ang = (side === 'left' ? 0.22 : -0.22) + (Math.random() - 0.5) * 0.42;
+
+            c.save();
+            c.translate(cx, y);
+            c.rotate(ang);
+            c.scale(rx / ry, 1);
+            const dg = c.createRadialGradient(0, 0, 0, 0, 0, ry);
+            dg.addColorStop(0, 'rgba(2, 4, 12, 0.64)');
+            dg.addColorStop(0.5, 'rgba(4, 6, 18, 0.32)');
+            dg.addColorStop(1, 'rgba(4, 6, 18, 0)');
+            c.fillStyle = dg;
+            c.beginPath();
+            c.arc(0, 0, ry, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+        }
+
+        // 3. Hàng nghìn hạt sao siêu mịn phân bố theo mật độ thiên văn & quang phổ O-B-A-F-G-K-M
+        const starTints = [
+            '#cfe2ff', '#eaf2ff', '#ffffff', '#fff6e5',
+
+            '#ffe3ba', '#ffd1a3', '#b8d4ff', '#f1f5f9'
+        ];
+        const microCount = Math.floor(height * 3.1);
+        for (let i = 0; i < microCount; i++) {
             const y = Math.random() * height;
             const cx = getBandCenterX(side, y);
-            const x = cx + gaussianRandom() * (spread * 0.52);
-            const rad = Math.random() < 0.85 ? (Math.random() * 0.85 + 0.25) : (Math.random() * 1.45 + 0.6);
-            c.fillStyle = dustColors[Math.floor(Math.random() * dustColors.length)];
-            c.globalAlpha = Math.random() * 0.72 + 0.15;
+            const x = cx + gaussianRandom() * (spread * 0.48);
+            const p = Math.random();
+            const rad = p < 0.78 ? (Math.random() * 0.65 + 0.18) : (p < 0.96 ? (Math.random() * 1.1 + 0.55) : (Math.random() * 1.65 + 0.9));
+            c.fillStyle = starTints[Math.floor(Math.random() * starTints.length)];
+            c.globalAlpha = p < 0.78 ? (Math.random() * 0.55 + 0.14) : (Math.random() * 0.4 + 0.55);
             c.beginPath();
             c.arc(x, y, rad, 0, Math.PI * 2);
             c.fill();
+        }
+
+        // Cụm sao cầu nhỏ lấp lánh
+        for (let cl = 0; cl < 3; cl++) {
+            const cy = height * (0.18 + cl * 0.3 + Math.random() * 0.1);
+            const cx = getBandCenterX(side, cy) + gaussianRandom() * (spread * 0.32);
+            for (let j = 0; j < 28; j++) {
+                const sx = cx + gaussianRandom() * 7;
+                const sy = cy + gaussianRandom() * 7;
+                c.fillStyle = '#fff5e6';
+                c.globalAlpha = Math.random() * 0.75 + 0.2;
+                c.beginPath();
+                c.arc(sx, sy, Math.random() * 0.8 + 0.25, 0, Math.PI * 2);
+                c.fill();
+            }
         }
         c.globalAlpha = 1;
     }
@@ -1723,179 +3280,322 @@ const playlist = [
         bgCanvas.height = height;
 
         const bgGrad = bgCtx.createLinearGradient(0, 0, 0, height);
-        bgGrad.addColorStop(0, '#02040d');
-        bgGrad.addColorStop(0.5, '#070c21');
-        bgGrad.addColorStop(1, '#040614');
+
+        bgGrad.addColorStop(0, '#010308');
+
+        bgGrad.addColorStop(0.48, '#040812');
+
+        bgGrad.addColorStop(1, '#01030a');
         bgCtx.fillStyle = bgGrad;
         bgCtx.fillRect(0, 0, width, height);
 
-        for (let i = 0; i < 450; i++) {
-            bgCtx.fillStyle = '#d7e3ff';
-            bgCtx.globalAlpha = Math.random() * 0.45 + 0.1;
+        // Sao nền vũ trụ sâu
+        for (let i = 0; i < 650; i++) {
+            bgCtx.fillStyle = i % 5 === 0 ? '#ffe7c4' : '#d8e6ff';
+            bgCtx.globalAlpha = Math.random() * 0.42 + 0.08;
             bgCtx.beginPath();
-            bgCtx.arc(Math.random() * width, Math.random() * height, Math.random() * 0.9 + 0.2, 0, Math.PI * 2);
+            bgCtx.arc(Math.random() * width, Math.random() * height, Math.random() * 0.85 + 0.18, 0, Math.PI * 2);
             bgCtx.fill();
         }
         bgCtx.globalAlpha = 1;
 
-        drawNebulaBand(bgCtx, 'left');
-        drawNebulaBand(bgCtx, 'right');
+        drawRealisticMilkyWayBand(bgCtx, 'left');
+        drawRealisticMilkyWayBand(bgCtx, 'right');
+
+        // Một vài thiên hà xoắn ốc xa xăm
+        if (width > 950) {
+            drawDistantGalaxy(bgCtx, width * 0.06, height * 0.28, 22, 8, -0.45, 'rgba(165, 198, 255, 0.26)');
+            drawDistantGalaxy(bgCtx, width * 0.94, height * 0.72, 26, 9, 0.52, 'rgba(255, 208, 172, 0.24)');
+        }
+    }
+
+    // Tạo bản đồ Trái Đất & mây mượt sẵn trên canvas phụ để hành tinh quay thật nhất
+    function buildEarthTextures() {
+        const tw = 512, th = 256;
+        earthTex.width = tw; earthTex.height = th;
+        cloudTex.width = tw; cloudTex.height = th;
+
+        // Đại dương với dải độ sâu
+        const og = earthTexCtx.createLinearGradient(0, 0, 0, th);
+        og.addColorStop(0, '#1e5aa8');
+        og.addColorStop(0.2, '#0f4c9c');
+        og.addColorStop(0.5, '#0c3f8a');
+        og.addColorStop(0.8, '#0f4c9c');
+        og.addColorStop(1, '#1a4f96');
+        earthTexCtx.fillStyle = og;
+        earthTexCtx.fillRect(0, 0, tw, th);
+
+        // Vùng nước nông quanh lục địa + lục địa tự nhiên nhiều lớp (vẽ lặp 2 chu kỳ seamless)
+        const continents = [
+            // Châu Á & Âu
+            { x: 295, y: 88, rx: 74, ry: 34, rot: -0.1, col: '#2d7a4f', des: '#c8b47c' },
+            { x: 242, y: 78, rx: 32, ry: 20, rot: 0.2, col: '#3a8c58' },
+            { x: 356, y: 118, rx: 22, ry: 16, rot: 0.35, col: '#287247' },
+            // Châu Phi
+            { x: 245, y: 138, rx: 34, ry: 44, rot: 0.12, col: '#4a8e4c', des: '#d4bd7e' },
+            // Châu Úc
+            { x: 392, y: 178, rx: 26, ry: 17, rot: -0.15, col: '#b88c52' },
+            // Bắc Mỹ
+            { x: 96, y: 82, rx: 46, ry: 30, rot: 0.18, col: '#328252' },
+            { x: 135, y: 54, rx: 22, ry: 12, rot: -0.2, col: '#7ca38c' },
+            // Nam Mỹ
+            { x: 146, y: 168, rx: 24, ry: 42, rot: -0.18, col: '#277844' }
+        ];
+
+        function paintBlob(c, cx, cy, rx, ry, rot, fill) {
+            [-tw, 0, tw].forEach(shift => {
+                c.save();
+                c.translate(cx + shift, cy);
+                c.rotate(rot);
+                c.fillStyle = fill;
+                c.beginPath();
+                for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.22) {
+                    const wobble = 1 + 0.16 * Math.sin(a * 3 + cx) + 0.1 * Math.cos(a * 5 + cy);
+                    const px = Math.cos(a) * rx * wobble;
+                    const py = Math.sin(a) * ry * wobble;
+                    a === 0 ? c.moveTo(px, py) : c.lineTo(px, py);
+                }
+                c.closePath();
+                c.fill();
+                c.restore();
+            });
+        }
+
+        // Thềm lục địa xanh ngọc nhạt
+        continents.forEach(ct => paintBlob(earthTexCtx, ct.x, ct.y, ct.rx * 1.12, ct.ry * 1.12, ct.rot, 'rgba(34, 152, 186, 0.45)'));
+        // Đất liền
+        continents.forEach(ct => paintBlob(earthTexCtx, ct.x, ct.y, ct.rx, ct.ry, ct.rot, ct.col));
+        // Sa mạc / cao nguyên tự nhiên
+        continents.forEach(ct => {
+            if (ct.des) paintBlob(earthTexCtx, ct.x - 4, ct.y - 6, ct.rx * 0.52, ct.ry * 0.34, ct.rot + 0.1, ct.des);
+        });
+
+        // Băng hai cực
+        earthTexCtx.fillStyle = '#e8f4fc';
+        earthTexCtx.fillRect(0, 0, tw, 15);
+        earthTexCtx.fillRect(0, th - 14, tw, 14);
+
+        // Lớp mây xoáy khí quyển
+        cloudTexCtx.clearRect(0, 0, tw, th);
+        for (let i = 0; i < 65; i++) {
+            const x = Math.random() * tw;
+            const y = 20 + Math.random() * (th - 40);
+            const rx = 20 + Math.random() * 48;
+            const ry = 4 + Math.random() * 11;
+            const rot = (Math.random() - 0.5) * 0.35;
+            [-tw, 0, tw].forEach(shift => {
+                cloudTexCtx.save();
+                cloudTexCtx.translate(x + shift, y);
+                cloudTexCtx.rotate(rot);
+                const cg = cloudTexCtx.createRadialGradient(0, 0, 1, 0, 0, rx);
+                cg.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+                cg.addColorStop(0.6, 'rgba(240, 248, 255, 0.22)');
+                cg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                cloudTexCtx.fillStyle = cg;
+                cloudTexCtx.scale(1, ry / rx);
+                cloudTexCtx.beginPath();
+                cloudTexCtx.arc(0, 0, rx, 0, Math.PI * 2);
+                cloudTexCtx.fill();
+                cloudTexCtx.restore();
+            });
+        }
     }
 
     function initAnimatedStars() {
         twinkleStars = [];
         heroStars = [];
-        const colors = ['#ffffff', '#cfe4ff', '#ffe9c4', '#e5ccff', '#b8f2ff'];
-        const spread = Math.max(95, width * 0.12);
 
-        for (let i = 0; i < 240; i++) {
+        const colors = ['#ffffff', '#cfe4ff', '#ffe9c4', '#e2e8f0', '#b8f2ff'];
+        const spread = Math.max(95, width * 0.13);
+
+        for (let i = 0; i < 260; i++) {
             const side = i % 2 === 0 ? 'left' : 'right';
             const y = Math.random() * height;
-            const x = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.62);
+            const x = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.65);
             twinkleStars.push({
                 x, y,
-                r: Math.random() * 1.45 + 0.5,
+                r: Math.random() * 1.35 + 0.4,
                 alpha: Math.random(),
-                speed: Math.random() * 0.025 + 0.008,
+                speed: Math.random() * 0.022 + 0.007,
                 color: colors[Math.floor(Math.random() * colors.length)]
             });
         }
 
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 20; i++) {
             const side = i % 2 === 0 ? 'left' : 'right';
             const y = Math.random() * height;
             const x = getBandCenterX(side, y) + gaussianRandom() * (spread * 0.55);
             heroStars.push({
                 x, y,
-                size: Math.random() * 5 + 4.5,
+                size: Math.random() * 5.5 + 4.5,
                 phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 0.03 + 0.015,
+                speed: Math.random() * 0.028 + 0.012,
                 color: colors[Math.floor(Math.random() * colors.length)]
             });
         }
     }
 
-    // Sao Thổ bên trái
-    function drawRingedPlanet(x, y, r, tilt, glowBoost) {
+    // Sao Thổ nâng cấp: vành đai phân tầng Cassini Division + bóng hành tinh đổ lên vành + 2 mặt trăng Titan/Enceladus
+    function drawSaturnRealistic(x, y, r, tilt, tick, glowBoost) {
         ctx.save();
         ctx.translate(x, y);
 
-        const aura = ctx.createRadialGradient(0, 0, r * 0.7, 0, 0, r * (1.85 + glowBoost * 0.4));
-        aura.addColorStop(0, `rgba(255, 206, 148, ${0.28 + glowBoost * 0.22})`);
-        aura.addColorStop(0.55, `rgba(182, 132, 235, ${0.12 + glowBoost * 0.1})`);
+        // Hào quang tinh tế
+        const aura = ctx.createRadialGradient(0, 0, r * 0.72, 0, 0, r * (1.95 + glowBoost * 0.38));
+        aura.addColorStop(0, `rgba(252, 214, 162, ${0.22 + glowBoost * 0.18})`);
+
+        aura.addColorStop(0.55, `rgba(185, 168, 140, ${0.09 + glowBoost * 0.08})`);
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(0, 0, r * (1.85 + glowBoost * 0.4), 0, Math.PI * 2);
+        ctx.arc(0, 0, r * (1.95 + glowBoost * 0.38), 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.save();
-        ctx.rotate(tilt);
-        ctx.strokeStyle = 'rgba(248, 218, 170, 0.55)';
-        ctx.lineWidth = r * 0.2;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 1.82, r * 0.48, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
+        // Mặt trăng Titan & Enceladus quay theo mặt phẳng vành
+        const titanA = tick * 0.011 + 1.2;
+        const encA = tick * 0.022 + 4.1;
+        function drawSaturnMoon(angle, distMul, mr, col1, col2, behindOnly) {
+            const isBehind = Math.sin(angle) < 0;
+            if (isBehind !== behindOnly) return;
+            ctx.save();
+            ctx.rotate(tilt);
+            const mx = Math.cos(angle) * r * distMul;
+            const my = Math.sin(angle) * r * distMul * 0.28;
+            const mg = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+            mg.addColorStop(0, col1); mg.addColorStop(1, col2);
+            ctx.fillStyle = mg;
+            ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
 
-        ctx.strokeStyle = 'rgba(185, 165, 255, 0.35)';
-        ctx.lineWidth = r * 0.065;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 2.08, r * 0.56, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        function drawRingHalf(isFront) {
+            ctx.save();
+            ctx.rotate(tilt);
+            const startA = isFront ? 0 : Math.PI;
+            const endA = isFront ? Math.PI : Math.PI * 2;
+            const bands = [
+                { rad: 1.32, w: 0.11, col: isFront ? 'rgba(180, 158, 130, 0.25)' : 'rgba(165, 145, 120, 0.18)' }, // Vành C mờ
+                { rad: 1.56, w: 0.23, col: isFront ? 'rgba(246, 224, 184, 0.82)' : 'rgba(224, 198, 156, 0.56)' }, // Vành B sáng
+                { rad: 1.72, w: 0.045, col: 'rgba(10, 10, 20, 0.72)' },                                           // Khe Cassini
+                { rad: 1.92, w: 0.18, col: isFront ? 'rgba(222, 198, 166, 0.64)' : 'rgba(196, 174, 146, 0.44)' }, // Vành A
+                { rad: 2.09, w: 0.035, col: isFront ? 'rgba(196, 186, 224, 0.34)' : 'rgba(170, 160, 200, 0.22)' } // Vành F mảnh
+            ];
+            bands.forEach(b => {
+                ctx.strokeStyle = b.col;
+                ctx.lineWidth = r * b.w;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, r * b.rad, r * b.rad * 0.28, 0, startA, endA);
+                ctx.stroke();
+            });
 
+            // Bóng của Sao Thổ đổ lên phần sau vành đai (góc phải dưới)
+            if (!isFront) {
+                ctx.fillStyle = 'rgba(4, 5, 16, 0.78)';
+                ctx.beginPath();
+                ctx.ellipse(r * 0.78, -r * 0.2, r * 0.82, r * 0.24, -0.08, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        drawSaturnMoon(titanA, 2.48, Math.max(3.5, r * 0.11), '#fde68a', '#92400e', true);
+        drawSaturnMoon(encA, 2.24, Math.max(2.2, r * 0.065), '#f8fafc', '#64748b', true);
+        drawRingHalf(false);
+
+        // Quả cầu Sao Thổ
         ctx.save();
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.clip();
 
-        const bodyGrad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r * 1.1);
-        bodyGrad.addColorStop(0, '#fff1d0');
-        bodyGrad.addColorStop(0.4, '#e7b97e');
-        bodyGrad.addColorStop(0.75, '#9d6b53');
-        bodyGrad.addColorStop(1, '#2d1c2e');
-        ctx.fillStyle = bodyGrad;
+        const base = ctx.createRadialGradient(-r * 0.36, -r * 0.38, r * 0.08, 0, 0, r * 1.12);
+        base.addColorStop(0, '#fff5dc');
+        base.addColorStop(0.35, '#e6c28c');
+        base.addColorStop(0.72, '#b0825a');
+        base.addColorStop(1, '#3b2833');
+        ctx.fillStyle = base;
         ctx.fillRect(-r, -r, r * 2, r * 2);
 
+        // Các dải mây khí quyển mềm mại
+        ctx.save();
         ctx.rotate(tilt);
-        [
-            { y: -r * 0.42, h: r * 0.16, col: 'rgba(255, 236, 200, 0.28)' },
-            { y: -r * 0.12, h: r * 0.2, col: 'rgba(184, 118, 86, 0.32)' },
-            { y: r * 0.22, h: r * 0.15, col: 'rgba(255, 224, 178, 0.22)' },
-            { y: r * 0.48, h: r * 0.14, col: 'rgba(92, 54, 78, 0.32)' }
-        ].forEach(b => {
-            ctx.fillStyle = b.col;
-            ctx.fillRect(-r * 1.2, b.y, r * 2.4, b.h);
+        const stripes = [
+            { y: -0.78, h: 0.16, col: 'rgba(130, 118, 128, 0.28)' },
+            { y: -0.52, h: 0.15, col: 'rgba(255, 240, 206, 0.34)' },
+            { y: -0.26, h: 0.18, col: 'rgba(186, 134, 88, 0.34)' },
+            { y: -0.02, h: 0.16, col: 'rgba(252, 228, 186, 0.32)' },
+            { y: 0.22, h: 0.17, col: 'rgba(164, 108, 76, 0.36)' },
+            { y: 0.48, h: 0.18, col: 'rgba(116, 78, 76, 0.35)' },
+            { y: 0.72, h: 0.16, col: 'rgba(72, 58, 74, 0.38)' }
+        ];
+        stripes.forEach(st => {
+            ctx.fillStyle = st.col;
+            ctx.fillRect(-r * 1.2, r * st.y, r * 2.4, r * st.h);
         });
+        // Bóng mảnh của vành đai đổ xuống xích đạo Sao Thổ
+        ctx.strokeStyle = 'rgba(12, 8, 22, 0.38)';
+        ctx.lineWidth = r * 0.12;
+        ctx.beginPath();
+        ctx.ellipse(0, r * 0.08, r * 1.45, r * 0.36, 0, 0.12, Math.PI - 0.12);
+        ctx.stroke();
+        ctx.restore();
 
-        ctx.rotate(-tilt);
-        const shade = ctx.createRadialGradient(-r * 0.4, -r * 0.4, r * 0.45, 0, 0, r * 1.15);
-        shade.addColorStop(0, 'rgba(0,0,0,0)');
-        shade.addColorStop(0.72, 'rgba(15, 10, 32, 0.25)');
-        shade.addColorStop(1, 'rgba(8, 6, 22, 0.78)');
+        // Đổ bóng ngày-đêm (Terminator) + viền tối limb darkening
+        const shade = ctx.createRadialGradient(-r * 0.42, -r * 0.42, r * 0.38, r * 0.15, r * 0.15, r * 1.22);
+        shade.addColorStop(0, 'rgba(255, 250, 235, 0.08)');
+        shade.addColorStop(0.48, 'rgba(0, 0, 0, 0)');
+        shade.addColorStop(0.76, 'rgba(12, 8, 26, 0.48)');
+        shade.addColorStop(1, 'rgba(4, 4, 14, 0.9)');
         ctx.fillStyle = shade;
         ctx.fillRect(-r, -r, r * 2, r * 2);
         ctx.restore();
 
-        ctx.save();
-        ctx.rotate(tilt);
-        ctx.strokeStyle = 'rgba(255, 228, 184, 0.78)';
-        ctx.lineWidth = r * 0.2;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 1.82, r * 0.48, 0, 0, Math.PI);
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(196, 178, 255, 0.5)';
-        ctx.lineWidth = r * 0.065;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 2.08, r * 0.56, 0, 0, Math.PI);
-        ctx.stroke();
-        ctx.restore();
+        drawRingHalf(true);
+        drawSaturnMoon(titanA, 2.48, Math.max(3.5, r * 0.11), '#fde68a', '#92400e', false);
+        drawSaturnMoon(encA, 2.24, Math.max(2.2, r * 0.065), '#f8fafc', '#64748b', false);
 
         ctx.restore();
     }
 
-    // Trái Đất tự quay bên phải + Mặt Trăng quay quanh
-    function drawEarthPlanet(x, y, r, tick, glowBoost) {
+    // Trái Đất nâng cấp: bản đồ mượt tự quay, mây chuyển động, ánh đèn thành phố vùng đêm, phản chiếu nắng đại dương & khí quyển Rayleigh
+    function drawEarthRealistic(x, y, r, tick, glowBoost) {
         ctx.save();
         ctx.translate(x, y);
 
-        const moonAngle = tick * 0.015;
+        const moonAngle = tick * 0.014;
         const moonBehind = Math.sin(moonAngle) < 0;
-        const mx = Math.cos(moonAngle) * (r * 1.48);
-        const my = Math.sin(moonAngle) * (r * 0.38);
-        const moonR = Math.max(4.5, r * 0.16);
+        const mx = Math.cos(moonAngle) * (r * 1.56);
+        const my = Math.sin(moonAngle) * (r * 0.42);
+        const moonR = Math.max(4.8, r * 0.17);
 
         function drawMoon() {
             ctx.save();
             ctx.translate(mx, my);
-            const mg = ctx.createRadialGradient(-moonR * 0.3, -moonR * 0.3, moonR * 0.1, 0, 0, moonR);
+            const mg = ctx.createRadialGradient(-moonR * 0.35, -moonR * 0.35, moonR * 0.08, 0, 0, moonR * 1.05);
             mg.addColorStop(0, '#f8fafc');
-            mg.addColorStop(0.65, '#cbd5e1');
-            mg.addColorStop(1, '#475569');
+            mg.addColorStop(0.55, '#cbd5e1');
+            mg.addColorStop(0.82, '#475569');
+            mg.addColorStop(1, '#0f172a');
             ctx.fillStyle = mg;
-            ctx.shadowColor = 'rgba(203, 226, 255, 0.65)';
-            ctx.shadowBlur = 7;
-            ctx.beginPath();
-            ctx.arc(0, 0, moonR, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
+            ctx.beginPath(); ctx.arc(0, 0, moonR, 0, Math.PI * 2); ctx.fill();
 
-            ctx.fillStyle = 'rgba(100, 116, 139, 0.45)';
+            ctx.fillStyle = 'rgba(71, 85, 105, 0.42)';
             ctx.beginPath();
-            ctx.arc(-moonR * 0.25, -moonR * 0.1, moonR * 0.2, 0, Math.PI * 2);
-            ctx.arc(moonR * 0.22, moonR * 0.2, moonR * 0.15, 0, Math.PI * 2);
+            ctx.arc(-moonR * 0.28, -moonR * 0.12, moonR * 0.22, 0, Math.PI * 2);
+            ctx.arc(moonR * 0.2, moonR * 0.18, moonR * 0.16, 0, Math.PI * 2);
+            ctx.arc(-moonR * 0.05, moonR * 0.35, moonR * 0.12, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
         }
 
-        const aura = ctx.createRadialGradient(0, 0, r * 0.8, 0, 0, r * (1.85 + glowBoost * 0.42));
-        aura.addColorStop(0, `rgba(56, 189, 248, ${0.34 + glowBoost * 0.24})`);
-        aura.addColorStop(0.55, `rgba(37, 99, 235, ${0.15 + glowBoost * 0.12})`);
+        // Hào quang khí quyển bên ngoài
+        const aura = ctx.createRadialGradient(0, 0, r * 0.86, 0, 0, r * (1.72 + glowBoost * 0.35));
+        aura.addColorStop(0, `rgba(56, 189, 248, ${0.36 + glowBoost * 0.24})`);
+        aura.addColorStop(0.42, `rgba(37, 99, 235, ${0.16 + glowBoost * 0.12})`);
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(0, 0, r * (1.85 + glowBoost * 0.42), 0, Math.PI * 2);
+        ctx.arc(0, 0, r * (1.72 + glowBoost * 0.35), 0, Math.PI * 2);
         ctx.fill();
 
         if (moonBehind) drawMoon();
@@ -1905,115 +3605,86 @@ const playlist = [
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.clip();
 
-        const ocean = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r * 1.15);
-        ocean.addColorStop(0, '#5ec8ff');
-        ocean.addColorStop(0.38, '#1d76d8');
-        ocean.addColorStop(0.75, '#0d3b8e');
-        ocean.addColorStop(1, '#041438');
-        ctx.fillStyle = ocean;
+        // Cuộn bản đồ địa cầu
+        const mapW = r * 4;
+        const mapH = r * 2;
+        const offsetX = -((tick * 0.24) % mapW);
+        ctx.drawImage(earthTex, offsetX, -r, mapW, mapH);
+        ctx.drawImage(earthTex, offsetX + mapW, -r, mapW, mapH);
+
+        // Phản chiếu ánh mặt trời trên đại dương
+        const glint = ctx.createRadialGradient(-r * 0.36, -r * 0.32, 0, -r * 0.36, -r * 0.32, r * 0.55);
+        glint.addColorStop(0, 'rgba(224, 247, 255, 0.28)');
+        glint.addColorStop(0.5, 'rgba(125, 211, 252, 0.08)');
+        glint.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glint;
         ctx.fillRect(-r, -r, r * 2, r * 2);
 
-        const span = r * 3.4;
-        const rot = (tick * 0.22) % span;
+        // Lớp mây quay nhanh hơn địa cầu nhẹ
+        const cloudOff = -((tick * 0.34) % mapW);
+        ctx.globalAlpha = 0.85;
+        ctx.drawImage(cloudTex, cloudOff, -r, mapW, mapH);
+        ctx.drawImage(cloudTex, cloudOff + mapW, -r, mapW, mapH);
+        ctx.globalAlpha = 1;
 
-        function drawLandMass(ox) {
-            ctx.fillStyle = '#36b56c';
-            ctx.beginPath();
-            ctx.ellipse(ox - r * 0.2, -r * 0.26, r * 0.44, r * 0.25, -0.18, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.ellipse(ox + r * 0.18, -r * 0.02, r * 0.14, r * 0.18, 0.25, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#47a864';
-            ctx.beginPath();
-            ctx.ellipse(ox - r * 0.46, r * 0.18, r * 0.24, r * 0.32, 0.15, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(218, 198, 128, 0.55)';
-            ctx.beginPath();
-            ctx.ellipse(ox - r * 0.45, r * 0.03, r * 0.17, r * 0.09, 0.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#52b774';
-            ctx.beginPath();
-            ctx.ellipse(ox + r * 0.42, r * 0.38, r * 0.19, r * 0.13, -0.15, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#2fa866';
-            ctx.beginPath();
-            ctx.ellipse(ox + r * 1.25, -r * 0.28, r * 0.3, r * 0.26, 0.22, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.ellipse(ox + r * 1.48, r * 0.28, r * 0.2, r * 0.3, -0.15, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        // Đổ bóng bán cầu đêm chân thực
+        const night = ctx.createRadialGradient(-r * 0.45, -r * 0.4, r * 0.32, r * 0.2, r * 0.18, r * 1.25);
+        night.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
+        night.addColorStop(0.46, 'rgba(0, 0, 0, 0)');
+        night.addColorStop(0.7, 'rgba(4, 12, 36, 0.52)');
+        night.addColorStop(0.92, 'rgba(2, 6, 22, 0.88)');
+        night.addColorStop(1, 'rgba(1, 4, 14, 0.95)');
+        ctx.fillStyle = night;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
 
-        drawLandMass(rot - span * 0.5);
-        drawLandMass(rot - span * 1.5);
-        drawLandMass(rot + span * 0.5);
-
-        ctx.fillStyle = 'rgba(240, 249, 255, 0.72)';
-        ctx.beginPath();
-        ctx.ellipse(0, -r * 0.94, r * 0.65, r * 0.16, 0, 0, Math.PI * 2);
-        ctx.ellipse(0, r * 0.96, r * 0.55, r * 0.14, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        const cloudRot = (tick * 0.32) % span;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-        [-span, 0, span].forEach(shift => {
-            const cx = cloudRot + shift - span * 0.4;
-            ctx.beginPath();
-            ctx.ellipse(cx, -r * 0.45, r * 0.42, r * 0.08, -0.12, 0, Math.PI * 2);
-            ctx.ellipse(cx + r * 0.65, r * 0.06, r * 0.5, r * 0.09, 0.1, 0, Math.PI * 2);
-            ctx.ellipse(cx - r * 0.55, r * 0.44, r * 0.36, r * 0.075, -0.08, 0, Math.PI * 2);
-            ctx.fill();
+        // Đèn thành phố ấm sáng lấp lánh ở bán cầu tối (góc phải dưới)
+        ctx.fillStyle = 'rgba(255, 216, 130, 0.72)';
+        const cityClusters = [
+            { x: 0.42, y: 0.14 }, { x: 0.54, y: 0.28 }, { x: 0.34, y: 0.45 },
+            { x: 0.62, y: -0.06 }, { x: 0.48, y: 0.52 }, { x: 0.24, y: 0.58 }
+        ];
+        cityClusters.forEach((pt, idx) => {
+            const cx = r * pt.x + Math.sin(tick * 0.005 + idx) * (r * 0.06);
+            const cy = r * pt.y;
+            if (Math.hypot(cx, cy) < r * 0.88) {
+                ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.1, r * 0.025), 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx + 3, cy + 2, Math.max(0.8, r * 0.018), 0, Math.PI * 2); ctx.fill();
+            }
         });
 
-        const shade = ctx.createRadialGradient(-r * 0.38, -r * 0.38, r * 0.35, 0, 0, r * 1.15);
-        shade.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
-        shade.addColorStop(0.55, 'rgba(0, 0, 0, 0)');
-        shade.addColorStop(0.8, 'rgba(5, 14, 42, 0.35)');
-        shade.addColorStop(1, 'rgba(3, 8, 28, 0.85)');
-        ctx.fillStyle = shade;
+        // Viền tán xạ khí quyển Rayleigh bên trong rìa cầu
+        const rim = ctx.createRadialGradient(0, 0, r * 0.76, 0, 0, r);
+        rim.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        rim.addColorStop(0.75, 'rgba(56, 189, 248, 0.18)');
+        rim.addColorStop(1, 'rgba(147, 225, 255, 0.72)');
+        ctx.fillStyle = rim;
         ctx.fillRect(-r, -r, r * 2, r * 2);
+
         ctx.restore();
 
-        ctx.strokeStyle = `rgba(125, 211, 252, ${0.52 + glowBoost * 0.28})`;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-
         if (!moonBehind) drawMoon();
-
         ctx.restore();
     }
 
     function drawSmallPlanet(x, y, r, c1, c2, c3, hasRing) {
         ctx.save();
         ctx.translate(x, y);
-
-        const glow = ctx.createRadialGradient(0, 0, r * 0.5, 0, 0, r * 1.8);
-        glow.addColorStop(0, c1 + '55');
+        const glow = ctx.createRadialGradient(0, 0, r * 0.55, 0, 0, r * 1.75);
+        glow.addColorStop(0, c1 + '44');
         glow.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 1.8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, r * 1.75, 0, Math.PI * 2); ctx.fill();
 
-        const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
-        g.addColorStop(0, c1);
-        g.addColorStop(0.55, c2);
-        g.addColorStop(1, c3);
+        const g = ctx.createRadialGradient(-r * 0.38, -r * 0.38, r * 0.08, 0, 0, r * 1.05);
+        g.addColorStop(0, c1); g.addColorStop(0.52, c2); g.addColorStop(1, c3);
         ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
 
         if (hasRing) {
             ctx.rotate(-0.35);
-            ctx.strokeStyle = c1 + '99';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, r * 1.75, r * 0.42, 0, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.strokeStyle = c1 + '88';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(0, 0, r * 1.75, r * 0.38, 0, 0, Math.PI * 2); ctx.stroke();
         }
         ctx.restore();
     }
@@ -2025,28 +3696,23 @@ const playlist = [
 
         ctx.save();
         ctx.translate(s.x, s.y);
-
-        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, len * 2.2);
-        halo.addColorStop(0, `rgba(255, 255, 255, ${0.75 * pulse})`);
-        halo.addColorStop(0.35, `rgba(170, 210, 255, ${0.28 * pulse})`);
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, len * 2.3);
+        halo.addColorStop(0, `rgba(255, 255, 255, ${0.78 * pulse})`);
+        halo.addColorStop(0.35, `rgba(170, 210, 255, ${0.26 * pulse})`);
         halo.addColorStop(1, 'rgba(170, 210, 255, 0)');
         ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(0, 0, len * 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, len * 2.3, 0, Math.PI * 2); ctx.fill();
 
         ctx.strokeStyle = s.color;
         ctx.globalAlpha = 0.85 * pulse;
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.05;
         ctx.beginPath();
         ctx.moveTo(-len, 0); ctx.lineTo(len, 0);
         ctx.moveTo(0, -len); ctx.lineTo(0, len);
         ctx.stroke();
 
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(0, 0, 1.4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, 1.35, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
     }
 
@@ -2054,12 +3720,12 @@ const playlist = [
         const onRight = startX !== undefined ? startX > width / 2 : Math.random() > 0.5;
         const x = startX !== undefined ? startX : (onRight ? width * (0.78 + Math.random() * 0.2) : width * (Math.random() * 0.22));
         const y = startY !== undefined ? startY : Math.random() * height * 0.45;
-
         const baseAngle = onRight ? (Math.PI * 0.72) : (Math.PI * 0.28);
         const angle = baseAngle + (Math.random() * 0.26 - 0.13);
         const speed = fromClick ? (Math.random() * 8 + 15) : (Math.random() * 6 + 12);
 
-        const tailTints = ['165, 225, 255', '196, 175, 255', '255, 220, 185'];
+        const tailTints = ['165, 225, 255', '215, 232, 255', '255, 220, 185'];
+
         shootingStars.push({
             x, y,
             vx: Math.cos(angle) * speed,
@@ -2075,12 +3741,8 @@ const playlist = [
                 const a = Math.random() * Math.PI * 2;
                 const sp = Math.random() * 2.4 + 0.6;
                 sparks.push({
-                    x, y,
-                    vx: Math.cos(a) * sp,
-                    vy: Math.sin(a) * sp,
-                    r: Math.random() * 1.8 + 0.7,
-                    alpha: 1,
-                    decay: 0.03 + Math.random() * 0.02
+                    x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                    r: Math.random() * 1.8 + 0.7, alpha: 1, decay: 0.03 + Math.random() * 0.02
                 });
             }
         }
@@ -2108,7 +3770,6 @@ const playlist = [
         }, 110);
     });
 
-    // Nhấn đúp vào hành tinh để phóng to <-> thu nhỏ
     canvas.addEventListener('dblclick', (e) => {
         if (isPointInPlanet(e.clientX, e.clientY)) {
             planetExpanded = !planetExpanded;
@@ -2118,9 +3779,7 @@ const playlist = [
 
     function getSideGeometry() {
         const rect = khungEl.getBoundingClientRect();
-        const leftSpace = rect.left;
-        const rightSpace = width - rect.right;
-        return { rect, leftSpace, rightSpace };
+        return { rect, leftSpace: rect.left, rightSpace: width - rect.right };
     }
 
     function updateSideLyricsPosition() {
@@ -2130,7 +3789,6 @@ const playlist = [
             rightLyricsBox.classList.remove('visible');
             return;
         }
-
         const safeGap = 16;
         const activeR = Math.min(68, Math.max(40, leftSpace * 0.22));
         const planetY = height * 0.39;
@@ -2158,143 +3816,96 @@ const playlist = [
             if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
             ctx.globalAlpha = Math.max(0.15, Math.min(1, s.alpha));
             ctx.fillStyle = s.color;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
 
-        for (const hs of heroStars) {
-            drawHeroStar(hs);
-        }
+        for (const hs of heroStars) drawHeroStar(hs);
 
         const { rect, leftSpace, rightSpace } = getSideGeometry();
         if (leftSpace > 80) {
-            const float1 = Math.sin(animTick * 0.014) * 6;
-            const float2 = Math.cos(animTick * 0.012) * 5;
-            drawSmallPlanet(leftSpace * 0.34, height * 0.14 + float1, 14, '#ffcab8', '#d96b6b', '#471a2d', false);
-            drawSmallPlanet(leftSpace * 0.26, height * 0.86 + float2, 11, '#e8f6ff', '#8ab4d8', '#1d2f4d', false);
+            drawSmallPlanet(leftSpace * 0.34, height * 0.14 + Math.sin(animTick * 0.014) * 6, 13, '#ffcab8', '#c85c5c', '#2e0f1c', false);
+            drawSmallPlanet(leftSpace * 0.26, height * 0.86 + Math.cos(animTick * 0.012) * 5, 10, '#e8f6ff', '#7ca7cc', '#122038', false);
         }
         if (rightSpace > 80) {
-            const float3 = Math.sin(animTick * 0.013 + 1.4) * 6;
-            const float4 = Math.cos(animTick * 0.011 + 2.1) * 5;
-            drawSmallPlanet(rect.right + rightSpace * 0.68, height * 0.15 + float3, 13, '#f3d9ff', '#9c6ade', '#2b194f', true);
-            drawSmallPlanet(rect.right + rightSpace * 0.74, height * 0.86 + float4, 12, '#fff0c2', '#d4a359', '#3d2814', false);
+            drawSmallPlanet(rect.right + rightSpace * 0.68, height * 0.15 + Math.sin(animTick * 0.013 + 1.4) * 6, 12, '#f3d9ff', '#8d5ece', '#1d1038', true);
+            drawSmallPlanet(rect.right + rightSpace * 0.74, height * 0.86 + Math.cos(animTick * 0.011 + 2.1) * 5, 11, '#fff0c2', '#c89448', '#2a1a0c', false);
         }
 
         const targetFocus = planetExpanded ? 1 : 0;
         musicFocus += (targetFocus - musicFocus) * 0.06;
 
         if (leftSpace > 90 && rightSpace > 90) {
-            const pulse = (planetExpanded && isMusicStageActive) ? (Math.sin(animTick * 0.08) * 2.2) : 0;
+            const pulse = (planetExpanded && isMusicStageActive) ? (Math.sin(animTick * 0.08) * 2.0) : 0;
             const idleFloatL = Math.sin(animTick * 0.018) * 7;
             const idleFloatR = Math.cos(animTick * 0.016) * 7;
 
-            // Hành tinh trái (Sao Thổ)
-            const restLX = leftSpace * 0.42;
-            const restLY = height * 0.52;
-            const restLR = Math.min(34, leftSpace * 0.13);
-
+            const restLX = leftSpace * 0.42, restLY = height * 0.52, restLR = Math.min(34, leftSpace * 0.13);
             const activeR = Math.min(68, Math.max(40, leftSpace * 0.22));
-            const activeLX = leftSpace * 0.5;
-            const activeLY = height * 0.39;
+            const activeLX = leftSpace * 0.5, activeLY = height * 0.39;
 
             const curLX = restLX + (activeLX - restLX) * musicFocus;
             const curLY = restLY + (activeLY - restLY) * musicFocus + idleFloatL * (1 - musicFocus * 0.5);
             const curLR = restLR + (activeR - restLR) * musicFocus + pulse * musicFocus;
-
             leftPlanetHit = { x: curLX, y: curLY, r: curLR };
-            drawRingedPlanet(curLX, curLY, curLR, -0.32, musicFocus);
+            drawSaturnRealistic(curLX, curLY, curLR, -0.32, animTick, musicFocus);
 
-            // Hành tinh phải (Trái Đất)
-            const restRX = rect.right + rightSpace * 0.58;
-            const restRY = height * 0.48;
-            const restRR = Math.min(36, rightSpace * 0.14);
-
-            const activeRX = rect.right + rightSpace * 0.5;
-            const activeRY = height * 0.39;
+            const restRX = rect.right + rightSpace * 0.58, restRY = height * 0.48, restRR = Math.min(36, rightSpace * 0.14);
+            const activeRX = rect.right + rightSpace * 0.5, activeRY = height * 0.39;
 
             const curRX = restRX + (activeRX - restRX) * musicFocus;
             const curRY = restRY + (activeRY - restRY) * musicFocus + idleFloatR * (1 - musicFocus * 0.5);
             const curRR = restRR + (activeR - restRR) * musicFocus + pulse * musicFocus;
-
             rightPlanetHit = { x: curRX, y: curRY, r: curRR };
-            drawEarthPlanet(curRX, curRY, curRR, animTick, musicFocus);
+            drawEarthRealistic(curRX, curRY, curRR, animTick, musicFocus);
         } else {
             leftPlanetHit = { x: -999, y: -999, r: 0 };
             rightPlanetHit = { x: -999, y: -999, r: 0 };
         }
 
-        if (Math.random() < 0.007) {
-            spawnShootingStar();
-        }
+        if (Math.random() < 0.007) spawnShootingStar();
 
         for (let i = shootingStars.length - 1; i >= 0; i--) {
             const ss = shootingStars[i];
-            ss.x += ss.vx;
-            ss.y += ss.vy;
-            ss.alpha -= ss.decay;
-
-            if (ss.alpha <= 0) {
-                shootingStars.splice(i, 1);
-                continue;
-            }
+            ss.x += ss.vx; ss.y += ss.vy; ss.alpha -= ss.decay;
+            if (ss.alpha <= 0) { shootingStars.splice(i, 1); continue; }
 
             if (Math.random() < 0.45) {
                 sparks.push({
-                    x: ss.x + (Math.random() - 0.5) * 4,
-                    y: ss.y + (Math.random() - 0.5) * 4,
-                    vx: -ss.vx * 0.04 + (Math.random() - 0.5) * 0.5,
-                    vy: -ss.vy * 0.04 + (Math.random() - 0.5) * 0.5,
-                    r: Math.random() * 1.3 + 0.5,
-                    alpha: ss.alpha * 0.85,
-                    decay: 0.035
+                    x: ss.x + (Math.random() - 0.5) * 4, y: ss.y + (Math.random() - 0.5) * 4,
+                    vx: -ss.vx * 0.04 + (Math.random() - 0.5) * 0.5, vy: -ss.vy * 0.04 + (Math.random() - 0.5) * 0.5,
+                    r: Math.random() * 1.3 + 0.5, alpha: ss.alpha * 0.85, decay: 0.035
                 });
             }
 
             const mag = Math.hypot(ss.vx, ss.vy);
             const tailX = ss.x - (ss.vx / mag) * ss.length;
             const tailY = ss.y - (ss.vy / mag) * ss.length;
-
             const grad = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
             grad.addColorStop(0, `rgba(255, 255, 255, ${ss.alpha})`);
             grad.addColorStop(0.25, `rgba(${ss.tint}, ${ss.alpha * 0.78})`);
             grad.addColorStop(1, `rgba(${ss.tint}, 0)`);
 
             ctx.save();
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 2.6;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(ss.x, ss.y);
-            ctx.lineTo(tailX, tailY);
-            ctx.stroke();
+            ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(ss.x, ss.y); ctx.lineTo(tailX, tailY); ctx.stroke();
 
             const headGlow = ctx.createRadialGradient(ss.x, ss.y, 0, ss.x, ss.y, 9);
             headGlow.addColorStop(0, `rgba(255, 255, 255, ${ss.alpha})`);
             headGlow.addColorStop(0.45, `rgba(${ss.tint}, ${ss.alpha * 0.55})`);
             headGlow.addColorStop(1, `rgba(${ss.tint}, 0)`);
             ctx.fillStyle = headGlow;
-            ctx.beginPath();
-            ctx.arc(ss.x, ss.y, 9, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(ss.x, ss.y, 9, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
         }
 
         for (let i = sparks.length - 1; i >= 0; i--) {
             const p = sparks[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.alpha -= p.decay;
-            if (p.alpha <= 0) {
-                sparks.splice(i, 1);
-                continue;
-            }
+            p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+            if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
             ctx.globalAlpha = p.alpha;
             ctx.fillStyle = '#e8f4ff';
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
 
@@ -2309,6 +3920,7 @@ const playlist = [
         updateSideLyricsPosition();
     }
 
+    buildEarthTextures();
     window.addEventListener('resize', resize);
     resize();
     animate();
@@ -2316,3 +3928,4 @@ const playlist = [
 
 </body>
 </html>
+
