@@ -2461,50 +2461,174 @@ renderFullLyricsList(song);
         audio.volume = vol / 100;
         if (ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(vol);
     });
-    // ==================== 2. HIỆU ỨNG PROFILE HEADER (LUFFY GEAR 2-3-4-5 & MÈO RƯỢT ĐUỔI) ====================
+// ==================== 2. HIỆU ỨNG PROFILE HEADER (LUFFY GEAR 2-3-4-5 ĐẶC TÍNH & MÈO RƯỢT ĐUỔI) ====================
     (function initProfileEffects() {
         const header = document.getElementById('profile-header');
         const pCanvas = document.getElementById('profile-fx-canvas');
         const pCtx = pCanvas.getContext('2d');
-        let pw = 0, ph = 0, pTick = 0;
 
+        // Tự tạo lớp canvas & vùng bấm ngoài không gian cho Gear 5 (không cần sửa HTML/CSS)
+        const spaceCanvas = document.createElement('canvas');
+        spaceCanvas.id = 'space-luffy-canvas';
+        Object.assign(spaceCanvas.style, {
+            position: 'fixed', inset: '0', width: '100vw', height: '100vh',
+            zIndex: '20', pointerEvents: 'none'
+        });
+        document.body.appendChild(spaceCanvas);
+        const sCtx = spaceCanvas.getContext('2d');
+
+        const spaceHitbox = document.createElement('div');
+        spaceHitbox.title = 'Ấn vào Luffy để bay lại vào khung!';
+        Object.assign(spaceHitbox.style, {
+            position: 'fixed', width: '92px', height: '92px', borderRadius: '50%',
+            zIndex: '25', cursor: 'pointer', display: 'none', background: 'transparent'
+        });
+        document.body.appendChild(spaceHitbox);
+
+        let pw = 0, ph = 0, sw = 0, sh = 0, pTick = 0;
         let clickCount = 0, gear = 0, gearBannerTimer = 0, gearBannerText = '';
-        const gearLabels = ['👒 Mũ Rơm', '💨 GEAR 2!', '👊 GEAR 3!', '🔥 GEAR 4: BOUNCEMAN!', '⚡ GEAR 5: NIKA!'];
-        const dust = [], stars = [];
+        let luffyEmote = '', luffyEmoteTimer = 0;
+        let hoverSpaceLuffy = false;
 
+        const gearLabels = [
+            '👒 Mũ Rơm',
+            '💨 GEAR 2: SIÊU TỐC & ĂN THỊT!',
+            '🎈 GEAR 3: BỤNG TO LĂN TRÒN!',
+            '⚡ GEAR 4: STICKMAN ZICZAC!',
+            '☁️ GEAR 5: NIKA (TRỐN RA VŨ TRỤ!)'
+        ];
+
+        const dust = [], spaceDust = [], stars = [];
         const runner = { x: 110, y: 0, vy: 0, dir: 1, speed: 2.35, phase: 0, jumping: false, boostTimer: 0, stretchTimer: 0 };
         const cat = { x: 36, y: 0, vy: 0, dir: 1, phase: 0, jumping: false, pendingJump: 0, emote: '', emoteTimer: 0, pounceCd: 0 };
+
+        // Trạng thái riêng từng Gear
+        let g2State = 'run', g2EatCd = 45, g2EatTick = 0;
+        let g3State = 'inflate', g3Timer = 0, g3Inflate = 0, g3RollAngle = 0, g3RollTime = 0;
+        let g4State = 'run', g4Timer = 70, g4Pts = [], g4Seg = 0, g4SegT = 0, g4Trail = [], g4TrailAlpha = 0, g4FlightAngle = 0;
+        let g5State = 'cloud', g5Timer = 0, g5EscapeDir = -1, g5EscapeCount = 0, g5CloudY = -36;
+
+        const spaceLuffy = {
+            x: 0, y: 0, vx: 0, vy: 0, anchorX: 80, anchorY: 160,
+            angle: 0, driftT: 0, retT: 0, retStartX: 0, retStartY: 0, dir: -1
+        };
+
+        function setLuffyEmote(text, dur = 48) {
+            luffyEmote = text;
+            luffyEmoteTimer = dur;
+        }
 
         function resizeProfileCanvas() {
             pw = pCanvas.width = header.clientWidth;
             ph = pCanvas.height = header.clientHeight;
+            sw = spaceCanvas.width = window.innerWidth;
+            sh = spaceCanvas.height = window.innerHeight;
             stars.length = 0;
             for (let i = 0; i < 28; i++) {
-                stars.push({ x: Math.random() * pw, y: Math.random() * (ph - 26), r: Math.random() * 1.4 + 0.4, p: Math.random() * Math.PI * 2, s: Math.random() * 0.04 + 0.015 });
+                stars.push({
+                    x: Math.random() * pw, y: Math.random() * (ph - 26),
+                    r: Math.random() * 1.4 + 0.4, p: Math.random() * Math.PI * 2, s: Math.random() * 0.04 + 0.015
+                });
+            }
+            if (g5State === 'space') {
+                spaceLuffy.anchorX = Math.max(46, Math.min(sw - 46, spaceLuffy.anchorX));
+                spaceLuffy.anchorY = Math.max(66, Math.min(sh - 66, spaceLuffy.anchorY));
             }
         }
 
         function spawnDust(x, y, count, color = 'rgba(226,232,240,0.65)', rise = false) {
             for (let i = 0; i < count; i++) {
-                const a = Math.PI + (Math.random() - 0.5) * Math.PI, sp = Math.random() * 2.1 + 0.5;
+                const a = Math.PI + (Math.random() - 0.5) * Math.PI, sp = Math.random() * 2.2 + 0.5;
                 dust.push({
                     x: x + (Math.random() - 0.5) * 8, y: y + (Math.random() - 0.5) * 4,
                     vx: rise ? (Math.random() - 0.5) * 0.9 : Math.cos(a) * sp,
                     vy: rise ? -(Math.random() * 1.5 + 0.6) : -Math.abs(Math.sin(a) * sp) - 0.15,
-                    r: rise ? (Math.random() * 4 + 2.2) : (Math.random() * 3.2 + 1.5), alpha: 0.9, color
+                    r: rise ? (Math.random() * 4 + 2.2) : (Math.random() * 3.2 + 1.5), alpha: 0.92, color
                 });
             }
         }
 
+        function spawnSpaceDust(x, y, count, color = 'rgba(255,255,255,0.9)') {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2, sp = Math.random() * 2.8 + 0.6;
+                spaceDust.push({
+                    x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                    r: Math.random() * 3.8 + 1.5, alpha: 1, color
+                });
+            }
+        }
+
+        function resetGearState(newGear) {
+            spaceHitbox.style.display = 'none';
+            hoverSpaceLuffy = false;
+            sCtx.clearRect(0, 0, sw, sh);
+            spaceDust.length = 0;
+
+            runner.x = Math.max(55, Math.min(pw - 55, runner.x || pw * 0.5));
+            runner.y = 0;
+            runner.vy = 0;
+            runner.jumping = false;
+
+            g2State = 'run'; g2EatCd = 35; g2EatTick = 0;
+            g3State = 'inflate'; g3Timer = 0; g3Inflate = 0; g3RollAngle = 0; g3RollTime = 0;
+            g4State = 'run'; g4Timer = 55; g4Pts = []; g4Trail = []; g4TrailAlpha = 0;
+            g5State = 'cloud'; g5Timer = 0; g5CloudY = -36;
+
+            if (newGear === 2) setLuffyEmote('Phồng bụng! 🎈', 45);
+            if (newGear === 4) setLuffyEmote('AHAHAHA! 😆', 70);
+        }
+
+        function startGear4Zigzag(groundY) {
+            g4State = 'zigzag';
+            const sweepDir = runner.x < pw * 0.5 ? 1 : -1;
+            const startX = Math.max(34, Math.min(pw - 34, runner.x));
+            const endX = sweepDir > 0 ? Math.max(startX + 120, pw - 42) : Math.min(startX - 120, 42);
+            const clampedEnd = Math.max(36, Math.min(pw - 36, endX));
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const highY1 = Math.max(48, groundY - 78);
+            const lowY = Math.max(66, groundY - 18);
+            const highY2 = Math.max(46, groundY - 82);
+
+            g4Pts = [
+                { x: startX, y: groundY },
+                { x: lerp(startX, clampedEnd, 0.26), y: highY1 },
+                { x: lerp(startX, clampedEnd, 0.52), y: lowY },
+                { x: lerp(startX, clampedEnd, 0.78), y: highY2 },
+                { x: clampedEnd, y: groundY }
+            ];
+            g4Seg = 0;
+            g4SegT = 0;
+            g4Trail = [{ x: startX, y: groundY }];
+            g4TrailAlpha = 1;
+            runner.dir = clampedEnd >= startX ? 1 : -1;
+            setLuffyEmote('ZICZAC!! ⚡', 38);
+            cat.emote = '?! 🐾'; cat.emoteTimer = 36;
+            spawnDust(startX, groundY, 10, 'rgba(239,68,68,0.85)', false);
+        }
+
         function triggerJump(superJump = false) {
+            if (gear === 4 && (g5State === 'space' || g5State === 'returning')) {
+                cat.jumping = true; cat.vy = -4.8;
+                cat.emote = 'Ở ngoài kìa! 🐾'; cat.emoteTimer = 45;
+                return;
+            }
+            if (gear === 1 && g2State === 'eat') {
+                g2State = 'run'; g2EatCd = 85;
+                runner.dir = runner.x >= cat.x ? 1 : -1;
+                setLuffyEmote('Chạy tiếp! 💨', 35);
+            }
+            if (gear === 3 && g4State === 'run' && superJump) {
+                startGear4Zigzag(ph - 10);
+                return;
+            }
             if (!runner.jumping || superJump) {
                 runner.jumping = true;
-                runner.vy = superJump ? (gear >= 3 ? -7.4 : -6.6) : -5.2;
+                runner.vy = superJump ? (gear >= 3 ? -7.2 : -6.4) : -5.0;
                 cat.pendingJump = 7;
                 if (superJump) {
-                    runner.stretchTimer = 28; runner.boostTimer = 45;
+                    runner.stretchTimer = 26; runner.boostTimer = 40;
                     const cols = ['rgba(253,224,71,0.9)', 'rgba(255,228,230,0.85)', 'rgba(248,113,113,0.85)', 'rgba(239,68,68,0.85)', 'rgba(255,255,255,0.9)'];
-                    spawnDust(runner.x, ph - 10, 10, cols[gear], false);
+                    spawnDust(runner.x, ph - 10, 9, cols[gear], false);
                 } else {
                     spawnDust(runner.x, ph - 10, 4, 'rgba(226,232,240,0.65)', false);
                 }
@@ -2517,12 +2641,30 @@ renderFullLyricsList(song);
             if (clickCount >= 3) {
                 clickCount = 0;
                 gear = (gear + 1) % 5;
-                gearBannerTimer = 95;
+                resetGearState(gear);
+                gearBannerTimer = 105;
                 gearBannerText = gearLabels[gear];
-                const burstCols = ['rgba(253,224,71,0.9)', 'rgba(255,228,230,0.9)', 'rgba(239,68,68,0.85)', 'rgba(220,38,38,0.9)', 'rgba(255,255,255,0.95)'];
+                const burstCols = ['rgba(253,224,71,0.9)', 'rgba(255,228,230,0.9)', 'rgba(251,146,60,0.9)', 'rgba(220,38,38,0.9)', 'rgba(255,255,255,0.95)'];
                 spawnDust(runner.x, ph - 10 + runner.y - 20, 22, burstCols[gear], gear === 1 || gear === 3);
                 cat.jumping = true; cat.vy = -4.6; cat.emote = '!?'; cat.emoteTimer = 48;
             }
+        });
+
+        // Ấn vào Luffy khi đang lơ lửng ngoài không gian -> bay lại vào khung
+        spaceHitbox.addEventListener('mouseenter', () => { hoverSpaceLuffy = true; });
+        spaceHitbox.addEventListener('mouseleave', () => { hoverSpaceLuffy = false; });
+        spaceHitbox.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            if (gear !== 4 || g5State !== 'space') return;
+            g5State = 'returning';
+            hoverSpaceLuffy = false;
+            spaceHitbox.style.display = 'none';
+            spaceLuffy.retStartX = spaceLuffy.x;
+            spaceLuffy.retStartY = spaceLuffy.y;
+            spaceLuffy.retT = 0;
+            spawnSpaceDust(spaceLuffy.x, spaceLuffy.y - 16, 20, 'rgba(255,255,255,0.95)');
+            spawnSpaceDust(spaceLuffy.x, spaceLuffy.y - 16, 10, 'rgba(125,211,252,0.9)');
         });
 
         function drawCat(c, x, groundY, yOff, dir, phase, jumping, emote, emoteTimer, tick) {
@@ -2583,137 +2725,473 @@ renderFullLyricsList(song);
             }
         }
 
-        function drawRunner(c, x, groundY, yOff, dir, phase, jumping, stretchT, gearMode, tick) {
+        function drawStrawHat(c, x, y, rot = 0, scale = 1) {
+            c.save();
+            c.translate(x, y);
+            c.rotate(rot);
+            c.scale(scale, scale);
+            c.fillStyle = '#facc15';
+            c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(0, 1.5, 8.2, Math.PI, Math.PI * 2); c.fill();
+            c.fillStyle = '#dc2626'; c.fillRect(-8, -1.6, 16, 2.8);
+            c.strokeStyle = '#ca8a04'; c.lineWidth = 0.9;
+            c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.stroke();
+            c.restore();
+        }
+
+        function drawAnimeMeat(c, x, y, rot) {
+            c.save();
+            c.translate(x, y);
+            c.rotate(rot);
+            // Xương hai đầu
+            c.fillStyle = '#f8fafc';
+            c.fillRect(-13, -2, 26, 4);
+            c.beginPath();
+            c.arc(-13, -2.2, 2.5, 0, Math.PI * 2); c.arc(-13, 2.2, 2.5, 0, Math.PI * 2);
+            c.arc(13, -2.2, 2.5, 0, Math.PI * 2); c.arc(13, 2.2, 2.5, 0, Math.PI * 2);
+            c.fill();
+            // Khúc thịt nướng ngon lành
+            c.fillStyle = '#b45309';
+            c.beginPath(); c.ellipse(0, 0, 9.5, 6.2, 0, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#d97706';
+            c.beginPath(); c.ellipse(-1, -1.5, 7, 3.5, 0, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#78350f'; c.lineWidth = 1.1;
+            c.beginPath(); c.moveTo(-4, -4); c.lineTo(-2, 4); c.moveTo(2, -4.5); c.lineTo(4, 3.5); c.stroke();
+            c.restore();
+        }
+
+        // Vẽ Luffy Base & Gear 2 (chạy siêu tốc + ngồi ăn thịt)
+        function drawLuffyClassic(c, x, groundY, yOff, dir, phase, jumping, stretchT, isG2, isEating, scale, tick) {
             c.save();
             c.translate(x, groundY + yOff);
-            const isG2 = gearMode === 1, isG3 = gearMode === 2, isG4 = gearMode === 3, isG5 = gearMode === 4;
 
-            if (isG2 || isG4 || isG5) {
-                const auraR = isG4 ? 46 : (isG5 ? 42 : 34);
-                const auraG = c.createRadialGradient(0, -26, 6, 0, -26, auraR);
-                const pulse = 0.28 + 0.12 * Math.sin(tick * 0.2);
-                if (isG5) { auraG.addColorStop(0, `rgba(255,255,255,${pulse * 1.5})`); auraG.addColorStop(0.55, `rgba(224,242,254,${pulse})`); auraG.addColorStop(1, 'rgba(255,255,255,0)'); }
-                else if (isG4) { auraG.addColorStop(0, `rgba(239,68,68,${pulse * 1.25})`); auraG.addColorStop(0.55, `rgba(127,29,29,${pulse * 0.85})`); auraG.addColorStop(1, 'rgba(0,0,0,0)'); }
-                else { auraG.addColorStop(0, `rgba(251,113,133,${pulse * 1.15})`); auraG.addColorStop(0.6, `rgba(255,228,230,${pulse * 0.5})`); auraG.addColorStop(1, 'rgba(255,255,255,0)'); }
-                c.fillStyle = auraG; c.beginPath(); c.arc(0, -26, auraR, 0, Math.PI * 2); c.fill();
+            if (isG2) {
+                const auraG = c.createRadialGradient(0, -24, 5, 0, -24, 36);
+                const pulse = 0.28 + 0.12 * Math.sin(tick * 0.24);
+                auraG.addColorStop(0, `rgba(251,113,133,${pulse * 1.25})`);
+                auraG.addColorStop(0.6, `rgba(255,228,230,${pulse * 0.5})`);
+                auraG.addColorStop(1, 'rgba(255,255,255,0)');
+                c.fillStyle = auraG; c.beginPath(); c.arc(0, -24, 36, 0, Math.PI * 2); c.fill();
             }
 
-            const shadowScale = Math.max(0.35, 1 + yOff / 65) * (isG4 ? 1.3 : 1);
+            const shadowScale = Math.max(0.35, 1 + yOff / 65) * scale;
             c.save(); c.translate(0, -yOff);
             c.fillStyle = 'rgba(4,8,22,0.38)';
             c.beginPath(); c.ellipse(0, 2, 12 * shadowScale, 3.2 * shadowScale, 0, 0, Math.PI * 2); c.fill();
             c.restore();
 
-            c.scale(dir, 1);
+            c.scale(dir * scale, scale);
+            const skin = isG2 ? '#fda4af' : '#fcd5b0';
+            const skinBack = isG2 ? '#fb7185' : '#f8c9a0';
+
+            if (isEating) {
+                // Dáng ngồi bệt xuống sàn gặm thịt ngon lành
+                const chew = Math.sin(tick * 0.42);
+                // Chân khoanh tròn
+                c.strokeStyle = skinBack; c.lineWidth = 3.8; c.lineCap = 'round';
+                c.beginPath(); c.moveTo(-4, -5); c.quadraticCurveTo(-12, -2, -3, -1.5); c.stroke();
+                c.strokeStyle = skin;
+                c.beginPath(); c.moveTo(4, -5); c.quadraticCurveTo(13, -2, 3, -1.5); c.stroke();
+                // Quần short xanh
+                c.fillStyle = '#2563eb';
+                c.beginPath(); c.roundRect(-8, -9, 16, 7, 3); c.fill();
+                // Áo đỏ
+                c.fillStyle = '#dc2626';
+                c.beginPath(); c.roundRect(-7, -21, 14, 13, 3.5); c.fill();
+                c.fillStyle = '#facc15'; c.fillRect(-7, -10, 14, 2.5);
+                // Đầu gật gù nhai
+                const headY = -28 + chew * 1.1;
+                c.fillStyle = skin; c.beginPath(); c.arc(0, headY, 8.2, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, headY - 2, 8.4, Math.PI * 0.88, Math.PI * 2.12); c.fill();
+                // Mắt cười tít khi ăn ngon
+                c.strokeStyle = '#0f172a'; c.lineWidth = 1.6;
+                c.beginPath(); c.arc(3.5, headY - 0.5, 2.2, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+                // Miệng nhai mở-đóng
+                c.fillStyle = '#991b1b';
+                c.beginPath(); c.ellipse(4.5, headY + 3.2, 3.4, 1.4 + Math.abs(chew) * 2.1, 0, 0, Math.PI * 2); c.fill();
+                // Mũ rơm
+                drawStrawHat(c, -1, headY - 5.5, -0.1 + chew * 0.04, 1);
+                // Tay cầm đùi thịt đưa lên miệng
+                const meatX = 14 - Math.abs(chew) * 2.2;
+                const meatY = -19 - Math.abs(chew) * 3.5;
+                c.strokeStyle = skin; c.lineWidth = 3.2;
+                c.beginPath(); c.moveTo(4, -17); c.lineTo(meatX - 3, meatY + 2); c.stroke();
+                drawAnimeMeat(c, meatX, meatY, -0.3 + chew * 0.15);
+                c.restore();
+                return;
+            }
+
             const runCycle = jumping ? 0.8 : Math.sin(phase);
-            c.translate(0, jumping ? 0 : Math.abs(Math.cos(phase)) * (isG4 ? -5.5 : -3.5));
+            c.translate(0, jumping ? 0 : Math.abs(Math.cos(phase)) * -3.5);
 
             if (isG2) {
-                c.strokeStyle = 'rgba(255,228,230,0.55)'; c.lineWidth = 1.6;
+                c.strokeStyle = 'rgba(255,228,230,0.68)'; c.lineWidth = 1.8;
                 c.beginPath();
-                c.moveTo(-14, -30); c.lineTo(-28 - (tick % 6), -30);
-                c.moveTo(-12, -20); c.lineTo(-25 - ((tick + 3) % 6), -20);
-                c.moveTo(-14, -10); c.lineTo(-24 - ((tick + 1) % 5), -10);
+                c.moveTo(-14, -30); c.lineTo(-34 - (tick % 8), -30);
+                c.moveTo(-12, -20); c.lineTo(-30 - ((tick + 3) % 8), -20);
+                c.moveTo(-14, -10); c.lineTo(-28 - ((tick + 1) % 6), -10);
                 c.stroke();
             }
 
-            const armStretch = stretchT > 0 ? Math.sin((stretchT / 28) * Math.PI) * 24 : 0;
-            const skin = isG2 ? '#fda4af' : '#fcd5b0', skinBack = isG2 ? '#fb7185' : '#f8c9a0';
+            const armStretch = stretchT > 0 ? Math.sin((stretchT / 26) * Math.PI) * 22 : 0;
+            c.strokeStyle = skinBack; c.lineWidth = 3.6; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-2, -10); c.lineTo(-2 - runCycle * 7.5, -2); c.stroke();
 
-            if (isG4 || isG5) {
-                c.strokeStyle = isG5 ? 'rgba(255,255,255,0.92)' : 'rgba(241,245,249,0.78)';
-                c.lineWidth = isG4 ? 4.8 : 4.2; c.lineCap = 'round';
-                const mOff = Math.sin(tick * 0.16) * 3.5;
-                c.beginPath(); c.moveTo(-19, -20 + mOff); c.quadraticCurveTo(-24, -40, -6, -44 + mOff * 0.5); c.quadraticCurveTo(10, -45, 17, -34); c.stroke();
-                c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-19, -20 + mOff, 3.3, 0, Math.PI * 2); c.arc(17, -34, 3, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#2563eb';
+            c.beginPath(); c.roundRect(-6.5, -15, 13, 8, 2.5); c.fill();
+            c.fillStyle = '#e2e8f0'; c.fillRect(-6.5, -9, 5.5, 2); c.fillRect(1, -9, 5.5, 2);
 
-                c.save(); c.translate(isG4 ? -12 : -8, -24); c.rotate(0.55);
-                c.fillStyle = '#facc15'; c.beginPath(); c.ellipse(0, 0, 9.5, 4.2, 0, 0, Math.PI * 2); c.fill();
-                c.fillStyle = '#dc2626'; c.fillRect(-4, -1.2, 8, 2.4);
-                c.restore();
+            c.strokeStyle = skin; c.lineWidth = 3.6;
+            c.beginPath(); c.moveTo(2, -10); c.lineTo(2 + runCycle * 8.5, -2); c.stroke();
+
+            c.fillStyle = '#92400e';
+            c.fillRect(-4 - runCycle * 7.5, -2.5, 5.5, 2.2);
+            c.fillRect(0 + runCycle * 8.5, -2.5, 5.5, 2.2);
+
+            c.fillStyle = '#dc2626'; c.beginPath(); c.roundRect(-7, -27, 14, 13, 3.5); c.fill();
+            c.fillStyle = '#facc15'; c.fillRect(-7, -16, 14, 2.6);
+
+            c.strokeStyle = skinBack; c.lineWidth = 3.2;
+            c.beginPath(); c.moveTo(-5, -25); c.lineTo(-10 - runCycle * 4.5, -18); c.stroke();
+            c.strokeStyle = skin; c.lineWidth = 3.3;
+            c.beginPath(); c.moveTo(5, -24); c.lineTo(11 + runCycle * 4.5 + armStretch, -21 - armStretch * 0.25); c.stroke();
+
+            const headY = -34;
+            c.fillStyle = skin; c.beginPath(); c.arc(0, headY, 8.2, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, headY - 2, 8.4, Math.PI * 0.88, Math.PI * 2.12); c.fill();
+            c.beginPath();
+            c.moveTo(-7, headY - 2); c.lineTo(-10, headY + 2); c.lineTo(-5, headY + 1);
+            c.moveTo(6, headY - 2); c.lineTo(9.5, headY + 1.5); c.lineTo(5, headY + 1);
+            c.fill();
+            c.fillStyle = '#0f172a'; c.beginPath(); c.arc(3.2, headY, 1.35, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(3, headY + 3.2, 2.6, 0, Math.PI); c.fill();
+
+            drawStrawHat(c, 0, headY - 5.5, jumping ? -0.14 : (isG2 ? -0.2 : Math.sin(phase) * 0.05), 1);
+            c.restore();
+        }
+
+        // Vẽ Gear 3: Bụng phồng to -> Lăn tròn -> Bị mèo bắt thì thu nhỏ xíu
+        function drawLuffyGear3(c, x, groundY, yOff, dir, phase, jumping, tick) {
+            if (g3State === 'tiny') {
+                // Luffy thu nhỏ xíu sau khi bị mèo bắt!
+                drawLuffyClassic(c, x, groundY, yOff, dir, phase * 1.4, jumping, 0, false, false, 0.46, tick);
+                return;
             }
 
-            c.strokeStyle = isG4 ? '#1e1b2e' : skinBack; c.lineWidth = isG4 ? 4.4 : 3.6; c.lineCap = 'round';
-            c.beginPath(); c.moveTo(-2, -10); c.lineTo(-2 - runCycle * (isG4 ? 5 : 7), -2); c.stroke();
+            c.save();
+            c.translate(x, groundY + yOff);
 
-            c.fillStyle = isG5 ? '#f1f5f9' : '#2563eb';
-            c.beginPath(); c.roundRect(isG4 ? -8 : -6.5, -15, isG4 ? 16 : 13, 8, 2.5); c.fill();
-            c.fillStyle = isG5 ? '#cbd5e1' : '#e2e8f0'; c.fillRect(-6.5, -9, 5.5, 2); c.fillRect(1, -9, 5.5, 2);
+            const bellyR = 9 + g3Inflate * 14.5;
+            const bounce = g3State === 'roll' ? Math.abs(Math.sin(g3RollAngle * 2)) * -3.5 : 0;
 
-            c.strokeStyle = isG4 ? '#1e1b2e' : skin; c.lineWidth = isG4 ? 4.4 : 3.6;
-            c.beginPath(); c.moveTo(2, -10); c.lineTo(2 + runCycle * (isG4 ? 5.5 : 8), -2); c.stroke();
+            // Bóng đổ dưới bụng to
+            c.save(); c.translate(0, -yOff);
+            c.fillStyle = 'rgba(4,8,22,0.42)';
+            c.beginPath(); c.ellipse(0, 2, bellyR * 0.95, 3.8, 0, 0, Math.PI * 2); c.fill();
+            c.restore();
 
-            c.fillStyle = isG5 ? '#64748b' : '#92400e';
-            c.fillRect(-4 - runCycle * (isG4 ? 5 : 7), -2.5, 5.5, 2.2);
-            c.fillRect(0 + runCycle * (isG4 ? 5.5 : 8), -2.5, 5.5, 2.2);
+            c.translate(0, -bellyR - 1 + bounce);
+            if (g3State === 'roll') c.rotate(g3RollAngle);
+            else c.scale(dir, 1);
 
-            if (isG4) {
-                c.fillStyle = '#fca5a5'; c.beginPath(); c.ellipse(0, -24, 13.5, 11.5, 0, 0, Math.PI * 2); c.fill();
-                c.strokeStyle = '#991b1b'; c.lineWidth = 2.6;
-                c.beginPath(); c.arc(-5, -27, 5, 0.2, 2.5); c.arc(5, -27, 5, 0.6, 2.9); c.stroke();
-                c.fillStyle = '#dc2626'; c.fillRect(-10, -28, 4, 11); c.fillRect(6, -28, 4, 11);
-                c.fillStyle = '#facc15'; c.fillRect(-8, -16, 16, 2.6);
+            // Bụng tròn khổng lồ (áo đỏ + da bụng phồng căng)
+            const bg = c.createRadialGradient(-bellyR * 0.25, -bellyR * 0.25, 3, 0, 0, bellyR);
+            bg.addColorStop(0, '#fde68a');
+            bg.addColorStop(0.28, '#fcd5b0');
+            bg.addColorStop(0.75, '#f59e0b');
+            bg.addColorStop(1, '#b45309');
+            c.fillStyle = bg;
+            c.beginPath(); c.arc(0, 0, bellyR, 0, Math.PI * 2); c.fill();
+
+            // Vạt áo đỏ hai bên bụng phồng
+            c.fillStyle = '#dc2626';
+            c.beginPath(); c.arc(0, 0, bellyR, Math.PI * 0.78, Math.PI * 1.28); c.lineTo(-bellyR * 0.35, 0); c.closePath(); c.fill();
+            c.beginPath(); c.arc(0, 0, bellyR, -Math.PI * 0.28, Math.PI * 0.22); c.lineTo(bellyR * 0.35, 0); c.closePath(); c.fill();
+
+            // Đai lưng vàng + quần xanh ôm dưới quả bóng
+            c.fillStyle = '#facc15';
+            c.fillRect(-bellyR * 0.72, bellyR * 0.42, bellyR * 1.44, 3.5);
+            c.fillStyle = '#2563eb';
+            c.beginPath(); c.arc(0, 0, bellyR, Math.PI * 0.22, Math.PI * 0.78); c.closePath(); c.fill();
+
+            // Tay chân ngắn chòi ra từ quả bóng bụng
+            c.strokeStyle = '#fcd5b0'; c.lineWidth = 3.8; c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-bellyR + 2, -2); c.lineTo(-bellyR - 7, -6);
+            c.moveTo(bellyR - 2, -2); c.lineTo(bellyR + 7, -6);
+            c.moveTo(-6, bellyR - 2); c.lineTo(-9, bellyR + 5);
+            c.moveTo(6, bellyR - 2); c.lineTo(9, bellyR + 5);
+            c.stroke();
+
+            // Đầu & Mũ rơm nhô lên đỉnh quả bóng
+            const hy = -bellyR - 6;
+            c.fillStyle = '#fcd5b0'; c.beginPath(); c.arc(0, hy, 7.6, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, hy - 2, 7.8, Math.PI * 0.88, Math.PI * 2.12); c.fill();
+            // Má phồng khi đang thổi khí
+            if (g3State === 'inflate') {
+                c.fillStyle = '#fca5a5';
+                c.beginPath(); c.arc(3.5, hy + 2, 3.2, 0, Math.PI * 2); c.fill();
             } else {
-                c.fillStyle = isG5 ? '#f8fafc' : '#dc2626'; c.beginPath(); c.roundRect(-7, -27, 14, 13, 3.5); c.fill();
-                c.fillStyle = isG5 ? '#a855f7' : '#facc15'; c.fillRect(-7, -16, 14, 2.6);
+                // Mắt xoay chóng mặt khi đang lăn
+                c.strokeStyle = '#0f172a'; c.lineWidth = 1.4;
+                c.beginPath(); c.arc(3, hy, 2, 0, Math.PI * 1.7); c.stroke();
             }
+            drawStrawHat(c, 0, hy - 5.5, 0, 0.92);
+            c.restore();
+        }
 
-            c.strokeStyle = isG4 ? '#1e1b2e' : skinBack; c.lineWidth = isG4 ? 5.5 : 3.2;
-            c.beginPath(); c.moveTo(isG4 ? -11 : -5, -25); c.lineTo((isG4 ? -17 : -10) - runCycle * 4, -18); c.stroke();
-
-            if (isG3) {
-                c.strokeStyle = '#1e1b2e'; c.lineWidth = 5.5;
-                c.beginPath(); c.moveTo(5, -24); c.lineTo(15 + runCycle * 3 + armStretch * 0.7, -22); c.stroke();
-                const fx = 21 + runCycle * 3 + armStretch * 0.7, fy = -22;
-                const fg = c.createRadialGradient(fx - 3, fy - 3, 2, fx, fy, 11);
-                fg.addColorStop(0, '#475569'); fg.addColorStop(0.55, '#1e1b2e'); fg.addColorStop(1, '#7f1d1d');
-                c.fillStyle = fg; c.beginPath(); c.arc(fx, fy, 10.5, 0, Math.PI * 2); c.fill();
-                c.strokeStyle = '#ef4444'; c.lineWidth = 1.4; c.stroke();
-            } else if (isG4) {
-                c.strokeStyle = '#1e1b2e'; c.lineWidth = 6;
-                c.beginPath(); c.moveTo(10, -25); c.lineTo(17 + runCycle * 3 + armStretch * 0.6, -21); c.stroke();
-                c.fillStyle = '#1e1b2e'; c.strokeStyle = '#ef4444'; c.lineWidth = 1.3;
-                c.beginPath(); c.arc(19 + runCycle * 3 + armStretch * 0.6, -21, 5.2, 0, Math.PI * 2); c.fill(); c.stroke();
-            } else {
-                c.strokeStyle = skin; c.lineWidth = 3.3;
-                c.beginPath(); c.moveTo(5, -24); c.lineTo(11 + runCycle * 4 + armStretch, -21 - armStretch * 0.25); c.stroke();
-                if (armStretch > 4) {
-                    c.fillStyle = skin; c.beginPath(); c.arc(12 + runCycle * 4 + armStretch, -21 - armStretch * 0.25, 3.5, 0, Math.PI * 2); c.fill();
-                }
-            }
-
-            const headY = isG4 ? -39 : -34;
-            c.fillStyle = skin; c.beginPath(); c.arc(0, headY, isG4 ? 7.8 : 8.2, 0, Math.PI * 2); c.fill();
-
-            if (isG5) {
-                c.fillStyle = '#ffffff'; const fT = Math.sin(tick * 0.22) * 2;
-                c.beginPath(); c.arc(0, headY - 2, 9.6, Math.PI * 0.9, Math.PI * 2.1); c.fill();
-                c.beginPath(); c.moveTo(-9, headY - 2); c.quadraticCurveTo(-14, headY - 12 + fT, -5, headY - 8); c.quadraticCurveTo(0, headY - 17 - fT, 4, headY - 9); c.quadraticCurveTo(11, headY - 14 + fT, 10, headY - 1); c.closePath(); c.fill();
-            } else {
-                c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, headY - 2, isG4 ? 8.8 : 8.4, Math.PI * 0.88, Math.PI * 2.12); c.fill();
+        // Vẽ Gear 4: Dạng Stickman Haki đen-đỏ + Bay Ziczac
+        function drawLuffyGear4Stickman(c, x, groundY, yOff, dir, phase, jumping, tick) {
+            // Vẽ vệt sét bay Ziczac nếu có
+            if (g4TrailAlpha > 0 && g4Trail.length > 1) {
+                c.save();
+                c.globalAlpha = g4TrailAlpha;
+                c.strokeStyle = '#ef4444';
+                c.lineWidth = 5;
+                c.lineJoin = 'miter';
+                c.lineCap = 'round';
+                c.shadowColor = '#dc2626';
+                c.shadowBlur = 12;
                 c.beginPath();
-                c.moveTo(-7, headY - 2); c.lineTo(-10, headY + 2); c.lineTo(-5, headY + 1);
-                c.moveTo(6, headY - 2); c.lineTo(9.5, headY + 1.5); c.lineTo(5, headY + 1);
-                if (isG4) { c.moveTo(-5, headY - 8); c.lineTo(-8, headY - 14); c.lineTo(-1, headY - 9); c.moveTo(1, headY - 9); c.lineTo(5, headY - 14); c.lineTo(7, headY - 8); } 
-                c.fill();
-            }
+                g4Trail.forEach((pt, idx) => idx === 0 ? c.moveTo(pt.x, pt.y - 16) : c.lineTo(pt.x, pt.y - 16));
+                c.stroke();
 
-            c.fillStyle = isG5 ? '#ef4444' : '#0f172a'; c.beginPath(); c.arc(3.2, headY, 1.35, 0, Math.PI * 2); c.fill();
-            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(3, headY + 3.2, isG5 ? 3.4 : 2.6, 0, Math.PI); c.fill();
+                c.strokeStyle = '#fef2f2';
+                c.lineWidth = 1.8;
+                c.stroke();
 
-            if (!isG4 && !isG5) {
-                c.save(); c.translate(0, headY - 5.5);
-                c.rotate(jumping ? -0.14 : (isG2 ? -0.18 : Math.sin(phase) * 0.05));
-                c.fillStyle = '#facc15'; c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.fill();
-                c.beginPath(); c.arc(0, 1.5, 8.2, Math.PI, Math.PI * 2); c.fill();
-                c.fillStyle = '#dc2626'; c.fillRect(-8, -1.6, 16, 2.8);
-                c.strokeStyle = '#ca8a04'; c.lineWidth = 0.9; c.beginPath(); c.ellipse(0, 1.5, 14.5, 3.4, 0, 0, Math.PI * 2); c.stroke();
+                // Vòng nổ Haki tại các góc gập Ziczac
+                for (let i = 1; i < g4Trail.length - 1; i++) {
+                    c.strokeStyle = 'rgba(248,113,113,0.9)';
+                    c.lineWidth = 1.6;
+                    c.beginPath();
+                    c.arc(g4Trail[i].x, g4Trail[i].y - 16, 8 + (1 - g4TrailAlpha) * 8, 0, Math.PI * 2);
+                    c.stroke();
+                }
                 c.restore();
             }
 
-            if ((isG5 || isG4) && tick % 9 < 4) {
-                c.strokeStyle = isG5 ? '#ffffff' : '#f87171'; c.lineWidth = 1.3;
-                c.beginPath(); c.moveTo(-16, -14); c.lineTo(-22, -22); c.lineTo(-17, -27); c.moveTo(14, -12); c.lineTo(21, -19); c.lineTo(16, -26); c.stroke();
+            c.save();
+            c.translate(x, groundY + yOff);
+
+            // Hào quang Haki đỏ-đen
+            const aura = c.createRadialGradient(0, -22, 4, 0, -22, 34);
+            aura.addColorStop(0, 'rgba(239,68,68,0.42)');
+            aura.addColorStop(0.6, 'rgba(15,23,42,0.28)');
+            aura.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = aura; c.beginPath(); c.arc(0, -22, 34, 0, Math.PI * 2); c.fill();
+
+            if (g4State !== 'zigzag') {
+                const sh = Math.max(0.35, 1 + yOff / 65);
+                c.save(); c.translate(0, -yOff);
+                c.fillStyle = 'rgba(4,8,22,0.36)';
+                c.beginPath(); c.ellipse(0, 2, 11 * sh, 2.8 * sh, 0, 0, Math.PI * 2); c.fill();
+                c.restore();
+            }
+
+            if (g4State === 'zigzag') {
+                // Xoay cả người que lao theo hướng bay Ziczac!
+                c.translate(0, -16);
+                c.rotate(g4FlightAngle);
+                // Dải khói trắng Stickman Snakeman
+                c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3.2; c.lineCap = 'round';
+                c.beginPath(); c.moveTo(-22, -6); c.quadraticCurveTo(-8, -14, 4, -5); c.stroke();
+
+                // Thân người que lao ngang (đầu phía trước bên phải, chân duỗi phía sau)
+                c.strokeStyle = '#ef4444'; c.lineWidth = 5.4;
+                c.beginPath();
+                c.moveTo(-16, 4); c.lineTo(-4, 1); c.lineTo(10, 0); // chân + thân
+                c.moveTo(-14, -4); c.lineTo(-4, 1); // chân 2
+                c.moveTo(4, 0); c.lineTo(22, -2); // tay đấm lao về trước
+                c.moveTo(2, 1); c.lineTo(-6, 9); // tay sau
+                c.stroke();
+
+                c.strokeStyle = '#090d1a'; c.lineWidth = 3.2;
+                c.stroke();
+
+                // Đầu stickman + tóc nhọn Gear 4
+                c.fillStyle = '#090d1a'; c.strokeStyle = '#ef4444'; c.lineWidth = 1.6;
+                c.beginPath(); c.arc(14, -6, 6.2, 0, Math.PI * 2); c.fill(); c.stroke();
+                c.fillStyle = '#fef08a'; c.beginPath(); c.arc(17, -6.5, 1.3, 0, Math.PI * 2); c.fill();
+                c.restore();
+                return;
+            }
+
+            // Dáng Stickman Gear 4 chạy cực chất
+            c.scale(dir, 1);
+            const run = jumping ? 0.85 : Math.sin(phase);
+            c.translate(0, jumping ? 0 : Math.abs(Math.cos(phase)) * -3.5);
+
+            // Khăn khói bay sau vai
+            c.strokeStyle = 'rgba(241,245,249,0.85)'; c.lineWidth = 3.6; c.lineCap = 'round';
+            const mOff = Math.sin(tick * 0.2) * 3;
+            c.beginPath(); c.moveTo(-15, -24 + mOff); c.quadraticCurveTo(-10, -37, 4, -34); c.quadraticCurveTo(13, -32, 14, -24); c.stroke();
+
+            // Mũ rơm đeo sau lưng
+            drawStrawHat(c, -8, -22, 0.6, 0.62);
+
+            // Người que Haki: viền đỏ phát sáng + lõi đen
+            const drawStickBody = () => {
+                c.beginPath();
+                // Thân hơi nghiêng về trước
+                c.moveTo(-1, -14); c.lineTo(2, -28);
+                // Chân trước & chân sau
+                c.moveTo(-1, -14); c.lineTo(-2 - run * 9, -2);
+                c.moveTo(-1, -14); c.lineTo(2 + run * 10, -2);
+                // Tay trước & tay sau
+                c.moveTo(2, -26); c.lineTo(-8 - run * 6, -18);
+                c.moveTo(2, -26); c.lineTo(13 + run * 6, -21);
+                c.stroke();
+            };
+
+            c.lineCap = 'round'; c.lineJoin = 'round';
+            c.strokeStyle = '#ef4444'; c.lineWidth = 5.4; drawStickBody();
+            c.strokeStyle = '#090d1a'; c.lineWidth = 3.2; drawStickBody();
+
+            // Nắm đấm Haki to nhẹ
+            c.fillStyle = '#090d1a'; c.strokeStyle = '#ef4444'; c.lineWidth = 1.4;
+            c.beginPath(); c.arc(14 + run * 6, -21, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
+
+            // Đầu Stickman + tóc nhọn dựng ngược Gear 4
+            c.fillStyle = '#090d1a'; c.strokeStyle = '#ef4444'; c.lineWidth = 1.6;
+            c.beginPath(); c.arc(3, -35, 6.8, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.fillStyle = '#090d1a';
+            c.beginPath();
+            c.moveTo(-2, -40); c.lineTo(-6, -46); c.lineTo(1, -41);
+            c.lineTo(4, -47); c.lineTo(7, -41); c.lineTo(12, -45); c.lineTo(9, -38);
+            c.fill();
+            // Mắt sáng & nụ cười
+            c.fillStyle = '#fef08a'; c.beginPath(); c.arc(6.2, -35.5, 1.4, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#ffffff'; c.lineWidth = 1.3;
+            c.beginPath(); c.arc(5.5, -33, 2.5, 0.1, Math.PI - 0.1); c.stroke();
+
+            c.restore();
+        }
+
+        // Vẽ Gear 5 (dùng chung được cho cả trong khung header & ngoài vũ trụ!)
+        function drawLuffyGear5(c, x, y, dir, phase, mode, angle, tick) {
+            c.save();
+            c.translate(x, y);
+
+            // Hào quang trắng thần mặt trời Nika
+            const auraR = mode === 'space' ? 46 : 40;
+            const auraG = c.createRadialGradient(0, -22, 5, 0, -22, auraR);
+            const pulse = 0.34 + 0.14 * Math.sin(tick * 0.18);
+            auraG.addColorStop(0, `rgba(255,255,255,${pulse * 1.4})`);
+            auraG.addColorStop(0.55, `rgba(186,230,253,${pulse * 0.85})`);
+            auraG.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = auraG; c.beginPath(); c.arc(0, -22, auraR, 0, Math.PI * 2); c.fill();
+
+            if (mode === 'space' && hoverSpaceLuffy) {
+                c.save();
+                c.strokeStyle = 'rgba(125,211,252,0.95)';
+                c.lineWidth = 2;
+                c.setLineDash([6, 4]);
+                c.beginPath(); c.arc(0, -20, 38, 0, Math.PI * 2); c.stroke();
+                c.restore();
+            }
+
+            if (mode === 'cloud') {
+                // Đám mây trắng bồng bềnh dưới chân Luffy
+                c.fillStyle = 'rgba(255,255,255,0.95)';
+                c.shadowColor = 'rgba(186,230,253,0.75)';
+                c.shadowBlur = 10;
+                c.beginPath();
+                c.arc(-14, 0, 10, 0, Math.PI * 2);
+                c.arc(-3, -4, 12.5, 0, Math.PI * 2);
+                c.arc(10, -2, 11, 0, Math.PI * 2);
+                c.arc(19, 2, 7.5, 0, Math.PI * 2);
+                c.arc(-22, 2, 7.5, 0, Math.PI * 2);
+                c.fill();
+                c.shadowBlur = 0;
+            }
+
+            if (angle) {
+                c.translate(0, -20);
+                c.rotate(angle);
+                c.translate(0, 20);
+            }
+
+            c.scale(dir, 1);
+
+            // Dải mây Hagoromo quanh vai
+            const mOff = Math.sin(tick * 0.18) * 3.5;
+            c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4.2; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(-18, -19 + mOff); c.quadraticCurveTo(-23, -39, -5, -43 + mOff * 0.5); c.quadraticCurveTo(10, -44, 17, -33); c.stroke();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-18, -19 + mOff, 3.2, 0, Math.PI * 2); c.arc(17, -33, 2.8, 0, Math.PI * 2); c.fill();
+
+            // Mũ rơm sau lưng
+            drawStrawHat(c, -9, -23, 0.55, 0.65);
+
+            const laughShake = mode === 'cloud' ? Math.sin(tick * 0.55) * 2.4 : 0;
+            const paddle = mode === 'space' ? Math.sin(tick * 0.14) * 6 : Math.sin(phase) * 7.5;
+
+            if (mode === 'escape') {
+                // Chân quay vòng xoáy kiểu hoạt hình Gear 5 khi chạy trốn ra khỏi khung!
+                c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3;
+                c.beginPath(); c.arc(0, -6, 9, tick * 0.5, tick * 0.5 + Math.PI * 1.5); c.stroke();
+                c.beginPath(); c.arc(2, -6, 6, -tick * 0.6, -tick * 0.6 + Math.PI * 1.3); c.stroke();
+            } else if (mode === 'cloud') {
+                // Ngồi vắt chân cười rung bụng trên mây
+                c.strokeStyle = '#fcd5b0'; c.lineWidth = 3.5; c.lineCap = 'round';
+                c.beginPath(); c.moveTo(-4, -9); c.lineTo(-10, -4 + laughShake * 0.4); c.moveTo(4, -9); c.lineTo(11, -5 - laughShake * 0.4); c.stroke();
+            } else {
+                // Chân vùng vẫy lơ lửng hoặc chạy
+                c.strokeStyle = '#f8c9a0'; c.lineWidth = 3.6; c.lineCap = 'round';
+                c.beginPath(); c.moveTo(-2, -10); c.lineTo(-4 - paddle, -1); c.stroke();
+                c.strokeStyle = '#fcd5b0';
+                c.beginPath(); c.moveTo(2, -10); c.lineTo(4 + paddle, -1); c.stroke();
+            }
+
+            // Quần trắng + Áo trắng + Đai tím Gear 5
+            c.fillStyle = '#f1f5f9'; c.beginPath(); c.roundRect(-6.5, -15 + laughShake * 0.3, 13, 8, 2.5); c.fill();
+            c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(-7, -27 + laughShake * 0.5, 14, 13, 3.5); c.fill();
+            c.fillStyle = '#a855f7'; c.fillRect(-7, -16 + laughShake * 0.4, 14, 2.8);
+
+            // Tay
+            c.strokeStyle = '#fcd5b0'; c.lineWidth = 3.3; c.lineCap = 'round';
+            if (mode === 'cloud') {
+                // Ôm bụng cười nghiêng ngả
+                c.beginPath(); c.moveTo(-6, -24 + laughShake); c.lineTo(-1, -18 + laughShake); c.moveTo(6, -24 + laughShake); c.lineTo(1, -18 + laughShake); c.stroke();
+            } else if (mode === 'space') {
+                // Hai tay quơ quơ ngoài vũ trụ
+                c.beginPath(); c.moveTo(-6, -24); c.lineTo(-14, -30 + paddle * 0.7); c.moveTo(6, -24); c.lineTo(15, -31 - paddle * 0.7); c.stroke();
+            } else {
+                c.beginPath(); c.moveTo(-5, -24); c.lineTo(-12, -20); c.moveTo(5, -24); c.lineTo(14, -26); c.stroke();
+            }
+
+            // Đầu + Tóc mây trắng bồng bềnh
+            const headY = -34 + laughShake;
+            c.fillStyle = '#fcd5b0'; c.beginPath(); c.arc(0, headY, 8.2, 0, Math.PI * 2); c.fill();
+
+            c.fillStyle = '#ffffff';
+            const fT = Math.sin(tick * 0.22) * 2;
+            c.beginPath(); c.arc(0, headY - 2, 9.6, Math.PI * 0.9, Math.PI * 2.1); c.fill();
+            c.beginPath();
+            c.moveTo(-9, headY - 2);
+            c.quadraticCurveTo(-14, headY - 12 + fT, -5, headY - 8);
+            c.quadraticCurveTo(0, headY - 17 - fT, 4, headY - 9);
+            c.quadraticCurveTo(11, headY - 14 + fT, 10, headY - 1);
+            c.closePath(); c.fill();
+
+            // Mắt & Nụ cười Gear 5
+            if (mode === 'cloud') {
+                c.strokeStyle = '#ef4444'; c.lineWidth = 1.6;
+                c.beginPath(); c.arc(3.2, headY - 0.5, 2.2, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+                c.fillStyle = '#ffffff'; c.strokeStyle = '#0f172a'; c.lineWidth = 0.8;
+                c.beginPath(); c.arc(3, headY + 2.5, 4.2, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+            } else {
+                c.fillStyle = '#ef4444'; c.beginPath(); c.arc(3.2, headY, 1.5, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#ffffff'; c.beginPath(); c.arc(3, headY + 3, 3.6, 0, Math.PI); c.fill();
+            }
+
+            // Tia sét trắng vui nhộn
+            if (tick % 10 < 4) {
+                c.strokeStyle = '#ffffff'; c.lineWidth = 1.3;
+                c.beginPath();
+                c.moveTo(-16, -14); c.lineTo(-22, -22); c.lineTo(-17, -27);
+                c.moveTo(14, -12); c.lineTo(21, -19); c.lineTo(16, -26);
+                c.stroke();
             }
             c.restore();
         }
@@ -2737,24 +3215,317 @@ renderFullLyricsList(song);
             }
             pCtx.stroke();
 
-            const gearSpeeds = [1.0, 1.55, 0.95, 1.32, 1.3];
-            const curSpeed = runner.speed * (runner.boostTimer > 0 ? 1.5 : 1) * gearSpeeds[gear];
             if (runner.boostTimer > 0) runner.boostTimer--;
             if (runner.stretchTimer > 0) runner.stretchTimer--;
+            if (luffyEmoteTimer > 0) luffyEmoteTimer--;
+            if (cat.pounceCd > 0) cat.pounceCd--;
+            if (cat.emoteTimer > 0) cat.emoteTimer--;
 
-            runner.x += runner.dir * curSpeed;
-            runner.phase += (runner.boostTimer > 0 ? 0.34 : 0.24) * gearSpeeds[gear];
-            if (runner.x > pw - 30) { runner.x = pw - 30; runner.dir = -1; }
-            if (runner.x < 30) { runner.x = 30; runner.dir = 1; }
+            let drawRunnerInHeader = true;
+            let catTargetX = runner.x;
+            let catMaxSpeed = 3.0;
+            let allowCatPounce = true;
 
-            if (!runner.jumping && gear === 3) {
-                runner.jumping = true; runner.vy = -4.6;
-                spawnDust(runner.x, groundY, 3, 'rgba(241,245,249,0.75)', true);
-            } else if (!runner.jumping && Math.random() < 0.011) {
-                triggerJump(false);
+            // ===== LOGIC RIÊNG CHO TỪNG GEAR =====
+            if (gear === 0) {
+                // MŨ RƠM BÌNH THƯỜNG
+                const curSpeed = runner.speed * (runner.boostTimer > 0 ? 1.45 : 1);
+                runner.x += runner.dir * curSpeed;
+                runner.phase += runner.boostTimer > 0 ? 0.34 : 0.24;
+                if (runner.x > pw - 30) { runner.x = pw - 30; runner.dir = -1; }
+                if (runner.x < 30) { runner.x = 30; runner.dir = 1; }
+                if (!runner.jumping && Math.random() < 0.011) triggerJump(false);
+                catMaxSpeed = curSpeed * 1.1;
+
+            } else if (gear === 1) {
+                // GEAR 2: CHẠY NHANH HƠN HẲN MÈO -> NGỒI ĂN THỊT -> MÈO TỚI CHẠY TIẾP
+                if (g2EatCd > 0) g2EatCd--;
+                catMaxSpeed = 2.35; // Mèo chạy chậm hơn hẳn Luffy Gear 2
+
+                if (g2State === 'run') {
+                    const g2Speed = 6.2 + (runner.boostTimer > 0 ? 1.2 : 0);
+                    runner.x += runner.dir * g2Speed;
+                    runner.phase += 0.45;
+                    if (runner.x > pw - 32) { runner.x = pw - 32; runner.dir = -1; }
+                    if (runner.x < 32) { runner.x = 32; runner.dir = 1; }
+
+                    if (pTick % 3 === 0) spawnDust(runner.x, groundY + runner.y - 20, 1, 'rgba(255,228,230,0.8)', true);
+
+                    // Khi bỏ xa con mèo -> ngồi xuống ăn thịt!
+                    const safeDist = Math.min(250, pw * 0.42);
+                    if (g2EatCd <= 0 && !runner.jumping && Math.abs(runner.x - cat.x) > safeDist && runner.x > 75 && runner.x < pw - 75) {
+                        g2State = 'eat';
+                        g2EatTick = 0;
+                        runner.dir = cat.x >= runner.x ? 1 : -1;
+                        setLuffyEmote('Nham nham 🍖', 90);
+                    }
+                } else if (g2State === 'eat') {
+                    g2EatTick++;
+                    allowCatPounce = false;
+                    if (pTick % 14 === 0) spawnDust(runner.x + runner.dir * 12, groundY - 22, 1, 'rgba(253,230,138,0.8)', false);
+                    if (g2EatTick % 55 === 0) setLuffyEmote('Ngon quá! 🍖', 45);
+
+                    // Mèo chạy tới gần -> giật mình chạy tiếp!
+                    if (Math.abs(runner.x - cat.x) < 62) {
+                        g2State = 'run';
+                        g2EatCd = 95;
+                        runner.dir = runner.x >= cat.x ? 1 : -1;
+                        // Nếu sát tường thì chạy ngược qua đầu mèo
+                        if ((runner.dir === 1 && runner.x > pw - 95) || (runner.dir === -1 && runner.x < 95)) {
+                            runner.dir = -runner.dir;
+                        }
+                        runner.jumping = true; runner.vy = -4.6;
+                        setLuffyEmote('Á! Chạy thôi 💨', 42);
+                        cat.emote = 'Đứng lại! 🐾'; cat.emoteTimer = 40;
+                        spawnDust(runner.x, groundY, 10, 'rgba(255,228,230,0.9)', true);
+                    }
+                }
+
+            } else if (gear === 2) {
+                // GEAR 3: BỤNG TO LÊN -> LĂN 1 LÚC -> BỊ MÈO BẮT THÌ THU NHỎ XÍU
+                allowCatPounce = false;
+                if (g3State === 'inflate') {
+                    g3Timer++;
+                    g3Inflate = Math.min(1, g3Timer / 34);
+                    catMaxSpeed = 1.6;
+                    if (pTick % 5 === 0) spawnDust(runner.x, groundY - 24, 1, 'rgba(254,240,138,0.7)', true);
+                    if (g3Timer >= 36) {
+                        g3State = 'roll';
+                        g3RollTime = 0;
+                        setLuffyEmote('Lăn nè!! 🎈', 55);
+                        spawnDust(runner.x, groundY, 10, 'rgba(251,191,36,0.8)', false);
+                    }
+                } else if (g3State === 'roll') {
+                    g3RollTime++;
+                    const rollSpeed = 3.1;
+                    runner.x += runner.dir * rollSpeed;
+                    g3RollAngle += runner.dir * 0.16;
+                    if (runner.x > pw - 36) { runner.x = pw - 36; runner.dir = -1; spawnDust(runner.x, groundY, 6, 'rgba(226,232,240,0.8)', false); }
+                    if (runner.x < 36) { runner.x = 36; runner.dir = 1; spawnDust(runner.x, groundY, 6, 'rgba(226,232,240,0.8)', false); }
+                    if (pTick % 8 === 0) spawnDust(runner.x - runner.dir * 10, groundY, 1, 'rgba(226,232,240,0.65)', false);
+
+                    // Sau khi lăn 1 lúc, mèo tăng tốc bắt Luffy!
+                    catMaxSpeed = g3RollTime > 75 ? 4.4 : 2.1;
+                    if (g3RollTime > 70 && Math.abs(runner.x - cat.x) < 38) {
+                        g3State = 'tiny';
+                        g3Timer = 0;
+                        g3Inflate = 0;
+                        runner.dir = runner.x >= cat.x ? 1 : -1;
+                        runner.jumping = true; runner.vy = -5.2;
+                        cat.jumping = true; cat.vy = -4.5;
+                        cat.emote = 'Bắt đc rồi! 🐾'; cat.emoteTimer = 50;
+                        setLuffyEmote('Xì hơi! Nhỏ xíu ><', 75);
+                        spawnDust(runner.x, groundY - 18, 18, 'rgba(255,255,255,0.9)', true);
+                    }
+                } else if (g3State === 'tiny') {
+                    g3Timer++;
+                    const tinySpeed = 2.6;
+                    runner.x += runner.dir * tinySpeed;
+                    runner.phase += 0.5;
+                    if (runner.x > pw - 26) { runner.x = pw - 26; runner.dir = -1; }
+                    if (runner.x < 26) { runner.x = 26; runner.dir = 1; }
+                    catMaxSpeed = 2.2;
+                    if (g3Timer >= 190) {
+                        g3State = 'inflate';
+                        g3Timer = 0;
+                        setLuffyEmote('Phồng lại nào! 🎈', 45);
+                        spawnDust(runner.x, groundY - 10, 10, 'rgba(254,240,138,0.85)', true);
+                    }
+                }
+
+            } else if (gear === 3) {
+                // GEAR 4: STICKMAN + BAY ZICZAC 1 CÁI RỒI CHẠY TIẾP
+                if (g4TrailAlpha > 0 && g4State !== 'zigzag') g4TrailAlpha = Math.max(0, g4TrailAlpha - 0.04);
+
+                if (g4State === 'run') {
+                    const g4Speed = 3.6 + (runner.boostTimer > 0 ? 1.1 : 0);
+                    runner.x += runner.dir * g4Speed;
+                    runner.phase += 0.34;
+                    if (runner.x > pw - 32) { runner.x = pw - 32; runner.dir = -1; }
+                    if (runner.x < 32) { runner.x = 32; runner.dir = 1; }
+                    if (pTick % 7 === 0) spawnDust(runner.x, groundY - 20, 1, 'rgba(241,245,249,0.7)', true);
+                    catMaxSpeed = 3.5;
+
+                    g4Timer--;
+                    if (g4Timer <= 0 || (Math.abs(runner.x - cat.x) < 48 && g4Timer < 65)) {
+                        startGear4Zigzag(groundY);
+                    }
+                } else if (g4State === 'zigzag') {
+                    allowCatPounce = false;
+                    catMaxSpeed = 1.9;
+                    const segDur = 8; // Tốc độ mỗi chặng Ziczac
+                    g4SegT++;
+                    const pA = g4Pts[g4Seg], pB = g4Pts[g4Seg + 1];
+                    const frac = Math.min(1, g4SegT / segDur);
+                    const nx = pA.x + (pB.x - pA.x) * frac;
+                    const ny = pA.y + (pB.y - pA.y) * frac;
+                    g4FlightAngle = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+
+                    runner.x = nx;
+                    runner.y = ny - groundY;
+                    runner.jumping = false;
+                    if (g4Trail.length === g4Seg + 1) g4Trail.push({ x: nx, y: ny });
+                    else g4Trail[g4Seg + 1] = { x: nx, y: ny };
+
+                    if (pTick % 2 === 0) spawnDust(nx, ny - 14, 1, 'rgba(239,68,68,0.85)', false);
+
+                    if (g4SegT >= segDur) {
+                        spawnDust(pB.x, pB.y - 12, 8, 'rgba(248,113,113,0.9)', false);
+                        g4Seg++;
+                        g4SegT = 0;
+                        if (g4Seg >= g4Pts.length - 1) {
+                            g4State = 'run';
+                            g4Timer = 110;
+                            runner.y = 0;
+                            runner.dir = runner.x > pw * 0.5 ? -1 : 1;
+                            spawnDust(runner.x, groundY, 12, 'rgba(255,255,255,0.85)', false);
+                        }
+                    }
+                }
+
+            } else if (gear === 4) {
+                // GEAR 5: NGỒI TRÊN MÂY CƯỜI -> MÈO ĐẾN -> CHẠY RA NGOÀI KHUNG -> LƠ LỬNG KHÔNG GIAN -> ẤN ĐỂ BAY LẠI VÀO KHUNG
+                allowCatPounce = false;
+                const hRect = header.getBoundingClientRect();
+
+                if (g5State === 'cloud') {
+                    g5Timer++;
+                    g5CloudY = -36 + Math.sin(pTick * 0.08) * 5;
+                    runner.y = g5CloudY;
+                    runner.jumping = false;
+                    catMaxSpeed = 2.4;
+                    if (g5Timer % 65 === 1) setLuffyEmote('AHAHAHA! ☁️😆', 50);
+
+                    // Khi mèo chạy đến sát bên dưới đám mây -> Luffy nhảy xuống chạy thẳng ra ngoài khung!
+                    if (g5Timer > 55 && Math.abs(cat.x - runner.x) < 46) {
+                        g5State = 'escape';
+                        g5EscapeCount++;
+                        const leftRoom = hRect.left;
+                        const rightRoom = window.innerWidth - hRect.right;
+                        // Ưu tiên chạy ra bên trái (hoặc bên có khoảng không rộng)
+                        if (leftRoom >= 85 && (g5EscapeCount % 2 === 1 || rightRoom < 85)) g5EscapeDir = -1;
+                        else if (rightRoom >= 85) g5EscapeDir = 1;
+                        else g5EscapeDir = 0; // Màn hình hẹp thì bay lên trên khung
+
+                        runner.dir = g5EscapeDir === 0 ? 1 : g5EscapeDir;
+                        cat.jumping = true; cat.vy = -5.4;
+                        cat.emote = 'Bắt này! 🐾'; cat.emoteTimer = 42;
+                        setLuffyEmote('Hihi trốn ra ngoài! 💨', 50);
+                        spawnDust(runner.x, groundY + runner.y, 12, 'rgba(255,255,255,0.9)', false);
+                    }
+
+                } else if (g5State === 'escape') {
+                    catMaxSpeed = 3.2;
+                    if (g5EscapeDir !== 0) {
+                        runner.y += (0 - runner.y) * 0.16;
+                        runner.x += g5EscapeDir * 5.8;
+                        runner.phase += 0.55;
+                    } else {
+                        runner.y -= 4.8;
+                    }
+                    if (pTick % 3 === 0) spawnDust(runner.x, groundY + runner.y - 14, 1, 'rgba(255,255,255,0.85)', false);
+
+                    // Chạm mép khung -> chuyển sang lớp không gian ngoài khung!
+                    const crossedLeft = g5EscapeDir === -1 && runner.x < 18;
+                    const crossedRight = g5EscapeDir === 1 && runner.x > pw - 18;
+                    const crossedTop = g5EscapeDir === 0 && groundY + runner.y < 24;
+
+                    if (crossedLeft || crossedRight || crossedTop) {
+                        g5State = 'space';
+                        spaceLuffy.x = hRect.left + runner.x;
+                        spaceLuffy.y = hRect.top + groundY + runner.y;
+                        spaceLuffy.dir = g5EscapeDir === 0 ? 1 : g5EscapeDir;
+                        spaceLuffy.driftT = 0;
+                        spaceLuffy.angle = 0;
+
+                        if (g5EscapeDir === -1) {
+                            spaceLuffy.anchorX = Math.max(46, Math.min(hRect.left - 44, hRect.left * 0.52));
+                            spaceLuffy.anchorY = Math.max(85, Math.min(sh - 90, hRect.top + ph * 0.55));
+                        } else if (g5EscapeDir === 1) {
+                            spaceLuffy.anchorX = Math.min(sw - 46, Math.max(hRect.right + 44, hRect.right + (sw - hRect.right) * 0.48));
+                            spaceLuffy.anchorY = Math.max(85, Math.min(sh - 90, hRect.top + ph * 0.55));
+                        } else {
+                            spaceLuffy.anchorX = sw * 0.5;
+                            spaceLuffy.anchorY = Math.max(66, Math.min(110, hRect.top - 16));
+                        }
+
+                        spawnSpaceDust(spaceLuffy.x, spaceLuffy.y - 16, 16, 'rgba(255,255,255,0.92)');
+                        cat.emote = 'Ơ ra ngoài rồi?! 😿'; cat.emoteTimer = 85;
+                    }
+
+                } else if (g5State === 'space') {
+                    drawRunnerInHeader = false;
+                    // Mèo đứng ngơ ngác sát mép khung nhìn theo Luffy
+                    catTargetX = g5EscapeDir === -1 ? 30 : (g5EscapeDir === 1 ? pw - 30 : pw * 0.5);
+                    catMaxSpeed = 2.6;
+
+                    spaceLuffy.driftT++;
+                    const maxDriftX = g5EscapeDir === -1
+                        ? Math.max(10, Math.min(28, hRect.left * 0.25))
+                        : (g5EscapeDir === 1 ? Math.max(10, Math.min(28, (sw - hRect.right) * 0.25)) : 45);
+                    const targetX = spaceLuffy.anchorX + Math.sin(pTick * 0.025) * maxDriftX;
+                    const targetY = spaceLuffy.anchorY + Math.cos(pTick * 0.02) * 34;
+
+                    spaceLuffy.x += (targetX - spaceLuffy.x) * 0.06;
+                    spaceLuffy.y += (targetY - spaceLuffy.y) * 0.06;
+                    spaceLuffy.angle = Math.sin(pTick * 0.032) * 0.45 + Math.cos(pTick * 0.018) * 0.2;
+
+                    // Đặt vùng bấm khớp chính xác vị trí Luffy đang trôi ngoài vũ trụ
+                    spaceHitbox.style.display = 'block';
+                    spaceHitbox.style.left = (spaceLuffy.x - 46) + 'px';
+                    spaceHitbox.style.top = (spaceLuffy.y - 64) + 'px';
+
+                } else if (g5State === 'returning') {
+                    drawRunnerInHeader = false;
+                    catTargetX = pw * 0.5;
+                    catMaxSpeed = 2.6;
+
+                    spaceLuffy.retT = Math.min(1, spaceLuffy.retT + 0.034);
+                    const t = spaceLuffy.retT;
+                    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    const destX = hRect.left + pw * 0.5;
+                    const destY = hRect.top + groundY - 22;
+
+                    spaceLuffy.x = spaceLuffy.retStartX + (destX - spaceLuffy.retStartX) * ease;
+                    spaceLuffy.y = spaceLuffy.retStartY + (destY - spaceLuffy.retStartY) * ease - Math.sin(t * Math.PI) * 65;
+                    spaceLuffy.angle = (1 - t) * Math.PI * 2;
+                    spaceLuffy.dir = destX >= spaceLuffy.retStartX ? 1 : -1;
+
+                    if (pTick % 2 === 0) spawnSpaceDust(spaceLuffy.x, spaceLuffy.y - 16, 2, 'rgba(224,242,254,0.92)');
+
+                    if (spaceLuffy.retT >= 1) {
+                        g5State = 'back_run';
+                        g5Timer = 0;
+                        runner.x = pw * 0.5;
+                        runner.y = -24;
+                        runner.vy = -1.2;
+                        runner.jumping = true;
+                        runner.dir = spaceLuffy.dir;
+                        sCtx.clearRect(0, 0, sw, sh);
+                        spawnDust(runner.x, groundY - 12, 16, 'rgba(255,255,255,0.95)', false);
+                        setLuffyEmote('Về khung rồi nè! ⚡😆', 65);
+                        cat.jumping = true; cat.vy = -4.8;
+                        cat.emote = 'Meow!! 🐾'; cat.emoteTimer = 50;
+                    }
+
+                } else if (g5State === 'back_run') {
+                    g5Timer++;
+                    runner.x += runner.dir * 3.0;
+                    runner.phase += 0.3;
+                    if (runner.x > pw - 40) { runner.x = pw - 40; runner.dir = -1; }
+                    if (runner.x < 40) { runner.x = 40; runner.dir = 1; }
+                    catMaxSpeed = 2.6;
+                    if (g5Timer >= 95 && !runner.jumping) {
+                        g5State = 'cloud';
+                        g5Timer = 0;
+                        spawnDust(runner.x, groundY - 26, 12, 'rgba(255,255,255,0.9)', false);
+                        setLuffyEmote('AHAHAHA! ☁️😆', 65);
+                    }
+                }
             }
 
-            if (runner.jumping) {
+            // Vật lý nhảy chung trong khung
+            if (runner.jumping && drawRunnerInHeader && g4State !== 'zigzag') {
                 runner.y += runner.vy; runner.vy += 0.44;
                 const minY = -Math.max(16, groundY - 62);
                 if (runner.y < minY) { runner.y = minY; if (runner.vy < 0) runner.vy = 0; }
@@ -2762,34 +3533,28 @@ renderFullLyricsList(song);
                     runner.y = 0; runner.vy = 0; runner.jumping = false;
                     spawnDust(runner.x, groundY, gear === 2 ? 7 : 4, gear === 4 ? 'rgba(255,255,255,0.85)' : 'rgba(226,232,240,0.65)', false);
                 }
-            } else if (pTick % 12 === 0) {
+            } else if (drawRunnerInHeader && pTick % 12 === 0 && !(gear === 1 && g2State === 'eat') && !(gear === 4 && g5State === 'cloud')) {
                 spawnDust(runner.x - runner.dir * 6, groundY, 1, 'rgba(226,232,240,0.55)', false);
             }
 
-            if ((gear === 1 && pTick % 4 === 0) || (gear === 3 && pTick % 7 === 0)) {
-                spawnDust(runner.x, groundY + runner.y - 22, 1, gear === 1 ? 'rgba(255,241,242,0.72)' : 'rgba(241,245,249,0.62)', true);
-            }
+            // Logic con mèo đuổi theo
+            const dx = catTargetX - cat.x, dist = Math.abs(dx);
+            if (dist > 3) cat.dir = dx >= 0 ? 1 : -1;
 
-            const dx = runner.x - cat.x, dist = Math.abs(dx);
-            cat.dir = dx >= 0 ? 1 : -1;
-            if (cat.pounceCd > 0) cat.pounceCd--;
-            if (cat.emoteTimer > 0) cat.emoteTimer--;
-
-            if (dist > 34) {
-                cat.x += cat.dir * Math.min(dist * 0.085, curSpeed * 1.12 + 0.5);
+            if (dist > (allowCatPounce ? 34 : 18)) {
+                cat.x += cat.dir * Math.min(dist * 0.1, catMaxSpeed);
                 cat.phase += 0.32;
-            } else if (cat.pounceCd <= 0 && !cat.jumping) {
+            } else if (allowCatPounce && cat.pounceCd <= 0 && !cat.jumping) {
                 cat.jumping = true; cat.vy = -4.5; cat.pounceCd = 60;
                 cat.emote = 'Meow! 🐾'; cat.emoteTimer = 42;
                 runner.boostTimer = Math.max(runner.boostTimer, 24);
                 spawnDust(cat.x, groundY, 3, 'rgba(254,240,138,0.7)', false);
             }
-            if (cat.x > pw - 24) cat.x = pw - 24;
-            if (cat.x < 24) cat.x = 24;
+            cat.x = Math.max(24, Math.min(pw - 24, cat.x));
 
             if (cat.pendingJump > 0) {
                 cat.pendingJump--;
-                if (cat.pendingJump === 0 && !cat.jumping) { cat.jumping = true; cat.vy = -5.4; }
+                if (cat.pendingJump === 0 && !cat.jumping) { cat.jumping = true; cat.vy = -5.2; }
             }
             if (cat.jumping) {
                 cat.y += cat.vy; cat.vy += 0.42;
@@ -2798,6 +3563,7 @@ renderFullLyricsList(song);
                 if (cat.y >= 0) { cat.y = 0; cat.vy = 0; cat.jumping = false; }
             }
 
+            // Vẽ hạt bụi trong khung
             for (let i = dust.length - 1; i >= 0; i--) {
                 const d = dust[i];
                 d.x += d.vx; d.y += d.vy; d.alpha -= 0.03;
@@ -2806,18 +3572,76 @@ renderFullLyricsList(song);
                 pCtx.beginPath(); pCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); pCtx.fill(); pCtx.restore();
             }
 
+            // Vẽ mèo
             drawCat(pCtx, cat.x, groundY, cat.y, cat.dir, cat.phase, cat.jumping, cat.emote, cat.emoteTimer, pTick);
-            drawRunner(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, runner.stretchTimer, gear, pTick);
 
+            // Vẽ Luffy trong khung theo Gear hiện tại
+            if (drawRunnerInHeader) {
+                if (gear === 0) {
+                    drawLuffyClassic(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, runner.stretchTimer, false, false, 1, pTick);
+                } else if (gear === 1) {
+                    drawLuffyClassic(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, runner.stretchTimer, true, g2State === 'eat', 1, pTick);
+                } else if (gear === 2) {
+                    drawLuffyGear3(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, pTick);
+                } else if (gear === 3) {
+                    drawLuffyGear4Stickman(pCtx, runner.x, groundY, runner.y, runner.dir, runner.phase, runner.jumping, pTick);
+                } else if (gear === 4) {
+                    const g5Mode = g5State === 'cloud' ? 'cloud' : (g5State === 'escape' ? 'escape' : 'run');
+                    drawLuffyGear5(pCtx, runner.x, groundY + runner.y, runner.dir, runner.phase, g5Mode, 0, pTick);
+                }
+
+                // Hiện chữ cảm xúc của Luffy (Nham nham, AHAHAHA, Ziczac...)
+                if (luffyEmoteTimer > 0 && luffyEmote) {
+                    pCtx.save();
+                    pCtx.font = 'bold 11px Inter, sans-serif';
+                    pCtx.textAlign = 'center';
+                    pCtx.fillStyle = `rgba(255,255,255,${Math.min(1, luffyEmoteTimer / 14)})`;
+                    pCtx.shadowColor = 'rgba(0,0,0,0.8)'; pCtx.shadowBlur = 5;
+                    const emoteOffset = (gear === 2 && g3State === 'tiny') ? 26 : 48;
+                    pCtx.fillText(luffyEmote, runner.x, Math.max(16, groundY + runner.y - emoteOffset));
+                    pCtx.restore();
+                }
+            }
+
+            // Vẽ lớp ngoài không gian (chỉ khi Gear 5 đang trôi ngoài khung hoặc đang bay về)
+            if ((gear === 4 && (g5State === 'space' || g5State === 'returning')) || spaceDust.length > 0) {
+                sCtx.clearRect(0, 0, sw, sh);
+                for (let i = spaceDust.length - 1; i >= 0; i--) {
+                    const d = spaceDust[i];
+                    d.x += d.vx; d.y += d.vy; d.alpha -= 0.032;
+                    if (d.alpha <= 0) { spaceDust.splice(i, 1); continue; }
+                    sCtx.save(); sCtx.globalAlpha = d.alpha; sCtx.fillStyle = d.color;
+                    sCtx.beginPath(); sCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); sCtx.fill(); sCtx.restore();
+                }
+
+                if (gear === 4 && (g5State === 'space' || g5State === 'returning')) {
+                    const mode = g5State === 'space' ? 'space' : 'run';
+                    drawLuffyGear5(sCtx, spaceLuffy.x, spaceLuffy.y, spaceLuffy.dir, pTick * 0.4, mode, spaceLuffy.angle, pTick);
+
+                    if (g5State === 'space') {
+                        sCtx.save();
+                        sCtx.font = 'bold 11.5px Inter, sans-serif';
+                        sCtx.textAlign = 'center';
+                        const blink = hoverSpaceLuffy ? 1 : (0.65 + 0.35 * Math.sin(pTick * 0.08));
+                        sCtx.fillStyle = `rgba(224,242,254,${blink})`;
+                        sCtx.shadowColor = 'rgba(0,0,0,0.9)'; sCtx.shadowBlur = 6;
+                        sCtx.fillText(hoverSpaceLuffy ? '⚡ Ấn để bay về khung!' : '🌌 Lơ lửng rồi! (Ấn gọi về)', spaceLuffy.x, Math.max(20, spaceLuffy.y - 58));
+                        sCtx.restore();
+                    }
+                }
+            }
+
+            // Banner thông báo khi đổi Gear
             if (gearBannerTimer > 0) {
                 gearBannerTimer--;
                 const bAlpha = Math.min(1, gearBannerTimer / 20);
                 pCtx.save(); pCtx.font = 'bold 12px Inter, sans-serif'; pCtx.textAlign = 'center';
                 pCtx.fillStyle = gear === 4 ? `rgba(255,255,255,${bAlpha})` : (gear === 3 ? `rgba(252,165,165,${bAlpha})` : `rgba(253,224,71,${bAlpha})`);
-                pCtx.shadowColor = 'rgba(0,0,0,0.75)'; pCtx.shadowBlur = 6;
-                pCtx.fillText(gearBannerText, runner.x, Math.max(18, groundY + runner.y - 52));
+                pCtx.shadowColor = 'rgba(0,0,0,0.8)'; pCtx.shadowBlur = 6;
+                pCtx.fillText(gearBannerText, drawRunnerInHeader ? runner.x : pw * 0.5, Math.max(20, groundY + runner.y - 60));
                 pCtx.restore();
             }
+
             requestAnimationFrame(animateProfile);
         }
 
